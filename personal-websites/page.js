@@ -1,4 +1,4 @@
-/* Make one for a friend. The practice site runs on one list of events, the way the real trip sites do:
+/* Find your way around a trip site. The practice site runs on one list of events, the way the real ones do:
    the calendar, the map, the trips, the search and the saved cards are all drawn from it. */
 (function () {
   'use strict';
@@ -11,9 +11,9 @@
   /* ---------- the list ---------- */
   var DAYS = { '2027-05-14': ['Fri', 'Friday', 14], '2027-05-15': ['Sat', 'Saturday', 15], '2027-05-16': ['Sun', 'Sunday', 16] };
   var TOWNS = {
-    'Larkspur Falls': { x: 190, y: 172, hall: 'Grange Hall' },
-    'Millrace': { x: 470, y: 122, hall: 'The Mill Loft' },
-    'Hollow Hill': { x: 402, y: 330, hall: 'The Orchard Barn' }
+    'Larkspur Falls': { x: 190, y: 172 },
+    'Millrace': { x: 470, y: 122 },
+    'Hollow Hill': { x: 402, y: 330 }
   };
   var CATS = { eat: 'Eat', bake: 'Bake', see: 'See' };
   var BADGES = {
@@ -23,10 +23,9 @@
     unverified: ['Unverified', '<path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M12 18.5v.1"/>']
   };
   var SITE = 'larkspurfallspie.example';
-  var WHAT = 'Two hours of cold butter and your own rolling pin.';
   var LIST = [
     { id: 'slice', name: 'The Opening Slice', cat: 'eat', status: 'verified', day: '2027-05-14', from: 10, to: 11, city: 'Larkspur Falls', venue: 'Town Green', url: SITE + '/slice', summary: 'One giant pie, cut for the whole town.', why: 'Your first taste, and it is free.', note: '' },
-    { id: 'crust', name: 'Cold Butter Crust Class', cat: 'bake', day: '2027-05-14', from: 14, to: 16, url: SITE + '/crust', note: '', mine: true },
+    { id: 'crust', name: 'Cold Butter Crust Class', cat: 'bake', status: 'corrected', day: '2027-05-14', from: 14, to: 16, city: 'Millrace', venue: 'The Mill Loft', url: SITE + '/crust', summary: 'Two hours of cold butter and your own rolling pin.', why: 'Your crust gets tough when you rush it.', note: 'The flyer said Grange Hall. The event site says the class moved.' },
     { id: 'mill', name: 'Stone Mill Tour', cat: 'see', status: 'verified', day: '2027-05-15', from: 9, to: 10, city: 'Millrace', venue: 'The Old Mill', url: SITE + '/mill', summary: 'The wheel still turns, and the flour is still warm.', why: 'You can bring a bag of it home.', note: '' },
     { id: 'ribbon', name: 'Blue Ribbon Bake-Off', cat: 'eat', status: 'corrected', day: '2027-05-15', from: 13, to: 15, city: 'Larkspur Falls', venue: 'Fairground', url: SITE + '/ribbon', summary: 'Twelve bakers, one table and a very quiet judge.', why: 'See what wins before you enter next year.', note: 'The poster said noon. The event site says 1 p.m.' },
     { id: 'orchard', name: 'Orchard Breakfast', cat: 'eat', status: 'expected', day: '2027-05-16', from: 8, to: 10, city: 'Hollow Hill', venue: 'Crabapple Orchard', url: SITE + '/orchard', summary: 'Pie for breakfast, under the trees.', why: 'You have said for years that pie is breakfast.', note: 'Times are from last year. This year’s are not posted.' },
@@ -38,36 +37,13 @@
     where: ['The map', 'Three towns and the roads between'],
     roads: ['Road closures', 'One street, Saturday morning']
   };
-  var BAD = ['roads', 'where', 'trips', 'when'], GOOD = ['when', 'trips', 'where', 'roads'];
+  var ORDER = ['when', 'trips', 'where', 'roads'], WHO = 'June';
 
-  /* Saved work is read through here, so a value this lesson does not know falls back instead of breaking a step. */
-  var WORDS = { name: 14, why: 90 }, FLAGS = ['opened', 'moved'];
-  var SETS = { got: ['what', 'why', 'when', 'where', 'src'], seen: ['when', 'where', 'trips'], jobs: ['search', 'set', 'mark', 'map'], favs: LIST.map(function (e) { return e.id; }), cut: ['name', 'stay', 'code', 'book', 'away', 'tel'] };
-  T.get = function (k, or) {
-    var v = Shell.get(k, or);
-    if (k in WORDS) return typeof v === 'string' ? v.slice(0, WORDS[k]) : or;
-    if (k in SETS) return Array.isArray(v) ? SETS[k].filter(function (x) { return v.indexOf(x) >= 0; }) : or;
-    if (FLAGS.indexOf(k) >= 0) return v === true;
-    if (k === 'badge') return Object.keys(BADGES).indexOf(v) >= 0 ? v : or;
-    if (k === 'sit') return ['any', 'baker', 'pie'].indexOf(v) >= 0 ? v : or;
-    if (k === 'order') return Array.isArray(v) && v.length === 4 && BAD.every(function (c) { return v.indexOf(c) >= 0; }) ? v : or;
-    if (k === 'mine') { var m = {}; if (v && typeof v === 'object') Object.keys(v).forEach(function (i) { if (/^[0-7]$/.test(i) && typeof v[i] === 'string') m[i] = v[i].slice(0, 160); }); return m; }
-    return v;
-  };
-
-  var friend = function () { return T.get('name', '') || 'June'; };
-  var badge = function () { return T.get('badge', 'unverified'); };   /* a flyer alone proves nothing */
-  function classTown() { return badge() === 'corrected' ? 'Millrace' : 'Larkspur Falls'; }
-  function events(trial) {
-    return LIST.map(function (e) {
-      if (!e.mine) return e;
-      var c = trial || classTown();
-      return Object.assign({}, e, {
-        status: badge(), city: c, venue: TOWNS[c].hall, summary: WHAT, why: T.get('why', '') || 'Not written yet.',
-        note: badge() === 'corrected' ? 'The flyer said Grange Hall. The event site says the class moved.' : !T.get('opened', false) ? 'This comes from a flyer. Nobody has checked it yet.' : badge() === 'verified' ? '' : 'The flyer and the event site disagree about the town.'
-      });
-    });
-  }
+  /* Saved work is read through here, so a value this lesson does not know is dropped instead of breaking a step. */
+  var SETS = { seen: ['when', 'where', 'trips'], read: Object.keys(BADGES), favs: LIST.map(function (e) { return e.id; }) };
+  T.get = function (k) { var v = Shell.get(k, []); return Array.isArray(v) ? SETS[k].filter(function (x) { return v.indexOf(x) >= 0; }) : []; };
+  function put(k, x) { var v = T.get(k).slice(); if (v.indexOf(x) < 0) { v.push(x); T.set(k, v); } return v; }
+  function named(id) { return LIST.filter(function (e) { return e.id === id; })[0]; }
   function hour(h) { return (h % 12 || 12) + (h < 12 ? ' a.m.' : ' p.m.'); }
   function hours(e) { return (e.from < 12) === (e.to < 12) ? (e.from % 12 || 12) + ' to ' + hour(e.to) : hour(e.from) + ' to ' + hour(e.to); }
 
@@ -132,23 +108,24 @@
       '</svg>';
   }
   function spot(t) { return 'left:' + (TOWNS[t].x / 6.4).toFixed(2) + '%;top:' + (TOWNS[t].y / 4.2).toFixed(2) + '%'; }
+  function saved(e) { return T.get('favs').indexOf(e.id) >= 0; }
   function mapHTML(list, o) {
     o = o || {};
     return '<div class="pw-map">' + land(o.route) + Object.keys(TOWNS).map(function (t) {
-      var here = list.filter(function (e) { return e.city === t; }), mine = here.some(function (e) { return e.mine; });
+      var here = list.filter(function (e) { return e.city === t; }), mine = here.some(saved);
       return '<button type="button" class="pw-pin" data-k="pin-' + t + '" data-pin="' + t + '" style="' + spot(t) + '" aria-pressed="' + (o.town === t) + '"' + (mine && o.mark ? ' data-mine' : '') +
         ' aria-label="' + t + ', ' + here.length + (here.length === 1 ? ' event' : ' events') + '"><b>' + PIE + '</b><span>' + t + ' (' + here.length + ')</span></button>';
     }).join('') + '</div>';
   }
   function rows(list, mark) {
     return '<ol class="pw-rows">' + list.map(function (e) {
-      return '<li' + (mark && e.mine ? ' class="is-mine"' : '') + '><span class="pw-rows__t">' + DAYS[e.day][0] + '<br>' + hour(e.from) + '</span><span><b>' + esc(e.name) + '</b>' + (mark && e.mine ? ' <em>your card</em>' : '') + '<br>' + esc(e.venue) + ', ' + esc(e.city) + '</span></li>';
+      return '<li' + (mark && saved(e) ? ' class="is-mine"' : '') + '><span class="pw-rows__t">' + DAYS[e.day][0] + '<br>' + hour(e.from) + '</span><span><b>' + esc(e.name) + '</b>' + (mark && saved(e) ? ' <em>saved</em>' : '') + '<br>' + esc(e.venue) + ', ' + esc(e.city) + '</span></li>';
     }).join('') + '</ol>';
   }
   function tripsHTML(list, mark) {
     return trips(list).map(function (t) {
       var a = t.stops[0], b = t.stops[1], soft = t.stops.filter(function (e) { return e.status === 'expected' || e.status === 'unverified'; }).length;
-      var stop = function (e, n) { return '<li' + (mark && e.mine ? ' class="is-mine"' : '') + '><i aria-hidden="true">' + n + '</i><span><b>' + esc(e.name) + '</b>' + (mark && e.mine ? ' <em>your card</em>' : '') + '<br>' + hours(e) + ', ' + esc(e.city) + '</span></li>'; };
+      var stop = function (e, n) { return '<li' + (mark && saved(e) ? ' class="is-mine"' : '') + '><i aria-hidden="true">' + n + '</i><span><b>' + esc(e.name) + '</b>' + (mark && saved(e) ? ' <em>saved</em>' : '') + '<br>' + hours(e) + ', ' + esc(e.city) + '</span></li>'; };
       return '<div class="pw-trip"><h4>' + DAYS[t.day][1] + '</h4><ol>' + stop(a, 1) + '</ol><p class="pw-leg">' + (t.leg.miles ? t.leg.min + ' minute drive, ' + t.leg.miles + ' miles' : 'Same town. Stay put.') + '</p><ol>' + stop(b, 2) + '</ol>' +
         (soft ? '<p class="pw-soft">' + (soft === 1 ? 'One stop is not' : 'Neither stop is') + ' confirmed yet.</p>' : '') + '</div>';
     }).join('');
@@ -156,19 +133,18 @@
   var CLOSED = '<p class="pw-road">Mill Lane is closed Saturday from 8 to 11 a.m. for the pie parade. Park behind the fairground.</p>';
 
   /* ---------- the small site ---------- */
-  function title() { return friend() + '’s three days of pie'; }
   function head(h, sub) { return '<div class="js-hero"><p class="js-hero__t">' + esc(h) + '</p><p>' + esc(sub) + '</p></div>'; }
   var sites = [], uid = 0;
   function redrawAll(except) { sites.forEach(function (s) { if (s !== except) s.draw(); }); }
 
-  function Site(el, on) {
-    var me = this, id = 'js' + (++uid), st = { open: null, day: '2027-05-14', q: '', cats: [], fav: false, card: null, town: null, panel: false };
+  function Site(el, start, on) {
+    var me = this, id = 'js' + (++uid), st = Object.assign({ open: 'when', day: '2027-05-14', q: '', cats: [], fav: false, card: null, town: null, panel: false }, start);
     on = on || function () {};
     el.innerHTML = '<div class="js"><div class="js-bar"></div><div class="js-panel" id="' + id + '-panel" hidden>' +
       '<label for="' + id + '-q">Search events and towns</label><input id="' + id + '-q" type="search" autocomplete="off" maxlength="30">' +
       '<div class="js-cats" role="group" aria-label="Category"></div><div class="js-acts"></div></div><div class="js-body"></div></div>';
     var bar = $('.js-bar', el), panel = $('.js-panel', el), q = $('input', el), cats = $('.js-cats', el), acts = $('.js-acts', el), body = $('.js-body', el);
-    var favs = function () { return T.get('favs', []); };
+    var favs = function () { return T.get('favs'); };
     function hit(e) {
       if (st.fav && favs().indexOf(e.id) < 0) return false;
       if (st.cats.length && st.cats.indexOf(e.cat) < 0) return false;
@@ -200,19 +176,18 @@
       return c === 'trips' ? tripsHTML(list) : CLOSED;
     }
     me.draw = function () {
-      var list = events(), n = list.filter(hit).length, order = T.get('order', GOOD);
-      if (st.open === null) st.open = order[0];
-      keep(bar, '<button type="button" class="js-mark" data-k="mark" data-mark aria-pressed="' + st.fav + '" aria-label="' + esc(friend()) + ': ' + (st.fav ? 'showing favorites only' : 'show favorites only') + '">' + (st.fav ? '★ ' : '') + esc(friend()) + '</button>' +
+      var list = LIST, n = list.filter(hit).length, order = ORDER;
+      keep(bar, '<button type="button" class="js-mark" data-k="mark" data-mark aria-pressed="' + st.fav + '" aria-label="' + WHO + ': ' + (st.fav ? 'showing favorites only' : 'show favorites only') + '">' + (st.fav ? '★ ' : '') + WHO + '</button>' +
         '<button type="button" class="js-glass" data-k="glass" data-glass aria-expanded="' + st.panel + '" aria-controls="' + id + '-panel" aria-label="Search and filter">' + svg('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>') + '</button>');
       panel.hidden = !st.panel;
       keep(cats, Object.keys(CATS).map(function (c) { return '<button type="button" data-k="c' + c + '" data-cat="' + c + '" aria-pressed="' + (st.cats.indexOf(c) >= 0) + '">' + CATS[c] + '</button>'; }).join(''));
       keep(acts, '<button type="button" class="js-b" data-k="show" data-show>Show ' + n + (n === 1 ? ' event' : ' events') + '</button><button type="button" class="js-b js-b--q" data-k="clear" data-clear>Clear all</button>');
-      keep(body, head(title(), 'Larkspur Falls Pie Festival, May 14 to 16') + order.map(function (c, i) {
+      keep(body, head(WHO + '’s three days of pie', 'Larkspur Falls Pie Festival, May 14 to 16') + order.map(function (c, i) {
         var open = st.open === c;
         return '<section class="js-ch" data-c="' + i + '"><h4><button type="button" data-k="' + id + 'ch' + c + '" data-ch="' + c + '" aria-expanded="' + open + '"><span><b>' + CHAPTERS[c][0] + '</b><small>' + CHAPTERS[c][1] + '</small></span><i aria-hidden="true"></i></button></h4>' + (open ? '<div class="js-in">' + content(c, list) + '</div>' : '') + '</section>';
       }).join(''));
     };
-    q.addEventListener('input', function () { st.q = q.value; st.open = 'when'; me.draw(); on('search', { q: st.q, hits: events().filter(hit) }); });
+    q.addEventListener('input', function () { st.q = q.value; st.open = 'when'; me.draw(); on('filter', LIST.filter(hit).length); });
     q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); acts.querySelector('[data-show]').click(); } });
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { st.panel = false; me.draw(); $('[data-glass]', bar).focus({ preventScroll: true }); } });
     el.addEventListener('click', function (ev) {
@@ -220,16 +195,16 @@
       var d = b.dataset;
       if ('glass' in d) { st.panel = !st.panel; me.draw(); if (st.panel) q.focus({ preventScroll: true }); return; }
       if ('mark' in d) { st.fav = !st.fav; st.open = 'when'; me.draw(); on('mark', { on: st.fav }); return; }
-      if (d.cat) { var i = st.cats.indexOf(d.cat); if (i < 0) st.cats.push(d.cat); else st.cats.splice(i, 1); st.open = 'when'; me.draw(); return; }
-      if ('show' in d) { st.panel = false; st.open = 'when'; me.draw(); var f = $('.js-in [data-open]', el) || $('[data-glass]', bar); f.focus({ preventScroll: true }); show(f); return; }
-      if ('clear' in d) { st.q = q.value = ''; st.cats = []; st.fav = false; st.panel = false; me.draw(); $('[data-glass]', bar).focus({ preventScroll: true }); return; }
-      if (d.ch) { st.open = st.open === d.ch ? '' : d.ch; me.draw(); return; }
+      if (d.cat) { var i = st.cats.indexOf(d.cat); if (i < 0) st.cats.push(d.cat); else st.cats.splice(i, 1); st.open = 'when'; me.draw(); on('filter', LIST.filter(hit).length); return; }
+      if ('show' in d) { on('show', { n: LIST.filter(hit).length, on: filtered() }); st.panel = false; st.open = 'when'; me.draw(); var f = $('.js-in [data-open]', el) || $('[data-glass]', bar); f.focus({ preventScroll: true }); show(f); return; }
+      if ('clear' in d) { on('clear'); st.q = q.value = ''; st.cats = []; st.fav = false; st.panel = false; me.draw(); $('[data-glass]', bar).focus({ preventScroll: true }); return; }
+      if (d.ch) { var was = st.open; st.open = was === d.ch ? '' : d.ch; me.draw(); on('chapter', { now: st.open, was: was }); return; }
       if (d.day) { st.day = d.day; st.card = null; me.draw(); return; }
-      if (d.open) { st.card = st.card === d.open ? null : d.open; me.draw(); on('open', { id: d.open }); return; }
-      if (d.set) { var v = favs().slice(), j = v.indexOf(d.set); if (j < 0) v.push(d.set); else v.splice(j, 1); T.set('favs', v); me.draw(); redrawAll(me); on('set', { id: d.set, on: j < 0 }); return; }
-      if (d.pin) { st.town = st.town === d.pin ? null : d.pin; me.draw(); return; }
+      if (d.open) { st.card = st.card === d.open ? null : d.open; me.draw(); on('open', { id: d.open, on: !!st.card }); return; }
+      if (d.set) { var v = favs().slice(), j = v.indexOf(d.set); if (j < 0) v.push(d.set); else v.splice(j, 1); T.set('favs', v); me.draw(); redrawAll(me); five(); on('set', { id: d.set, on: j < 0 }); return; }
+      if (d.pin) { st.town = st.town === d.pin ? null : d.pin; me.draw(); on('pin', st.town); return; }
       if (d.map) {
-        var e = events().filter(function (x) { return x.id === d.map; })[0]; on('map', { id: d.map, town: e.city }); st.open = 'where'; st.town = e.city; me.draw();
+        var e = LIST.filter(function (x) { return x.id === d.map; })[0]; on('map', { id: d.map, town: e.city }); st.open = 'where'; st.town = e.city; me.draw();
         var p = $('[data-pin="' + e.city + '"]', body); p.focus({ preventScroll: true }); show(p.closest('.js-in'));
       }
     });
@@ -257,278 +232,91 @@
     $('#flip-front').setAttribute('aria-hidden', on); $('#flip-back').setAttribute('aria-hidden', !on);
   });
 
-  /* ---------- 1. one person ---------- */
-  var who = $('#who');
-  who.value = T.get('name', '');
-  function one(touched) {
-    var s = T.get('sit', ''), n = T.get('name', ''), p = n || 'Someone';
-    $$('#sits button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === s); });
-    var v = { '': [p + '’s trip', 'Dates, places and things to do'], any: ['Fun things to do', 'Something for everyone, all summer long'], baker: ['Hello, bakers', 'Classes, tools and festivals for people who bake'], pie: [p + '’s three days of pie', 'Larkspur Falls Pie Festival, May 14 to 16'] }[s];
-    $('#p1').innerHTML = '<div class="js js--top">' + head(v[0], v[1]) + '<p class="js-fit" data-fit="' + (s === 'pie' && n ? 'yes' : 'no') + '">' + (s === 'pie' && n ? 'Only ' + esc(n) + ' would open this.' : s === 'baker' ? 'Any baker would open this.' : s === 'pie' ? 'It needs a name.' : 'Anybody would open this.') + '</p><div class="js-slots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>';
-    if (!touched) return;
-    if (s === 'pie' && n) T.done('person', 'The title names ' + n + ', the festival and the three days. The rest of the site follows from that line.');
-    else T.say('person', s === 'pie' ? 'That is one situation. Now type her name.' : s ? 'That fits a crowd. Find the line that only fits June.' : 'Good. Now say who ' + (n || 'she') + ' is.');
-  }
-  who.addEventListener('input', function () { T.set('name', who.value.trim()); one(true); refresh(); });
-  $('#sits').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { T.set('sit', b.dataset.v); one(true); finish(); } });
-
-  /* ---------- 2. the order ---------- */
-  var ol = $('#order-list');
-  function order() { return T.get('order', BAD); }
-  function two() {
-    var o = order(), first = { when: rows(events().slice(0, 2)), trips: tripsHTML(events().slice(0, 2)), where: '<div class="pw-noclick" inert>' + mapHTML(events()) + '</div>', roads: CLOSED }[o[0]];
-    $('#p2').innerHTML = '<div class="js">' + head(title(), 'Friday, 9 a.m.') + o.map(function (c, i) { return '<div class="js-ch js-ch--still" data-c="' + i + '"><div class="js-lab"><span><b>' + CHAPTERS[c][0] + '</b><small>' + CHAPTERS[c][1] + '</small></span></div>' + (i ? '' : '<div class="js-in">' + first + '</div>') + '</div>'; }).join('') + '</div>';
-  }
-  function listOrder() {
-    var o = order();
-    keep(ol, o.map(function (c, i) {
-      return '<li data-c="' + c + '"><span class="pw-grip" aria-hidden="true">' + svg('<path d="M9 6v.1M15 6v.1M9 12v.1M15 12v.1M9 18v.1M15 18v.1"/>') + '</span><span class="pw-order__n">' + CHAPTERS[c][0] + '</span>' +
-        '<button type="button" data-k="u' + c + '" data-up aria-label="Move up: ' + CHAPTERS[c][0] + '"' + (i ? '' : ' aria-disabled="true"') + '>' + svg('<path d="M6 15l6-6 6 6"/>') + '</button>' +
-        '<button type="button" data-k="d' + c + '" data-down aria-label="Move down: ' + CHAPTERS[c][0] + '"' + (i < o.length - 1 ? '' : ' aria-disabled="true"') + '>' + svg('<path d="M6 9l6 6 6-6"/>') + '</button></li>';
-    }).join(''));
-  }
-  function saveOrder(o) {
-    T.set('order', o); ordered(); listOrder(); two(); refresh();
-  }
-  function ordered() {
-    var o = order();
-    if (o[0] === 'when') T.done('order', 'The first thing she sees is the Opening Slice, at 10 this morning. ' + (o[3] === 'roads' ? 'The road closures wait at the bottom.' : 'The rest can wait its turn.'));
-    else T.say('order', { roads: 'The first thing she sees is a closed street, and that is tomorrow.', where: 'The first thing she sees is a map, before she knows what is on.', trips: 'The first thing she sees is a plan for the whole day. She still needs to know what is on.' }[o[0]]);
-  }
-  ol.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled')) return;
-    var o = order().slice(), i = o.indexOf(b.closest('li').dataset.c), j = i + ('up' in b.dataset ? -1 : 1), x = o[i]; o[i] = o[j]; o[j] = x; saveOrder(o);
-  });
-  ol.addEventListener('pointerdown', function (e) {
-    if (!e.target.closest('.pw-grip')) return;
-    e.preventDefault(); var li = e.target.closest('li'); li.classList.add('is-drag');
-    function move(ev) {
-      var up = li.previousElementSibling, dn = li.nextElementSibling, r;
-      if (up && (r = up.getBoundingClientRect()) && ev.clientY < r.top + r.height / 2) ol.insertBefore(up, li.nextSibling);
-      else if (dn && (r = dn.getBoundingClientRect()) && ev.clientY > r.top + r.height / 2) ol.insertBefore(dn, li);
-    }
-    function end() {
-      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
-      li.classList.remove('is-drag');
-      setTimeout(function () { saveOrder($$('li', ol).map(function (x) { return x.dataset.c; })); });   /* after the click that ends the drag */
-    }
-    window.addEventListener('pointermove', move); window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+  /* ---------- 1. chapters ---------- */
+  function ch(c) { return '“' + CHAPTERS[c][0] + '”'; }
+  new Site($('#p-chapters'), {}, function (what, d) {
+    if (what !== 'chapter') return;
+    if (d.now) T.done('chapters', 'You opened ' + ch(d.now) + (d.was ? ', and ' + ch(d.was) + ' closed.' : '.'));
+    else T.say('chapters', 'You closed ' + ch(d.was) + '. Now open another one.');
   });
 
-  /* ---------- 3. the card ---------- */
-  var FLY = [['x1', 'Fun for the whole family!'], ['what', 'Learn a crust that shatters. Two hours of cold butter and your own rolling pin.'], ['when', 'Friday, May 14, 2 to 4 p.m.'], ['where', 'Grange Hall, Larkspur Falls'], ['x2', 'You will never forget it!'], ['src', SITE + '/crust']];
-  var SLOT = { what: ['What it is', WHAT], when: ['When', 'Friday, May 14, 2 to 4 p.m.'], where: ['Where', 'Grange Hall, Larkspur Falls'], src: ['Event site', SITE + '/crust'], why: ['Why go', ''] };
-  var leave = [];
+  /* ---------- 2. a card ---------- */
+  new Site($('#p-card'), {}, function (what, d) {
+    if (what !== 'open') return;
+    var e = named(d.id);
+    if (d.on) T.done('card', 'The whole card for ' + e.name + ' is open.' + (e.note ? ' Good to know says something changed.' : ' Press the name again to close it.'));
+    else T.say('card', 'The card is closed. Press any name to open it again.');
+  });
+
+  /* ---------- 3. badges ---------- */
+  var MEANS = {
+    verified: ['mill', 'June can go. The event site confirms the day, the time and the town.'],
+    corrected: ['crust', 'June can go. An earlier notice was wrong, and the card has the fixed version.'],
+    expected: ['orchard', 'June can save the day, then check again. This year’s times are not posted.'],
+    unverified: ['auction', 'June should call first. Nobody has confirmed this one.']
+  }, badge = null;
   function three() {
-    var got = T.get('got', []);
-    keep($('#flyer'), '<p class="pw-flyer__t">Cold Butter Crust Class</p>' + FLY.map(function (f) {
-      var used = got.indexOf(f[0]) >= 0, no = leave.indexOf(f[0]) >= 0;
-      return '<button type="button" data-k="f' + f[0] + '" data-f="' + f[0] + '"' + (no ? ' data-no' : '') + ' aria-pressed="' + used + '">' + esc(f[1]) + (used ? '<span class="pw-tick">On the card</span>' : no ? '<span class="pw-tick">Leave it on the flyer</span>' : '') + '</button>';
-    }).join(''));
-    $('#draft').innerHTML = '<div class="pw-draft"><p class="pw-draft__t">Cold Butter Crust Class</p><dl>' + ['what', 'why', 'when', 'where', 'src'].map(function (k) {
-      var on = got.indexOf(k) >= 0;
-      return '<div' + (on ? ' class="is-on"' : '') + '><dt>' + SLOT[k][0] + '</dt><dd>' + (on ? (k === 'why' ? esc(T.get('why', '')) : esc(SLOT[k][1]).replace('/', '<wbr>/')) : 'Empty') + '</dd></div>';
-    }).join('') + '</dl></div>';
+    var read = T.get('read');
+    keep($('#badge-set'), Object.keys(BADGES).map(function (k) { return '<button type="button" class="pw-badge" data-k="b' + k + '" data-s="' + k + '" aria-pressed="' + (badge === k) + '">' + svg(BADGES[k][1]) + BADGES[k][0] + (read.indexOf(k) >= 0 ? '<span class="pds-vh">, read</span>' : '') + '</button>'; }).join(''));
+    var e = badge && named(MEANS[badge][0]);
+    $('#badge-card').innerHTML = e ? '<div class="pw-draft"><p class="pw-draft__t">' + esc(e.name) + '</p><p>' + DAYS[e.day][1] + ', ' + hours(e) + '<br>' + esc(e.venue) + ', ' + esc(e.city) + '</p>' + badgeHTML(badge) + (e.note ? '<p class="pw-draft__n"><b>Good to know</b> ' + esc(e.note) + '</p>' : '') + '</div>' :
+      '<div class="pw-draft pw-draft--none"><p>Press a badge to see a card that carries it.</p></div>';
   }
-  function add(k) {
-    var got = T.get('got', []).slice(); if (got.indexOf(k) < 0) got.push(k); T.set('got', got); three(); refresh();
-    var left = ['what', 'when', 'where', 'src', 'why'].filter(function (x) { return got.indexOf(x) < 0; });
-    if (!left.length) T.done('card', 'The card is finished. It says what, why, when and where, and it says who told you.');
-    else T.say('card', 'The “' + SLOT[k][0] + '” line is filled. Still empty: ' + left.map(function (x) { return SLOT[x][0].toLowerCase(); }).join(', ') + '.');
-  }
-  $('#flyer').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.f[0] === 'x') { if (leave.indexOf(b.dataset.f) < 0) leave.push(b.dataset.f); three(); T.say('card', '“' + (b.dataset.f === 'x1' ? FLY[0][1] : FLY[4][1]) + '” June cannot plan a day around that. Leave it on the flyer.'); }
-    else add(b.dataset.f);
-  });
-  $('#why').value = T.get('why', '');
-  $('#why-form').addEventListener('submit', function (e) {
-    e.preventDefault(); var v = $('#why').value.trim();
-    if (!v) { T.say('card', 'Write one line first. Say what June gets out of it.'); $('#why').focus(); return; }
-    T.set('why', v); add('why');
+  $('#badge-set').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    badge = b.dataset.s; var n = 4 - put('read', badge).length; three();
+    if (n) T.say('badges', MEANS[badge][1] + (n === 1 ? ' One badge to go.' : '')); else T.done('badges', MEANS[badge][1]);
   });
 
-  /* ---------- 4. the badge ---------- */
-  var VERDICT = {
-    verified: 'June drives to Grange Hall and the door is locked. The class moved, and her card said it was sure.',
-    corrected: 'The card now says Millrace, and June walks in on time. The badge says the first version was wrong and got fixed.',
-    expected: 'Nobody doubts the date. The town is the problem, so this badge sends her to ask the wrong question.',
-    unverified: 'That is honest, and June calls first. The organizer already answered, so you can do better.'
-  };
-  function four() {
-    var b = T.get('badge', '');
-    keep($('#docs'), '<div class="pw-doc"><p class="pw-doc__k">The flyer, printed in March</p><p class="pw-doc__v">Grange Hall, Larkspur Falls</p></div>' +
-      (T.get('opened', false) ? '<div class="pw-doc pw-doc--site" id="doc-site" tabindex="-1"><p class="pw-doc__k">The event site, updated May 3</p><p class="pw-doc__v">We moved! The Mill Loft, Millrace</p></div>' :
-        '<button type="button" class="pw-doc pw-doc--shut" id="open-site" data-k="open-site"><span class="pw-doc__k">' + SITE + '</span><span class="pw-btn">Open the event site</span></button>'));
-    keep($('#badges'), Object.keys(BADGES).map(function (k) { return '<button type="button" class="pw-badge" data-k="b' + k + '" data-s="' + k + '" aria-pressed="' + (b === k) + '">' + svg(BADGES[k][1]) + BADGES[k][0] + '</button>'; }).join(''));
-    var town = b === 'corrected' ? 'Millrace' : 'Larkspur Falls';
-    $('#checked').innerHTML = '<div class="pw-draft pw-draft--s" data-s="' + (b || 'none') + '"><p class="pw-draft__t">Cold Butter Crust Class</p><p>Friday, May 14, 2 to 4 p.m.<br>' + (b === 'corrected' ? 'The Mill Loft, ' : 'Grange Hall, ') + '<b>' + town + '</b></p>' + (b ? badgeHTML(b) : '<span class="pw-badge" data-s="none">No badge yet</span>') + '</div>';
-    var where = { verified: ['Larkspur Falls', 'Locked door'], corrected: ['Millrace', 'In class'], expected: ['Larkspur Falls', 'Asking the date'], unverified: ['Larkspur Falls', 'Calling first'] }[b];
-    $('#drive').innerHTML = '<div class="pw-map pw-map--drive" data-s="' + (b || 'none') + '">' + land(b === 'corrected' ? road('Larkspur Falls', 'Millrace') : '') +
-      ['Larkspur Falls', 'Millrace'].map(function (t) { return '<span class="pw-place" style="' + spot(t) + '">' + t + '</span>'; }).join('') +
-      (where ? '<span class="pw-june" style="' + spot(where[0]) + '"><b>June</b> ' + where[1] + '</span>' : '') + '</div>';
-  }
-  function judged() { var b = T.get('badge', ''); if (b === 'corrected') T.done('check', VERDICT.corrected); else if (b) T.say('check', VERDICT[b] + ' Try another badge.'); }
-  $('#docs').addEventListener('click', function (e) {
-    if (!e.target.closest('#open-site')) return;
-    T.say('check', 'The flyer and the event site name two different towns. Now pick a badge.');
-    T.set('opened', true); four(); refresh(); $('#doc-site').focus({ preventScroll: true });
-  });
-  $('#badges').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (!T.get('opened', false)) { T.say('check', b.dataset.s === 'unverified' ? 'True so far, because you have only read the flyer. Open the event site and you can do better.' : 'You have only read the flyer. Open the event site first, then pick a badge.'); return; }
-    T.set('badge', b.dataset.s); trial = ''; four(); refresh(); judged();
+  /* ---------- 4. search ---------- */
+  function events(n) { return n + (n === 1 ? ' event' : ' events'); }
+  new Site($('#p-search'), {}, function (what, d) {
+    if (what === 'filter') T.say('search', d ? (d === LIST.length ? 'All six events match. Type a word or press a category.' : (d === 1 ? 'One event matches' : d + ' events match') + '. Press Show ' + events(d) + '.') : 'Nothing matches. Try crust, Millrace or Sunday.');
+    if (what === 'show') { if (d.on && d.n && d.n < LIST.length) T.done('search', 'The list is down to ' + events(d.n) + '. Show every event brings back the rest.'); else T.say('search', d.n ? 'That shows everything. Open the magnifier and type a word first.' : 'Nothing matches yet. Press Clear all and try crust.'); }
+    if (what === 'clear') T.say('search', 'The filter is off, and all six events are back.');
   });
 
-  /* ---------- 5. three views ---------- */
-  /* The trial move lives here only, so the finished site and the brief keep the checked town. */
-  var view = 'when', vtown = null, trial = '', VIEWS = { when: 'When', where: 'Where', trips: 'Trips' };
+  /* ---------- 5. favorites ---------- */
+  new Site($('#p-save'), {}, function (what, d) {
+    var n = T.get('favs').length;
+    if (what === 'set') T.say('save', d.on ? 'Saved ' + named(d.id).name + '. Now press JUNE at the top.' : named(d.id).name + ' is not saved anymore.');
+    if (what === 'mark') {
+      if (!d.on) T.say('save', 'Every event is back. Your favorites are still saved.');
+      else if (n) T.done('save', 'Only your favorites are showing: ' + events(n) + '. Press JUNE again to see everything.');
+      else T.say('save', 'Nothing is saved yet. Press Show every event, then press SET on a card.');
+    }
+  });
+
+  /* ---------- 6. three views ---------- */
+  var view = 'when', vtown = 'Larkspur Falls', VIEWS = { when: 'When', where: 'Where', trips: 'Trips' };
   function five() {
-    var l = events(trial), t = trial || classTown(), p = $('#vpanel');
+    var p = $('#vpanel');
     $$('#vtabs [role=tab]').forEach(function (b) { var on = b.dataset.v === view; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     p.setAttribute('aria-labelledby', 'vt-' + view); p.dataset.v = view;
-    $('#move').textContent = trial ? 'Move it back to ' + classTown() : 'Try a move to Hollow Hill';
-    keep(p, view === 'when' ? rows(l, true) : view === 'trips' ? tripsHTML(l, true) :
-      mapHTML(l, { mark: true, town: vtown || t, route: road('Larkspur Falls', t) }) + '<div><h3 class="pw-view__t">' + (vtown || t) + '</h3>' + rows(l.filter(function (e) { return e.city === (vtown || t); }), true) + '</div>');
+    keep(p, view === 'when' ? rows(LIST, true) : view === 'trips' ? tripsHTML(LIST, true) :
+      mapHTML(LIST, { mark: true, town: vtown }) + '<div><h3 class="pw-view__t">' + vtown + '</h3>' + rows(LIST.filter(function (e) { return e.city === vtown; }), true) + '</div>');
   }
-  function saw(v) { var seen = T.get('seen', []).slice(); if (seen.indexOf(v) < 0) { seen.push(v); T.set('seen', seen); } }
   function look(v, focus) {
-    saw(view); saw(v); view = v; vtown = null; five(); if (focus) $('#vt-' + v).focus({ preventScroll: true });
-    told();
-  }
-  function told(back) {
-    var t = trial || classTown(), seen = T.get('seen', []), l = trips(events(trial))[0];
-    var now = { when: 'Your card is second on Friday, in ' + t + '.', where: 'Your card is on the ' + t + ' pin.', trips: l && l.leg.miles ? 'The drive to your card is ' + l.leg.min + ' minutes.' : 'Your card is in the same town, so there is no drive.' }[view];
-    var next = Object.keys(VIEWS).filter(function (v) { return seen.indexOf(v) < 0; })[0];
-    if (next) T.say('views', now + ' Now open ' + VIEWS[next] + '.');
-    else if (trial) T.say('views', now + ' Every view knows. Now move it back.');
-    else if (!T.get('moved', false)) T.say('views', now + ' Now try the move.');
-    else if (back || !T.isDone('views')) T.done('views', 'You changed it once and every view knew. It is back in ' + t + ', where the ' + (t === 'Millrace' ? 'event site says it is.' : 'flyer says it is. Step 4 checks that.'));
-    else T.say('views', now);
+    put('seen', view); var seen = put('seen', v); view = v; five(); if (focus) $('#vt-' + v).focus({ preventScroll: true });
+    var now = { when: 'When lists all six events in order.', where: 'Where puts them on a map. Press a town to see its events.', trips: 'Trips pairs two stops in a day and adds the drive.' }[v];
+    var next = Object.keys(VIEWS).filter(function (x) { return seen.indexOf(x) < 0; })[0];
+    if (next) T.say('views', now + ' Now open ' + VIEWS[next] + '.'); else T.done('views', now);
   }
   $('#vtabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) look(b.dataset.v); });
   $('#vtabs').addEventListener('keydown', function (e) {
-    var v = ['when', 'where', 'trips'], i = v.indexOf(view), j = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3, Home: 0, End: 2 }[e.key];
+    var v = Object.keys(VIEWS), i = v.indexOf(view), j = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3, Home: 0, End: 2 }[e.key];
     if (j !== undefined) { e.preventDefault(); look(v[j], true); }
   });
-  $('#vpanel').addEventListener('click', function (e) { var b = e.target.closest('[data-pin]'); if (b) { vtown = b.dataset.pin; five(); } });
-  $('#move').addEventListener('click', function () {
-    var back = !!trial; trial = back ? '' : 'Hollow Hill'; T.set('moved', true); saw(view); vtown = null; five(); told(back);
-  });
+  $('#vpanel').addEventListener('click', function (e) { var b = e.target.closest('[data-pin]'); if (b) { vtown = b.dataset.pin; five(); T.say('views', vtown + ' has ' + events(LIST.filter(function (x) { return x.city === vtown; }).length) + '.'); } });
 
-  /* ---------- 6. use it ---------- */
-  var JOBS = [['search', 'Press the magnifier, <b>Search and filter</b>, and type <b>crust</b>.'], ['set', 'Press <b>SET</b> on the card to save it.'], ['mark', 'Press the <b class="pw-nm"></b> mark to see only saved cards.'], ['map', 'Open the card and press <b>Show on map</b>.']];
-  function six() {
-    var d = T.get('jobs', []);
-    $('#tasks').innerHTML = JOBS.map(function (j) { var on = d.indexOf(j[0]) >= 0; return '<li' + (on ? ' class="is-on"' : '') + '><i aria-hidden="true">' + (on ? '✓' : '') + '</i><span>' + j[1] + (on ? '<span class="pds-vh"> Done.</span>' : '') + '</span></li>'; }).join('');
-    $$('.pw-nm').forEach(function (n) { n.textContent = friend(); });
-  }
-  function job(k, words) {
-    var d = T.get('jobs', []).slice(); if (d.indexOf(k) < 0) d.push(k); T.set('jobs', d); six();
-    if (d.length === JOBS.length) T.done('use', words + ' She found it, saved it and knows where to drive.'); else T.say('use', words);
-  }
-  var p6 = new Site($('#p6'), function (what, d) {
-    if (what === 'search' && norm(d.q).indexOf('crust') >= 0 && d.hits.some(function (e) { return e.id === 'crust'; })) job('search', 'There is your card.');
-    if (what === 'set' && d.id === 'crust' && d.on) job('set', 'Saved. The star stays on it in this browser.');
-    if (what === 'set' && d.id !== 'crust' && d.on) T.say('use', 'Saved. June still wants the crust class too.');
-    if (what === 'mark' && d.on) { if (T.get('favs', []).length) job('mark', 'Only her saved cards are left.'); else T.say('use', 'Nothing is saved yet. Press Show every event, then press SET on a card.'); }
-    if (what === 'map' && d.id === 'crust') job('map', 'The class is in ' + d.town + ', and the pin is lit.');
+  /* ---------- 7. card to map ---------- */
+  new Site($('#p-map'), { day: '2027-05-15', card: 'mill' }, function (what, d) {
+    if (what === 'map') T.done('map', named(d.id).name + ' is in ' + d.town + '. The pin is lit, and the events there are listed below it.');
+    if (what === 'pin') T.say('map', d ? d + ' has ' + events(LIST.filter(function (e) { return e.city === d; }).length) + ', listed under the map.' : 'Press a town to see what is there.');
   });
-
-  /* ---------- 7. the postcard ---------- */
-  var SECRETS = {
-    name: [function () { return friend() + ' Pennywhistle'; }, friend, 'Her first and last name'],
-    stay: ['Fern Street Cottages, 12 Fern Street, unit 4', 'the place we talked about', 'Where she sleeps, down to the unit'],
-    code: ['2580', 'in your texts', 'The code that opens the door'],
-    book: ['LF-20418', 'in your email', 'The number that can cancel her booking'],
-    away: ['I will water your plants while you are away, May 13 to 17.', '', 'The days her house is empty'],
-    tel: [' at 555-0142', '', 'Her phone number']
-  };
-  var SAFE = {
-    town: ['in Larkspur Falls', 'The town is on every poster. June needs it and a stranger already has it.'],
-    show: ['Saturday at 1 p.m.', 'The bake-off is public. Leave the time on, because June needs it.'],
-    site: [SITE, 'That is the festival’s own address. Keep the source on the site.']
-  };
-  var val = function (v) { return typeof v === 'function' ? v() : v; }, sent = false;
-  function cut() { return T.get('cut', []); }
-  function bit(k) {
-    var s = SECRETS[k];
-    if (!s) return '<button type="button" class="pw-w" data-k="w' + k + '" data-safe="' + k + '">' + SAFE[k][0] + '</button>';
-    if (cut().indexOf(k) >= 0) return val(s[1]) ? '<ins>' + esc(val(s[1])) + '</ins>' : '';
-    var v = val(s[0]);
-    return (v[0] === ' ' ? ' ' : '') + '<button type="button" class="pw-w" data-k="w' + k + '" data-cut="' + k + '">' + esc(v.trim()) + '</button>';
-  }
-  function seven() {
-    var c = cut(), n = Object.keys(SECRETS).length, all = c.length === n;
-    keep($('#postcard'), '<div class="pw-pc" data-all="' + all + '"><div class="pw-pc__msg"><p>Hi, ' + esc(friend()) + '!</p>' +
-      '<p>You are staying at ' + bit('stay') + ' ' + bit('town') + '. The door code is ' + bit('code') + '. The booking number is ' + bit('book') + '.</p>' +
-      '<p>The bake-off is ' + bit('show') + ' The desk will call you' + bit('tel') + '.</p><p>' + bit('away') + ' Have a slice for me.</p></div>' +
-      '<div class="pw-pc__to"><div class="pw-stamp pw-stamp--big" aria-hidden="true">' + greeting().replace(/g-clip/g, 'g-clip7') + '</div><p class="pw-pc__mark">' + (all ? 'Safe to send' : 'Not safe yet') + '</p>' +
-      '<p class="pw-pc__line">Made for ' + bit('name') + '</p><p class="pw-pc__line">Source: ' + bit('site') + '</p></div></div>');
-    $('#stranger').innerHTML = Object.keys(SECRETS).map(function (k) { var off = c.indexOf(k) >= 0; return '<li' + (off ? ' class="is-off"' : '') + '><span>' + SECRETS[k][2] + '</span>' + (off ? ' <b>Gone</b>' : '') + '</li>'; }).join('') + '<li class="is-ok"><span>Somebody named ' + esc(friend()) + ' is going to a pie festival</span></li>';
-    var left = n - c.length;
-    $('#count').textContent = left ? 'A stranger knows ' + left + (left === 1 ? ' private thing' : ' private things') : 'A stranger knows nothing private';
-    var sentNow = T.isDone('private');
-    $('#send').hidden = !all || sentNow; $('#again').hidden = !c.length;
-  }
-  $('#postcard').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.safe) { b.classList.add('is-safe'); T.say('private', SAFE[b.dataset.safe][1]); return; }
-    var c = cut().slice(); c.push(b.dataset.cut); T.set('cut', c);
-    var left = Object.keys(SECRETS).length - c.length, words = { 5: 'Five', 4: 'Four', 3: 'Three', 2: 'Two' };
-    T.say('private', left ? 'Gone: ' + SECRETS[b.dataset.cut][2].toLowerCase() + '. ' + (left === 1 ? 'One more to find.' : words[left] + ' more to find.') : 'All a stranger knows now is that somebody named ' + friend() + ' is going to a pie festival.');
-    seven(); var next = $('#postcard [data-cut]') || $('#send'); if (!next.hidden) next.focus({ preventScroll: true });
-  });
-  $('#send').addEventListener('click', function () {
-    T.done('private', 'Practice sent, and nothing left this page. On a real one, text her the link and the door code separately.'); seven(); refresh();
-    $('#again').focus({ preventScroll: true });
-  });
-  $('#again').addEventListener('click', function () { T.set('cut', []); seven(); T.say('private', 'The postcard is full again. Find all six.'); var n = $('#postcard [data-cut]'); if (n) n.focus({ preventScroll: true }); });
 
   /* ---------- the finish ---------- */
-  var pf = new Site($('#pf'));
+  new Site($('#pf'), { open: '' });
   $('#gift').innerHTML = greeting().replace(/g-clip/g, 'g-clipg');
-  var STEPS = ['person', 'order', 'card', 'check', 'views', 'use', 'private'];
-  function ok(id) { return T.isDone(id) && (id !== 'person' || (T.get('sit', '') === 'pie' && !!T.get('name', ''))) && (id !== 'order' || order()[0] === 'when') && (id !== 'check' || badge() === 'corrected'); }
-  function brief() {                             /* heading, what the visitor made, the step that makes it true */
-    var o = T.get('order', BAD), crust = events()[1];
-    return [
-      ['One person, one situation', friend() + ', a pie baker with three days at her first pie festival', 'person'],
-      ['What comes first', CHAPTERS[o[0]][0] + ', then ' + o.slice(1).map(function (c) { return CHAPTERS[c][0].replace(/^The /, 'the ').replace(/^Two /, 'two ').replace(/^Road /, 'road '); }).join(', '), 'order'],
-      ['One card per event, in one list', 'What it is, why go, when, where, event site, badge', 'card'],
-      ['The first card', crust.name + ', ' + crust.venue + ', ' + crust.city + '. ' + crust.why, 'card'],
-      ['Checked against the organizer', BADGES[crust.status][0], 'check'],
-      ['Views drawn from that list', 'When, where and trips', 'views'],
-      ['Tried on a phone, with one hand', 'Find it, save it, show it on the map', 'use'],
-      ['Left off the site, sent by text', 'Full name, address and unit, door code, booking number, dates away, phone number', 'private']
-    ];
-  }
-  function finish() {
-    var left = STEPS.filter(function (s) { return !ok(s); }), mine = T.get('mine', {});
-    $('#fin-h').textContent = friend() + (left.length ? '’s site so far' : '’s site is ready.');
-    $('#fin-open').hidden = !left.length;
-    $('#fin-open').textContent = left.length === 1 ? 'One step is still open. The brief shows which one.' : left.length + ' steps are still open. The brief shows which ones.';
-    keep($('#brief'), '<p class="pw-brief__t">A site for one friend</p><dl>' + brief().map(function (b, i) {
-      var n = STEPS.indexOf(b[2]) + 1;
-      return '<div><dt>' + esc(b[0]) + '</dt><dd>' + (ok(b[2]) ? esc(b[1]) : '<span class="pw-todo">Not done yet.</span> <a href="#' + b[2] + '" data-k="go' + i + '">Go to step ' + n + '</a>') + '</dd>' +
-        '<dd class="pw-mine"><label for="mine' + i + '">Mine<span class="pds-vh">: ' + esc(b[0]) + '</span></label><input id="mine' + i + '" data-k="mine' + i + '" data-i="' + i + '" type="text" maxlength="160" autocomplete="off" value="' + esc(mine[i] || '') + '"></dd></div>';
-    }).join('') + '</dl>');
-  }
-  $('#brief').addEventListener('input', function (e) { var m = Object.assign({}, T.get('mine', {})); m[e.target.dataset.i] = e.target.value; T.set('mine', m); });
-  document.addEventListener('tut:done', finish);
-  $('#copy').addEventListener('click', function () {
-    var text = 'A site for one friend\n\n' + brief().map(function (b, i) { return (i + 1) + '. ' + b[0] + '\n   ' + friend() + '’s: ' + (ok(b[2]) ? b[1] : 'Not done yet') + '\n   Mine: ' + (T.get('mine', {})[i] || ''); }).join('\n\n') + '\n';
-    function said() { $('#copied').textContent = 'Copied. Paste it anywhere you plan.'; }
-    function old() {
-      var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
-      var good = false; try { good = document.execCommand('copy'); } catch (e) { /* refused */ } t.remove(); $('#copy').focus({ preventScroll: true });
-      if (good) said(); else $('#copied').textContent = 'This browser would not copy. Select the brief and copy it by hand.';
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(said, old); else old();
-  });
-
-  function refresh() { two(); redrawAll(); six(); seven(); finish(); five(); }
-  one(!!T.get('sit', '')); listOrder(); three(); four(); refresh();
-  if (T.isDone('order')) ordered();
-  if (T.get('badge', '')) judged();
+  three(); five();
 })();

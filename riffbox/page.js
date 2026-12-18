@@ -1,5 +1,5 @@
 /* RiffBox tutorial. The markers, the note names, the neck and the voice are ported from RiffBox.
-   One neck belongs to the visitor. Every step draws it and every step may change it. */
+   The controls work as they do in the app. One neck belongs to the visitor, and every control on the page changes it. */
 (function () {
   'use strict';
 
@@ -119,57 +119,63 @@
     if (ac.state === 'suspended') ac.resume();
     return ac;
   }
-  function tone(midi, length) {
-    if (!soundOn || !audio()) return;
-    var t = ac.currentTime, end = t + (length || 1.3), gain = ac.createGain(), hz = 440 * Math.pow(2, (midi - 69) / 12);
+  /* hold: ring until the returned function is called */
+  function tone(midi, hold) {
+    if (!soundOn || !audio()) return null;
+    var t = ac.currentTime, end = t + (hold ? 30 : 1.3), made = [], gain = ac.createGain(), hz = 440 * Math.pow(2, (midi - 69) / 12);
     gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(0.34, t + 0.014);
-    gain.gain.setValueAtTime(0.34, end); gain.gain.exponentialRampToValueAtTime(0.0001, end + 0.035);
+    if (!hold) { gain.gain.setValueAtTime(0.34, end); gain.gain.exponentialRampToValueAtTime(0.0001, end + 0.035); }
     gain.connect(bus);
     [[1, 'triangle', 1], [2, 'sine', 0.32], [3, 'sine', 0.14]].forEach(function (h) {
       var o = ac.createOscillator(), g = ac.createGain();
       o.type = h[1]; o.frequency.value = hz * h[0]; g.gain.value = h[2] / 1.46;
-      o.connect(g); g.connect(gain); o.start(t); o.stop(end + 0.055);
+      o.connect(g); g.connect(gain); o.start(t); o.stop(end + 0.055); made.push(o);
     });
+    return function () {
+      var n = ac.currentTime; gain.gain.cancelScheduledValues(n); gain.gain.setTargetAtTime(0.0001, n, 0.03);
+      made.forEach(function (o) { o.stop(n + 0.25); });
+    };
   }
 
   /* ---------- the visitor's neck ---------- */
   var T = window.Tutorial, $ = function (id) { return document.getElementById(id); };
   var me = T.get('neck', null);
-  if (!me || !setOf(me.scale) || !Array.isArray(me.add) || !Array.isArray(me.hid)) me = { key: 9, scale: 'Major (Ionian)', add: [], hid: [] };
-  var frets = T.get('frets', 15) === 22 ? 22 : 15, found = T.get('found', []), shapes = T.get('shapes', []), path = T.isDone('go') ? 7 : 0, pick = 0;
-  var PATH = ['0:0', '0:3', '1:0', '1:1', '1:2', '2:0', '2:2'];
+  if (!me || !setOf(me.scale) || !(me.key >= 0 && me.key < 12)) me = { key: 9, scale: 'Major (Ionian)', other: false };
+  me.add = []; me.hid = []; /* as in the app, notes you add or hide are gone after a reload */
+  var frets = T.get('frets', 15) === 22 ? 22 : 15, shapes = T.get('shapes', []), pick = 0;
+  soundOn = T.get('sound', true) !== false;
+  if (!Array.isArray(shapes)) shapes = [];
 
+  function word(iv, set) { return iv === 6 && set.iv.indexOf(7) !== -1 && set.iv.indexOf(6) !== -1 && set.iv.indexOf(5) === -1 ? 'aug 4' : IV[iv]; }
+  /* The other name of a black key, offered only when the scale reads without double sharps or flats. */
+  function otherName(pc, set) {
+    if (SHARPS[pc].length === 1) return null;
+    var now = keyFor(pc, set), alt = (now[1] === '♯' ? FLATS : SHARPS)[pc].split('');
+    return set.iv.some(function (iv) { return nameIn(alt[0], alt[1], set, pc + iv).length > 2; }) ? null : alt;
+  }
   function view() {
-    var set = setOf(me.scale), k = keyFor(me.key, set);
-    return { set: set, key: k.join(''), title: k.join('') + ' ' + set.name,
-      name: function (pc) { return nameIn(k[0], k[1], set, pc); },
+    var set = setOf(me.scale), first = keyFor(me.key, set), alt = otherName(me.key, set), k = me.other && alt ? alt : first;
+    return { set: set, key: k.join(''), title: k.join('') + ' ' + set.name, offer: alt ? (k === alt ? first : alt).join('') : '',
+      name: function (pc) { var n = nameIn(k[0], k[1], set, pc); return n.length > 2 ? (k[1] === '♭' ? FLATS : SHARPS)[mod(pc)] : n; },
       member: function (iv) { return set.iv.indexOf(iv) !== -1; },
       on: function (iv) { return set.iv.indexOf(iv) !== -1 ? me.hid.indexOf(iv) === -1 : me.add.indexOf(iv) !== -1; },
       edited: me.add.length + me.hid.length > 0 };
   }
-  function is(key, scale) { return me.key === key && me.scale === scale; }
-  function hasDim5() { return view().on(6); }
-  function ready(step) {
-    if (step === 'roots') return me.key === 4;
-    if (step === 'add') return is(4, 'Minor Pentatonic') || (is(4, 'Blues') && T.isDone('add'));
-    if (step === 'blues') return (is(4, 'Blues') && T.isDone('blues')) || (is(4, 'Minor Pentatonic') && hasDim5());
-    return is(4, 'Blues');
-  }
+  function plain() { return view().title.replace(/[()]/g, ''); }
 
   /* One neck, upright, nut at the top, low E on the left. from and to are frets. */
   function neckSVG(o) {
     var v = view(), W = 352, left = 34, gap = 56, padR = 38, first = o.from, x = function (s) { return left + s * gap; };
-    var rows = [], y = 26, f; W = left + 5 * gap + padR;
-    for (f = first; f <= o.to; f++) { var h = f === 0 ? 54 : f <= 4 ? 52 * Math.pow(2, (4 - f) / 12) : 52; rows[f] = [y, y + h]; y += h; }
-    /* side: the same neck turned a quarter, nut at the left and low E at the bottom */
-    var side = o.side, H = y + 4, nut = first === 0 ? rows[0][1] : rows[first][0], bl = left - 14, bw = 5 * gap + 28, s = '';
-    function at(px, py) { return side ? [py, 338 - px] : [px, py]; }
-    function rect(rx, ry, w, h) { return side ? [ry, 338 - rx - w, h, w] : [rx, ry, w, h]; }
+    var rows = [], y = 26, f, k = o.to > 15 ? 15 / o.to : 1; W = left + 5 * gap + padR;
+    for (f = first; f <= o.to; f++) { var h = (f === 0 ? 54 : f <= 4 ? 52 * Math.pow(2, (4 - f) / 12) : 52) * k; rows[f] = [y, y + h]; y += h; }
+    var H = y + 4, nut = first === 0 ? rows[0][1] : rows[first][0], bl = left - 14, bw = 5 * gap + 28, s = '';
+    function at(px, py) { return [px, py]; }
+    function rect(rx, ry, w, h) { return [rx, ry, w, h]; }
     function box(r, a) { a.x = f2(r[0]); a.y = f2(r[1]); a.width = f2(r[2]); a.height = f2(r[3]); return a; }
     function line(x1, y1, x2, y2, a) { var p = at(x1, y1), q = at(x2, y2); a.x1 = f2(p[0]); a.y1 = f2(p[1]); a.x2 = f2(q[0]); a.y2 = f2(q[1]); return tag('line', a); }
     var board = rect(bl, nut, bw, y - nut);
     s += tag('rect', box(board, { fill: '#fbf8f1' }));
-    if (o.grain) s += tag('svg', box(board, { viewBox: side ? '0 0 562 222' : '0 0 222 562', preserveAspectRatio: 'xMidYMid slice' }), '<image href="assets/maple-grain.webp" width="222" height="562" opacity=".2"' + (side ? ' transform="translate(0 222) rotate(-90)"' : '') + '/>');
+    if (o.grain) s += tag('svg', box(board, { viewBox: '0 0 222 562', preserveAspectRatio: 'xMidYMid slice' }), '<image href="assets/maple-grain.webp" width="222" height="562" opacity=".2"/>');
     for (f = Math.max(1, first); f <= o.to; f++) {
       var t = rows[f][0], b = rows[f][1], mid = (t + b) / 2, mark = MARKED.indexOf(f) !== -1;
       if (mark) (f === 12 ? [-46, 46] : [0]).forEach(function (off) {
@@ -177,40 +183,37 @@
         s += tag('polygon', { fill: '#e5ddcd', points: [[c - w * 0.88, mid - 8], [c + w * 0.88, mid - 8], [c + w, mid + 8], [c - w, mid + 8]].map(function (p) { return at(p[0], p[1]).map(f2).join(' '); }).join(' ') });
       });
       s += line(bl, b, bl + bw, b, { stroke: mark ? '#8f836a' : '#cfc7b6' });
-      if (mark) s += tag('text', { x: side ? f2(mid) : -2, y: side ? 337 : f2(b - 2), 'text-anchor': side ? 'middle' : null, 'class': 'rb-fret', fill: '#5f584c', 'font-size': side ? 14 : 16 }, f);
+      if (mark) s += tag('text', { x: -2, y: f2(b - 2), 'class': 'rb-fret', fill: '#5f584c', 'font-size': 16 }, f);
     }
     if (first === 0) s += tag('rect', box(rect(bl, nut - 8, bw, 8), { rx: 3, fill: '#6f6857' }));
     ['E', 'A', 'D', 'G', 'B', 'e'].forEach(function (n, i) {
       s += line(x(i), nut, x(i), y, { stroke: '#bdb4a2', 'stroke-width': WIRE[i] });
-      s += tag('text', { x: side ? 8 : x(i), y: side ? 343 - x(i) : 13, 'text-anchor': 'middle', 'class': 'rb-fret', fill: '#5f584c', 'font-size': side ? 14 : 16 }, n);
+      s += tag('text', { x: x(i), y: 13, 'text-anchor': 'middle', 'class': 'rb-fret', fill: '#5f584c', 'font-size': 16 }, n);
     });
-    s += notes(v, o, function (st, fr) { return at(x(st), (rows[fr][0] + rows[fr][1]) / 2 - (fr === 0 ? 4 : 0)); }, 15.2, function (st, fr) { return rect(x(st) - gap / 2, rows[fr][0], gap, rows[fr][1] - rows[fr][0]); });
-    return side ? { W: H, H: 342, inner: s } : { W: W, H: H, inner: s };
+    s += notes(v, o, function (st, fr) { return at(x(st), (rows[fr][0] + rows[fr][1]) / 2 - (fr === 0 ? 4 : 0)); }, k < 1 ? 11.5 : 15.2, function (st, fr) { return rect(x(st) - gap / 2, rows[fr][0], gap, rows[fr][1] - rows[fr][0]); });
+    return { W: W, H: H, inner: s };
   }
   function notes(v, o, at, r, cell) {
     var s = '', n = 0;
     for (var f = o.from; f <= o.to; f++) for (var st = 0; st < 6; st++) {
       var midi = TUNING[st] + f, iv = mod(midi - me.key); if (!v.on(iv)) continue;
-      var k = st + ':' + f, p = at(st, f), c = cell(st, f), out = !v.member(iv), name = v.name(midi), label = spoken(name) + ', ' + (out ? 'added, ' : '') + IV[iv] + ', ' + STRING[st] + ', ' + (f ? 'fret ' + f : 'open');
-      var deco = '', order = o.path ? PATH.indexOf(k) : -1;
-      if (o.found && iv === 0) { var got = found.indexOf(k) !== -1; if (got) { deco = tag('circle', { cx: f2(p[0]), cy: f2(p[1]), r: f2(r + 5), fill: 'none', stroke: '#24211c', 'stroke-width': 3 }); label += ', found'; } }
-      if (order !== -1) { var next = order === path; deco = tag('circle', { cx: f2(p[0]), cy: f2(p[1]), r: f2(r + 6), fill: 'none', stroke: '#24211c', 'stroke-width': next ? 3.5 : 1.5, 'stroke-dasharray': order < path || next ? null : '3 3', 'class': next ? 'rb-next' : null }); label += next ? ', play this next' : order < path ? ', played' : ', number ' + (order + 1) + ' of 7'; }
-      s += '<g role="button" tabindex="' + (n++ ? -1 : 0) + '" class="rb-n" data-k="' + k + '" data-iv="' + iv + '" data-midi="' + midi + '" data-out="' + (out ? 1 : 0) + '" aria-label="' + label + '"><rect class="rb-hit" x="' + f2(c[0]) + '" y="' + f2(c[1]) + '" width="' + f2(c[2]) + '" height="' + f2(c[3]) + '" fill="transparent"/>' + deco + '<g class="rb-ink">' + marker(p[0], p[1], r, iv, name, out) + '</g></g>';
+      var k = st + ':' + f, p = at(st, f), c = cell(st, f), out = !v.member(iv), name = v.name(midi), label = spoken(name) + ', ' + (out ? 'added, ' : '') + word(iv, v.set) + ', ' + STRING[st] + ', ' + (f ? 'fret ' + f : 'open');
+      s += '<g role="button" tabindex="' + (n++ ? -1 : 0) + '" class="rb-n" data-k="' + k + '" data-iv="' + iv + '" data-midi="' + midi + '" data-out="' + (out ? 1 : 0) + '" aria-label="' + label + '"><rect class="rb-hit" x="' + f2(c[0]) + '" y="' + f2(c[1]) + '" width="' + f2(c[2]) + '" height="' + f2(c[3]) + '" fill="transparent"/><g class="rb-ink">' + marker(p[0], p[1], r, iv, name, out) + '</g></g>';
     }
     return s;
   }
 
   /* ---------- necks on the page ---------- */
   var NECKS = [
-    { id: 'neck-play', step: 'play', from: 0, to: 5 },
-    { id: 'neck-set', step: 'set', from: 0, to: 12, short: 5 },
-    { id: 'neck-roots', step: 'roots', from: 0, to: 12, found: true },
-    { id: 'neck-add', step: 'add', from: 0, to: 12, short: 5 },
-    { id: 'neck-blues', step: 'blues', from: 0, to: 12, short: 5 },
-    { id: 'neck-go', step: 'go', from: 0, to: 15, path: true }
+    { id: 'n-neck', step: 'neck', from: 0, to: 5 },
+    { id: 'n-menu', step: 'menu', from: 0, to: 15 },
+    { id: 'n-scale', step: 'scale', from: 0, to: 12, short: 5 },
+    { id: 'n-key', step: 'key', from: 0, to: 12, short: 5 },
+    { id: 'n-notes', step: 'notes', from: 0, to: 12, short: 5 },
+    { id: 'n-setup', step: 'setup', from: 0, to: 15 }
   ];
-  /* A phone shows five frets under the controls. A wide screen lays the finished neck on its side. */
-  var narrow = matchMedia('(max-width:899px)'), wide = matchMedia('(min-width:1200px)');
+  /* A phone shows five frets under the controls. */
+  var narrow = matchMedia('(max-width:899px)');
   function keepFocus(host, draw) {
     var a = document.activeElement, k = a && host.contains(a) && a.dataset.k;
     draw();
@@ -222,13 +225,11 @@
   }
   function drawNeck(n) {
     var host = $(n.id), v = view(), name = spoken(v.title) + (v.edited ? ', notes edited' : '');
-    if (n.id === 'neck-go') n.to = frets;
-    var line = n.path && ready('go'), side = !!n.path && wide.matches, to = n.short && narrow.matches && !n.whole ? n.short : n.to;
-    host.dataset.side = side ? 1 : '';
-    if (n.path) $('go-again').hidden = !line || path < 7;
+    if (n.step === 'setup') n.to = frets;
+    var to = n.short && narrow.matches && !n.whole ? n.short : n.to;
     keepFocus(host, function () {
-      var d = neckSVG({ from: n.from, to: to, grain: true, found: n.found, path: line, side: side });
-      host.innerHTML = '<p class="rb-title"><b>' + v.title + '</b>' + (v.edited ? '<span class="rb-edited">EDITED</span>' : '') + '</p>' +
+      var d = neckSVG({ from: n.from, to: to, grain: true });
+      host.innerHTML = (n.step === 'neck' ? '<p class="rb-title"><b>' + flat(v.title) + '</b>' + (v.edited ? '<span class="rb-edited">EDITED</span>' : '') + '</p>' : '') +
         '<svg class="rb-neck" viewBox="0 0 ' + f2(d.W) + ' ' + f2(d.H) + '" role="group" aria-label="Guitar neck, ' + name + '. Use the arrow keys to move and Enter to play.">' + d.inner + '</svg>';
     });
   }
@@ -245,125 +246,167 @@
     keepFocus(el, function () { el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Fret ' + f + ' of your neck, ' + spoken(v.title) + '">' + s + '</svg>'; });
   }
 
-  /* ---------- the headstock menu ---------- */
-  function barName() { return view().title.replace(/[()]/g, ''); }
-  function openBar(on) { $('set-panel').hidden = !on; $('set-bar').setAttribute('aria-expanded', String(on)); }
-  $('set-bar').addEventListener('click', function () {
-    var on = $('set-panel').hidden; openBar(on);
-    T.say('set', !on || T.isDone('set') ? setLine() : is(4, 'Minor Pentatonic') ? setLine() + ' Change it, then set it back yourself.' : 'The menu is open. ' + setLine());
-  });
+  /* ---------- the app's menu. data-menu lists the parts a step shows; data-map adds a link to each part's step ---------- */
+  var PARTS = { bar: ['', 'menu', 3], scale: ['SCALE', 'scale', 4], key: ['KEY', 'key', 5], notes: ['NOTES', 'notes', 6], hw: ['', 'setup', 7] };
+  var KEYCAP = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], menus = Array.prototype.slice.call(document.querySelectorAll('[data-menu]'));
+  function part(p, id, map) {
+    var go = map && PARTS[p] ? '<a class="rb-go" href="#' + PARTS[p][1] + '">Step ' + PARTS[p][2] + '</a>' : '', L = id + p;
+    if (p === 'bar') return '<div class="rb-bar" data-bar></div>';
+    if (p === 'scale') return '<div class="rb-field"><div class="rb-lab"><span id="' + L + '">SCALE</span>' + go + '</div><button type="button" class="rb-trig" data-trig aria-haspopup="listbox" aria-expanded="false"></button><div class="rb-list" role="listbox" aria-labelledby="' + L + '" hidden>' +
+      SCALES.map(function (g, i) { return '<div role="group" aria-labelledby="' + L + i + '"><p id="' + L + i + '">' + g[0] + '</p>' + g[2].map(function (s, r) { return '<button type="button" role="option" tabindex="-1" data-n="' + s[0] + '" data-col="' + i + '" data-row="' + r + '">' + s[0].replace(/\((.*)\)/, '<small>$1</small>') + '</button>'; }).join('') + '</div>'; }).join('') + '</div></div>';
+    if (p === 'key') return '<div class="rb-field"><div class="rb-lab"><span id="' + L + '">KEY</span><button type="button" class="rb-spell" data-spell hidden></button>' + go + '</div><div class="rb-keys" role="group" aria-labelledby="' + L + '">' +
+      KEYCAP.map(function (pc) { var two = SHARPS[pc].length > 1; return '<button type="button" data-pc="' + pc + '" aria-label="' + spoken(SHARPS[pc]) + (two ? ' or ' + spoken(FLATS[pc]) : '') + '"' + (two ? ' class="rb-two-names"' : '') + '><span>' + SHARPS[pc] + '</span>' + (two ? '<span>' + flat(FLATS[pc]) + '</span>' : '') + '</button>'; }).join('') + '</div></div>';
+    if (p === 'notes') return '<div class="rb-field"><div class="rb-lab"><span id="' + L + '">NOTES</span><small>tap a note to show or hide it</small>' + go + '</div><div class="rb-notes" role="group" aria-labelledby="' + L + '">' +
+      KEYCAP.map(function (iv) { return '<button type="button" data-iv="' + iv + '"></button>'; }).join('') + '</div></div>';
+    if (p === 'status') return '<p class="rb-status"><span data-status></span><button type="button" data-reset-notes>Reset notes</button></p>';
+    if (p === 'count') return '<p class="rb-status"><span data-status></span></p>';
+    return '<div class="rb-hw"><button type="button" class="rb-sound" data-sound></button><div class="rb-two" role="group" aria-labelledby="' + L + '"><span class="rb-lab" id="' + L + '">FRETS</span><button type="button" data-frets="15" aria-label="Show 15 frets">15</button><button type="button" data-frets="22" aria-label="Show 22 frets">22</button></div>' + go + '</div>';
+  }
+  menus.forEach(function (m, i) { m.innerHTML = m.dataset.menu.split(' ').map(function (p) { return part(p, 'm' + i, m.hasAttribute('data-map')); }).join(''); });
+
+  /* the fallback flat is wide, so it is pulled in */
+  function flat(t) { return t.replace('♭', '<span class="rb-flat">♭</span>'); }
+  function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
   function drawMenus() {
-    var v = view();
-    document.querySelectorAll('[data-bar]').forEach(function (b) { b.innerHTML = '<b>' + v.title.replace(/\((.*)\)/, '<small>$1</small>') + '</b>' + (v.edited ? '<span class="rb-edited">EDITED</span>' : '') + (b.id ? '<i aria-hidden="true"></i>' : ''); });
-    if ($('set-panel').hidden) $('set-name').textContent = barName();
-    document.querySelectorAll('[data-scale]').forEach(function (s) { s.value = me.scale; });
-    document.querySelectorAll('[data-status]').forEach(function (s) {
+    var v = view(), bar = '<b>' + flat(v.title).replace(/\((.*)\)/, '<small>$1</small>') + '</b>' + (v.edited ? '<span class="rb-edited">EDITED</span>' : '');
+    each('[data-bar]', function (b) { b.innerHTML = bar + (b.id ? '<i aria-hidden="true"></i>' : b.closest('[data-map]') ? '<a class="rb-go" href="#menu">Step 3</a>' : ''); });
+    each('[data-trig]', function (b) { b.innerHTML = '<b>' + me.scale.replace(/\((.*)\)/, '<small>$1</small>') + '</b><i aria-hidden="true"></i>'; b.setAttribute('aria-label', 'Scale: ' + me.scale); });
+    each('.rb-list [role="option"]', function (o) { o.setAttribute('aria-selected', String(o.dataset.n === me.scale)); });
+    each('[data-status]', function (s) {
       function list(a) { return a.map(function (iv) { return v.name(me.key + iv); }).join(', '); }
-      var t = [me.add.length ? list(me.add) + ' added' : '', me.hid.length ? list(me.hid) + ' hidden' : ''].filter(Boolean).join(', ');
-      s.textContent = t || 'All ' + v.set.iv.length + ' notes of the scale';
+      s.textContent = [me.hid.length ? list(me.hid) + ' hidden' : '', me.add.length ? list(me.add) + ' added' : ''].filter(Boolean).join(' · ') || 'All ' + v.set.iv.length + ' notes of the scale';
     });
-    document.querySelectorAll('[data-reset-notes]').forEach(function (b) { b.disabled = !v.edited; });
-    document.querySelectorAll('[data-keys] button').forEach(function (b) {
-      var pc = +b.dataset.pc, n = keyFor(pc, v.set).join(''); b.textContent = n; b.setAttribute('aria-label', spoken(n)); b.setAttribute('aria-pressed', String(pc === me.key));
-    });
-    document.querySelectorAll('[data-notes] button').forEach(function (b) {
+    each('[data-reset-notes]', function (b) { b.disabled = !v.edited; });
+    each('.rb-keys button', function (b) { b.setAttribute('aria-pressed', String(+b.dataset.pc === me.key)); });
+    each('[data-spell]', function (b) { b.hidden = !v.offer; b.textContent = 'Spell as ' + v.offer; b.setAttribute('aria-label', 'Spell the key as ' + spoken(v.offer)); });
+    each('.rb-notes button', function (b) {
       var iv = +b.dataset.iv, on = v.on(iv), mem = v.member(iv), n = v.name(me.key + iv);
       b.setAttribute('aria-pressed', String(on));
-      b.setAttribute('aria-label', spoken(n) + ', ' + IV[iv] + (mem ? '' : ', outside the scale'));
-      b.innerHTML = icon(on ? marker(30, 30, 19, iv, n, !mem) : socket(30, 30, 19, iv, n, mem)) + '<span>' + IV[iv] + '</span>';
+      b.setAttribute('aria-label', spoken(n) + ', ' + word(iv, v.set) + (mem ? '' : ', not in the scale') + (on ? ', shown' : ', hidden'));
+      b.innerHTML = icon(on ? marker(30, 30, 19, iv, n, !mem) : socket(30, 30, 19, iv, n, mem)) + '<span>' + word(iv, v.set) + '</span>';
     });
+    each('[data-frets]', function (b) { b.setAttribute('aria-pressed', String(+b.dataset.frets === frets)); });
+    each('[data-sound]', function (b) { b.setAttribute('aria-pressed', String(soundOn)); b.innerHTML = 'Sound <b>' + (soundOn ? 'ON' : 'OFF') + '</b>'; });
+    /* leaving with your own neck */
+    $('close-name').textContent = plain(); $('close-scale').textContent = me.scale; $('close-key').textContent = v.key; $('close-frets').textContent = frets;
   }
-  document.querySelectorAll('[data-scale]').forEach(function (s) {
-    s.innerHTML = SCALES.map(function (g) { return '<optgroup label="' + g[0] + '">' + g[2].map(function (x) { return '<option>' + x[0] + '</option>'; }).join('') + '</optgroup>'; }).join('');
-    s.addEventListener('change', function () { setScale(s.value, s.id === 'scale-blues'); });
-  });
-  document.querySelectorAll('[data-keys]').forEach(function (k) {
-    for (var i = 0; i < 12; i++) { var b = document.createElement('button'); b.type = 'button'; b.dataset.pc = i; k.appendChild(b); }
-    k.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { me.key = +b.dataset.pc; tone(52 + mod(me.key - 4)); changed(); checkSet(); } });
-  });
-  document.querySelectorAll('[data-notes]').forEach(function (k) {
-    for (var i = 0; i < 12; i++) { var b = document.createElement('button'); b.type = 'button'; b.dataset.iv = i; k.appendChild(b); }
-    k.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) toggle(+b.dataset.iv); });
-  });
-  document.querySelectorAll('[data-reset-notes]').forEach(function (b) { b.addEventListener('click', function () { me.add = []; me.hid = []; changed(); T.say('add', 'The scale is back to its own notes.' + (T.isDone('add') ? '' : ' Press dim 5 next.')); }); });
 
-  function setScale(name, blues) {
-    var set = setOf(name);
+  /* ---------- using the controls ---------- */
+  function stepOf(el) { var s = el.closest('.tut-step'); return s ? s.id : ''; }
+  function chooseScale(name, step) {
+    var was = setOf(me.scale).iv.length, set = setOf(name), same = name === me.scale, now = set.iv.length;
     me.scale = name;
     /* edits are kept as intervals, so they travel until the new scale makes them its own */
     me.add = me.add.filter(function (iv) { return set.iv.indexOf(iv) === -1; });
     me.hid = me.hid.filter(function (iv) { return set.iv.indexOf(iv) !== -1; });
     changed();
-    if (!blues) { checkSet(); return; }
-    if (is(4, 'Blues')) T.done('blues', BUILT);
-    else T.say('blues', 'Your neck shows ' + view().title + '. ' + (name === 'Blues' ? 'Press E under KEY in step 3.' : 'Choose Blues, in the Minor scales group.'));
+    if (step !== 'scale') return;
+    if (same && !T.isDone('scale')) T.say('scale', name + ' was already chosen. Pick a different one to see the neck change.');
+    else if (!same) T.done('scale', 'You chose ' + name + '. ' + (was === now ? 'It has ' + now + ' notes too, and some of them moved.' : 'The neck went from ' + was + ' notes to ' + now + '.'));
   }
-  var BUILT = 'You built E Blues. Your gray note has a name now: B♭.';
-  function setLine() {
-    var v = view(), now = 'Your neck shows ' + v.title + (v.edited ? ', edited' : '') + '.';
-    if (is(4, 'Minor Pentatonic')) return T.isDone('set') && !v.edited ? 'This is E Minor Pentatonic. Seven notes became five, and the copper ring moved to E.' : now;
-    if (is(4, 'Blues') && T.isDone('set')) return 'Your neck shows E Blues now, which is E Minor Pentatonic plus one note.';
-    return now + (me.scale !== 'Minor Pentatonic' ? ' Next, choose Minor Pentatonic.' : ' Next, press E under KEY.');
+  function chooseKey(pc, step) {
+    var same = pc === me.key;
+    me.key = pc; me.other = false; tone(52 + mod(pc - 4)); changed();
+    if (step !== 'key') return;
+    var v = view();
+    if (same && !T.isDone('key')) T.say('key', v.key + ' was already the key. Press a different one.');
+    else T.done('key', 'You chose ' + v.key + ', and RiffBox played it. The copper rings are on every ' + v.key + ' now.' + (v.offer ? ' “Spell as ' + v.offer + '” is beside KEY.' : ''));
   }
-  function checkSet() { if (is(4, 'Minor Pentatonic')) T.done('set', ''); T.say('set', setLine()); }
-  function addLine() {
-    if (is(4, 'Blues')) return 'You added the dim 5 here. Choosing Blues in step 6 gave it its own marker.';
-    if (is(4, 'Minor Pentatonic') && hasDim5()) return 'Your scale has six notes now. The gray circle is A♯, the dim 5, and the bar says EDITED.';
-    return 'You added the dim 5 here. Your neck shows ' + view().title + ' now.';
+  var did = T.get('did', {}); if (!did || typeof did !== 'object') did = {};
+  var TICKS = { notes: ['hide', 'add', 'reset'], setup: ['sound', 'frets'] };
+  function tick(name) { if (!did[name]) { did[name] = 1; T.set('did', did); } drawTicks(); }
+  function drawTicks() { each('[data-tick]', function (li) { var on = !!did[li.dataset.tick]; li.classList.toggle('is-on', on); li.querySelector('.pds-vh').textContent = on ? ', done' : ''; }); }
+  function finish(step, line) {
+    var left = TICKS[step].filter(function (t) { return !did[t]; })[0];
+    var NEXT = { hide: ' Next, hide a note that belongs to the scale.', add: ' Next, add a dashed gray one.', reset: ' Next, press Reset notes.', sound: ' Next, press Sound.', frets: ' Next, switch FRETS.' };
+    if (left) T.say(step, line + (T.isDone(step) ? '' : NEXT[left])); else T.done(step, line);
   }
-  /* A finished step never contradicts the neck beside it. */
-  function settle() {
-    if (T.isDone('set') || line3.textContent) T.say('set', setLine());
-    if (T.isDone('add')) T.say('add', addLine());
-    if (T.isDone('blues')) T.say('blues', is(4, 'Blues') ? BUILT : 'You built E Blues here. Your neck shows ' + view().title + ' now.');
-  }
-  var line3 = document.querySelector('#set .tut-result');
-  function toggle(iv) {
-    var v = view(), list = v.member(iv) ? me.hid : me.add, at = list.indexOf(iv), name = v.name(me.key + iv), member = v.member(iv);
+  function toggle(iv, step) {
+    var v = view(), member = v.member(iv), list = member ? me.hid : me.add, at = list.indexOf(iv), name = v.name(me.key + iv);
     if (at === -1) list.push(iv); else list.splice(at, 1);
-    var on = view().on(iv);
-    if (on) tone(52 + mod(me.key + iv - 4));
+    var on = view().on(iv); if (on) tone(52 + mod(me.key + iv - 4));
     changed();
-    if (on && iv === 6 && is(4, 'Minor Pentatonic')) T.say('add', 'You added ' + name + ', the dim 5. It shows as a gray circle. Now play the scale again.');
-    else T.say('add', name + ' is ' + (on ? 'on' : 'hidden') + '. ' + (member ? 'It is the ' + IV[iv] + ' of the scale.' : 'It is the ' + IV[iv] + ', which is outside the scale.') + (hasDim5() ? '' : ' Press dim 5 next.'));
+    if (step !== 'notes') return;
+    if (member && !on) tick('hide'); if (!member && on) tick('add');
+    finish('notes', member ? (on ? name + ' is back on the neck.' : 'You hid ' + name + ' everywhere on the neck.') : (on ? 'You added ' + name + '. It is a gray circle because the scale does not include it.' : 'You took ' + name + ' off again.'));
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-menu] button, .rb-app button'), step; if (!b) return; step = stepOf(b);
+    if (b.dataset.pc) chooseKey(+b.dataset.pc, step);
+    else if (b.dataset.iv) toggle(+b.dataset.iv, step);
+    else if (b.hasAttribute('data-spell')) {
+      me.other = !me.other; changed(); if (step === 'key') T.say('key', 'The key is written ' + view().key + ' now. Every note sounds the same, and the letters follow the new name.');
+    } else if (b.hasAttribute('data-reset-notes')) {
+      me.add = []; me.hid = []; changed(); if (step === 'notes') { tick('reset'); finish('notes', 'The scale has its own notes again, and EDITED is gone.'); }
+    } else if (b.hasAttribute('data-sound')) {
+      soundOn = !soundOn; T.set('sound', soundOn); if (soundOn) tone(52 + mod(me.key - 4)); drawMenus();
+      if (step === 'setup') { tick('sound'); finish('setup', soundOn ? 'Sound is on, and you heard the root of your key.' : 'Sound is off. The neck still works, silently.'); }
+    } else if (b.dataset.frets) {
+      frets = +b.dataset.frets; T.set('frets', frets); drawMenus(); drawNeck(NECKS[5]);
+      if (step === 'setup') { tick('frets'); finish('setup', frets === 22 ? 'You are looking at 22 frets. Everything is drawn smaller to fit.' : 'You are back to 15 frets, with larger markers.'); }
+    }
+  });
+
+  /* the scale list: two columns, arrows to move, a letter to jump */
+  var openList = null;
+  function shutList(focus) { if (!openList) return; var t = openList.previousElementSibling; openList.hidden = true; t.setAttribute('aria-expanded', 'false'); openList = null; if (focus) t.focus({ preventScroll: true }); }
+  each('[data-trig]', function (t) {
+    var list = t.nextElementSibling, opts = Array.prototype.slice.call(list.querySelectorAll('[role="option"]'));
+    function show() { shutList(); list.hidden = false; openList = list; t.setAttribute('aria-expanded', 'true'); (opts.filter(function (o) { return o.dataset.n === me.scale; })[0] || opts[0]).focus({ preventScroll: true }); }
+    t.addEventListener('click', function () { if (openList === list) shutList(true); else show(); });
+    t.addEventListener('keydown', function (e) { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && list.hidden) { e.preventDefault(); show(); } });
+    list.addEventListener('click', function (e) { var o = e.target.closest('[role="option"]'); if (!o) return; shutList(true); chooseScale(o.dataset.n, stepOf(t)); });
+    list.addEventListener('keydown', function (e) {
+      var i = opts.indexOf(document.activeElement), o = opts[i], go = null, j; if (i < 0) return;
+      if (e.key === 'ArrowDown') go = opts[Math.min(opts.length - 1, i + 1)];
+      else if (e.key === 'ArrowUp') go = opts[Math.max(0, i - 1)];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { var other = opts.filter(function (x) { return x.dataset.col !== o.dataset.col; }); go = other[Math.min(+o.dataset.row, other.length - 1)]; }
+      else if (e.key === 'Home') go = opts[0]; else if (e.key === 'End') go = opts[opts.length - 1];
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shutList(true); return; }
+      else if (e.key === 'Tab') { shutList(true); return; }
+      else if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) for (j = 1; j <= opts.length; j++) { var c = opts[(i + j) % opts.length]; if (c.dataset.n.charAt(0).toLowerCase() === e.key.toLowerCase()) { go = c; break; } }
+      if (go) { e.preventDefault(); go.focus({ preventScroll: true }); go.scrollIntoView({ block: 'nearest' }); }
+    });
+  });
+  document.addEventListener('pointerdown', function (e) { if (openList && !openList.parentNode.contains(e.target)) shutList(); });
+
+  /* the menu that slides over the neck */
+  var panel = $('app-panel'), bar = $('app-bar');
+  function openMenu(on) { if (!on) shutList(); panel.hidden = !on; bar.setAttribute('aria-expanded', String(on)); }
+  function closeMenu(line) { openMenu(false); T.done('menu', line); }
+  bar.addEventListener('click', function () {
+    if (!panel.hidden) { closeMenu('You closed the menu with the bar. CLOSE, the Esc key and a tap on the neck do the same.'); return; }
+    openMenu(true); T.say('menu', 'The menu is open over the neck. Now close it.');
+  });
+  $('app-close').addEventListener('click', function () { closeMenu('You closed the menu with CLOSE. The bar, the Esc key and a tap on the neck do the same.'); bar.focus({ preventScroll: true }); });
+  bar.parentNode.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { closeMenu('You closed the menu with the Esc key.'); bar.focus({ preventScroll: true }); } });
 
   /* ---------- playing ---------- */
   function flash(n) { if (!n) return; n.classList.remove('is-hit'); void n.getBoundingClientRect(); n.classList.add('is-hit'); setTimeout(function () { n.classList.remove('is-hit'); }, 500); }
-  function press(host, n) {
-    var k = n.dataset.k, p = k.split(':'), iv = +n.dataset.iv, v = view(), name = v.name(+n.dataset.midi), step = host.dataset.step;
-    tone(+n.dataset.midi); rove(host, n, false);
-    var where = STRING[p[0]] + ', ' + (p[1] === '0' ? 'open' : 'fret ' + p[1]), line = name + ', the ' + IV[iv] + ', on the ' + where + '.';
-    if (step === 'play') T.done('play', 'You played ' + line);
-    if (step === 'roots') {
-      if (!ready('roots')) T.say('roots', 'You played ' + line);
-      else if (iv !== 0) T.say('roots', 'That is ' + name + ', the ' + IV[iv] + '. Look for the black circles with a copper ring.');
-      else {
-        if (found.indexOf(k) === -1) { found.push(k); T.set('found', found); }
-        if (found.length === 8) T.done('roots', 'You found all eight. Each one can start or end a line in E.');
-        else T.say('roots', found.length + ' of 8 found. That one is on the ' + where + '.');
-        /* answer first: the answer bar looks for the pressed marker, and drawing replaces it */
-        drawNeck(NECKS[2]); drawTally();
-      }
-    }
-    if (step === 'go' && ready('go')) {
-      var at = PATH.indexOf(k);
-      if (at === path) {
-        path++; if (path === 7) T.done('go', 'That is one octave of E Blues, and you built it.'); else T.say('go', path + ' of 7. ' + line);
-        drawNeck(NECKS[5]);
-      } else T.say('go', 'You played ' + line + (path < 7 ? ' The next note in the line has the thick ring.' : ''));
-    } else if (step === 'go') T.say('go', 'You played ' + line);
-    if (step === 'set') T.say('set', 'You played ' + line + ' Your neck shows ' + v.title + '.');
-    if (step === 'add' || step === 'blues') T.say(step, 'You played ' + line);
+  function press(host, n, held) {
+    var k = n.dataset.k, p = k.split(':'), iv = +n.dataset.iv, v = view(), step = host.dataset.step;
+    rove(host, n, false);
+    if (step === 'menu' && !panel.hidden) { closeMenu('Your tap on the neck closed the menu, and that tap played nothing. Press again to play.'); return; }
+    if (!held) tone(+n.dataset.midi);
+    var line = 'You played ' + v.name(+n.dataset.midi) + ', the ' + word(iv, v.set) + ', on the ' + STRING[p[0]] + ', ' + (p[1] === '0' ? 'open' : 'fret ' + p[1]) + '.' + (soundOn ? held ? ' It rang until you let go.' : '' : ' Sound is off, and step 7 turns it on.');
+    if (step === 'neck') T.done('neck', line); else if (step) T.say(step, line);
     flash(host.querySelector('[data-k="' + k + '"]'));
   }
   function wire(host) {
-    host.addEventListener('click', function (e) { var n = e.target.closest('.rb-n'); if (n) press(host, n); });
+    var wait = 0, stop = null, held = null;
+    function letGo() { clearTimeout(wait); if (stop) stop(); stop = null; }
+    host.addEventListener('pointerdown', function (e) {
+      var n = e.target.closest('.rb-n'); letGo(); held = null; if (!n || e.button || (host.dataset.step === 'menu' && !panel.hidden)) return;
+      /* a short wait, so a finger that is scrolling the page stays silent */
+      wait = setTimeout(function () { held = n.dataset.k; stop = tone(+n.dataset.midi, true); n.classList.add('is-held'); }, 160);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { host.addEventListener(t, function () { letGo(); host.querySelectorAll('.is-held').forEach(function (n) { n.classList.remove('is-held'); }); }); });
+    host.addEventListener('contextmenu', function (e) { if (held) e.preventDefault(); });
+    host.addEventListener('click', function (e) { var n = e.target.closest('.rb-n'); if (n) press(host, n, held === n.dataset.k); held = null; });
     host.addEventListener('keydown', function (e) {
       var n = e.target.closest('.rb-n'); if (!n) return;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(host, n); return; }
       var dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!dir) return;
-      if (host.dataset.side) dir = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [1, 0], ArrowDown: [-1, 0] }[e.key];
       e.preventDefault();
       var p = n.dataset.k.split(':').map(Number), best = null, score = 1e9;
       host.querySelectorAll('.rb-n').forEach(function (m) {
@@ -374,138 +417,45 @@
     });
   }
 
-  /* Plays the scale up from the low E string and lights each marker on that step's neck. */
-  var timers = [];
-  function run(btn, host, list, after) {
-    timers.forEach(clearTimeout); timers = [];
-    list.forEach(function (m, i) { timers.push(setTimeout(function () { tone(m.midi, 0.36); flash(m.el()); if (i === list.length - 1 && after) after(); }, i * 420)); });
-  }
-  function played(step) {
-    if (step === 'add') {
-      if (is(4, 'Minor Pentatonic') && hasDim5()) T.done('add', addLine());
-      else if (T.isDone('add')) T.say('add', addLine());
-      else T.say('add', 'That is ' + view().title + '. Now press dim 5 in NOTES.');
-    } else T.say('blues', is(4, 'Blues') ? T.isDone('blues') ? BUILT : 'That is E Blues.' : 'That is ' + view().title + ', with your gray note. Now choose Blues in SCALE.');
-  }
-  function scaleRun(host) {
-    var v = view(), low = 40 + mod(me.key - 4), out = [], where = [];
-    for (var i = 0; i <= 12; i++) if (v.on(mod(i))) out.push(low + i);
-    out.forEach(function (midi) { for (var st = 5; st >= 0; st--) { var f = midi - TUNING[st]; if (f >= 0 && f <= 12) { where.push(st + ':' + f); break; } } });
-    return out.map(function (midi, i) { return { midi: midi, el: function () { return host.querySelector('[data-k="' + where[i] + '"]'); } }; });
-  }
-  document.querySelectorAll('[data-run]').forEach(function (b) {
-    b.addEventListener('click', function () { audio(); var host = $(b.dataset.run); run(b, host, scaleRun(host)); played(host.dataset.step); });
-  });
-
-  /* ---------- opening: five notes and a space ---------- */
-  var LINE = [[0, 'E', 52], [3, 'G', 55], [5, 'A', 57], [6, 'B♭', 58], [7, 'B', 59], [10, 'D', 62]];
-  function drawOpen() {
-    var gray = T.isDone('add'), full = T.isDone('blues');
-    [$('open-line'), $('close-line')].forEach(function (host) {
-      var keep = host.contains(document.activeElement) ? document.activeElement.dataset.line : null;
-      host.innerHTML = LINE.map(function (n, i) {
-        var mine = n[0] === 6, empty = mine && !gray && !full, name = mine && !full ? 'A♯' : n[1];
-        return '<button type="button" data-line="' + i + '"' + (mine ? ' class="rb-mine"' : '') + ' aria-label="' + (empty ? 'Empty space for the dim 5' : 'Play ' + spoken(name) + ', ' + IV[n[0]]) + '">' + icon(empty ? socket(30, 30, 20, 6, '', false) : marker(30, 30, 20, n[0], name, mine && !full)) + '<span>' + (empty ? 'yours' : IV[n[0]]) + '</span></button>';
-      }).join('');
-      if (keep != null) host.children[keep].focus({ preventScroll: true });
-    });
-    $('open-run').textContent = $('close-run').textContent = gray || full ? 'Play all six notes' : 'Play the five notes';
-    $('open-say').textContent = full ? 'Your line is complete. This is E Blues.' : gray ? 'Your note is in. Choose Blues in step 6 and RiffBox will name the scale.' : 'Press a marker to hear it. The empty space is for the note you will add.';
-    $('close-say').innerHTML = full ? 'Your line is complete. This is E Blues.' : gray ? 'Your note is in. It gets its name in <a href="#blues">step 6, Choose Blues</a>.' : 'One space is still empty. Fill it in <a href="#add">step 5, Add one note</a>.';
-  }
-  [['open-line', 'open-run', 'open-say'], ['close-line', 'close-run', 'close-say']].forEach(function (p) {
-    $(p[0]).addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return; var n = LINE[b.dataset.line];
-      if (n[0] === 6 && !T.isDone('add') && !T.isDone('blues')) { if (p[0] === 'open-line') $('open-say').textContent = 'You will fill this space with the dim 5 in step 5.'; flash(b); return; }
-      tone(n[2]); flash(b);
-    });
-    $(p[1]).addEventListener('click', function () {
-      audio(); var all = T.isDone('add') || T.isDone('blues');
-      run(this, null, LINE.map(function (n, i) { return { iv: n[0], midi: n[2], el: function () { return $(p[0]).children[i]; } }; }).filter(function (n) { return all || n.iv !== 6; }));
-    });
-  });
-
   /* ---------- reading a marker ---------- */
-  var E_NAMES = ['E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B', 'C', 'C♯', 'D', 'D♯'];
   function drawRead() {
-    var n = E_NAMES[pick], acc = n.charAt(1), sh = SHAPE[pick];
+    var v = view(), n = v.name(me.key + pick), acc = n.charAt(1), sh = SHAPE[pick];
+    $('read-key').textContent = v.key;
     $('read-big').innerHTML = icon(marker(30, 30, 21, pick, n, false));
     $('read-words').innerHTML = '<dt>Letter</dt><dd>' + spoken(n) + (acc ? ', because the dot is ' + (acc === '♯' ? 'above' : 'below') : ', with no dot') + '</dd><dt>Shape</dt><dd>' + SHAPE_WORD[sh] + ', for ' + FAMILY[sh] + '</dd><dt>Color</dt><dd>' + COLOR[pick] + ', for the ' + IV[pick] + '</dd>';
-    document.querySelectorAll('#read-set button').forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === pick)); });
+    each('#read-set button', function (b, i) {
+      var t = v.name(me.key + i); b.setAttribute('aria-pressed', String(i === pick)); b.setAttribute('aria-label', spoken(t) + ', ' + IV[i]);
+      b.innerHTML = icon(marker(30, 30, 19, i, t, false)) + '<span>' + IV[i] + '</span>';
+    });
   }
-  E_NAMES.forEach(function (n, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', spoken(n) + ', ' + IV[i]);
-    b.innerHTML = icon(marker(30, 30, 19, i, n, false)) + '<span>' + IV[i] + '</span>';
+  KEYCAP.forEach(function (i) {
+    var b = document.createElement('button'); b.type = 'button';
     b.addEventListener('click', function () {
-      pick = i; tone(52 + i); drawRead(); flash(b);
+      pick = i; tone(52 + mod(me.key - 4) + i); drawRead(); flash(b);
       if (shapes.indexOf(SHAPE[i]) === -1) { shapes.push(SHAPE[i]); T.set('shapes', shapes); }
-      if (shapes.length === 6) T.done('read', 'You have read all six shapes. This one is ' + n + ', the ' + IV[i] + '.');
-      else T.say('read', shapes.length + ' of 6 shapes read. This one is ' + n + ', the ' + IV[i] + '.');
+      var line = 'This one is ' + view().name(me.key + i) + ', the ' + IV[i] + '.';
+      if (shapes.length === 6) T.done('markers', 'You have read all six shapes. ' + line); else T.say('markers', shapes.length + ' of 6 shapes read. ' + line);
     });
     $('read-set').appendChild(b);
   });
 
-  /* One space for each E, filled as the visitor finds it. */
-  function drawTally() {
-    $('roots-tally').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return icon(i < found.length ? marker(30, 30, 22, 0, 'E', false) : socket(30, 30, 22, 0, '', false)); }).join('');
-    $('roots-tally').setAttribute('aria-label', found.length + ' of 8 found');
-  }
-  /* Both names appear only after Blues is chosen. */
-  function drawPair() {
-    $('pair').hidden = !T.isDone('blues');
-    $('pair-a').innerHTML = icon(marker(30, 30, 19, 6, 'A♯', true)) + '<span>In Minor Pentatonic</span>';
-    $('pair-b').innerHTML = icon(marker(30, 30, 19, 6, 'B♭', false)) + '<span>In Blues</span>';
-    $('pair-b').setAttribute('aria-label', 'Play B flat, as Blues shows it');
-  }
-  ['pair-a', 'pair-b'].forEach(function (id) { $(id).addEventListener('click', function () { tone(46); flash(this); }); });
-
-  /* ---------- step setup, frets, sound, picture ---------- */
-  function drawNeeds() { document.querySelectorAll('[data-need]').forEach(function (p) { p.hidden = ready(p.dataset.need); }); }
-  document.querySelectorAll('[data-need] button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var step = b.parentNode.dataset.need;
-      me = { key: 4, scale: step === 'go' ? 'Blues' : 'Minor Pentatonic', add: step === 'blues' ? [6] : [], hid: [] };
-      changed(); var n = $('neck-' + step).querySelector('.rb-n'); if (n) n.focus({ preventScroll: true });
-      T.say(step, 'Your neck now shows ' + view().title + (step === 'blues' ? ' with the dim 5 added.' : '.'));
-    });
-  });
-  document.querySelectorAll('[data-frets]').forEach(function (b) { b.addEventListener('click', function () { frets = +b.dataset.frets; T.set('frets', frets); drawFrets(); drawNeck(NECKS[5]); }); });
-  function drawFrets() { document.querySelectorAll('[data-frets]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.frets === frets)); }); }
-  $('go-again').addEventListener('click', function () { path = 0; this.hidden = true; drawNeck(NECKS[5]); T.say('go', 'Start again from the open low E string.'); var n = $('neck-go').querySelector('[data-k="0:0"]'); if (n) rove($('neck-go'), n, true); });
-  document.querySelectorAll('[data-sound]').forEach(function (b) { b.addEventListener('click', function () { soundOn = !soundOn; drawSound(); }); });
-  function drawSound() { document.querySelectorAll('[data-sound]').forEach(function (b) { b.setAttribute('aria-pressed', String(soundOn)); b.textContent = soundOn ? 'Sound is on' : 'Sound is off'; }); }
-
-  $('go-save').addEventListener('click', function () {
-    var keepPath = path, d, v = view(); path = -1; d = neckSVG({ from: 0, to: frets }); path = keepPath;
-    var W = d.W + 48, H = d.H + 96;
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W * 3 + '" height="' + H * 3 + '" viewBox="0 0 ' + W + ' ' + H + '"><rect width="100%" height="100%" fill="#fffdf8"/><text x="' + W / 2 + '" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#24211c">' + v.title + '</text><g transform="translate(24,64)" font-family="Menlo,Consolas,monospace">' + d.inner + '</g><text x="' + W / 2 + '" y="' + (H - 12) + '" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#5f584c">riffbox.puddnsnacks.com</text></svg>';
-    var img = new Image(), file = 'riffbox-' + spoken(v.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '') + '.png';
-    img.onload = function () {
-      var c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0);
-      c.toBlob(function (blob) { if (!blob) { img.onerror(); return; } var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); $('go-saved').textContent = 'Saved as ' + file + '.'; }, 'image/png');
-    };
-    img.onerror = function () { $('go-saved').textContent = 'The picture could not be made in this browser. A screenshot of the neck works too.'; };
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  });
-
   /* ---------- together ---------- */
   function changed() {
-    T.set('neck', me);
-    drawMenus(); drawNeeds(); NECKS.forEach(drawNeck); bands.forEach(drawBand); settle();
+    T.set('neck', { key: me.key, scale: me.scale, other: me.other });
+    drawMenus(); drawRead(); NECKS.forEach(drawNeck); bands.forEach(drawBand);
     if (calm) document.body.classList.add('rb-turn'), clearTimeout(changed.t), changed.t = setTimeout(function () { document.body.classList.remove('rb-turn'); }, 700);
   }
   var bands = Array.prototype.slice.call(document.querySelectorAll('.rb-band')), calm = false, width = 0;
   NECKS.forEach(function (n) { var h = $(n.id); h.dataset.step = n.step; wire(h); });
   bands.forEach(wire);
-  document.querySelectorAll('[data-more]').forEach(function (b) {
+  each('[data-more]', function (b) {
     b.addEventListener('click', function () {
       var n = NECKS.filter(function (x) { return x.id === b.dataset.more; })[0]; n.whole = !n.whole;
       b.setAttribute('aria-expanded', String(n.whole)); b.textContent = n.whole ? 'Show five frets' : 'Show the whole neck';
       drawNeck(n); if (!n.whole) b.scrollIntoView({ block: 'nearest' });
     });
   });
-  [narrow, wide].forEach(function (m) { var f = function () { NECKS.forEach(drawNeck); }; if (m.addEventListener) m.addEventListener('change', f); else m.addListener(f); });
-  document.addEventListener('tut:done', function () { drawOpen(); drawPair(); drawNeeds(); });
+  (function (f) { if (narrow.addEventListener) narrow.addEventListener('change', f); else narrow.addListener(f); })(function () { NECKS.forEach(drawNeck); });
   window.addEventListener('resize', function () { if (width !== innerWidth) { width = innerWidth; bands.forEach(drawBand); } });
-  width = innerWidth; changed(); calm = true; openBar(T.isDone('set')); drawMenus(); drawOpen(); drawRead(); drawPair(); drawTally(); drawFrets(); drawSound();
+  width = innerWidth; openMenu(false); changed(); drawTicks(); calm = true;
 })();
