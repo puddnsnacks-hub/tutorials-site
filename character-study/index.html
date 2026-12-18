@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-theme="snacks">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a font set with Character Study</title>
+<meta name="description" content="Make the font set for a small recipe site. Filter real fonts, lay one letter over another, choose three and download working CSS.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Make a font set with Character Study">
+<meta property="og:description" content="Three fonts in, one whole page out. Start with a blank set and leave with CSS you can use.">
+<meta property="og:image" content="https://puddnsnacks-hub.github.io/tutorials-site/character-study/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One recipe page split down the middle, plain on the left and set in three chosen fonts on the right.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../pds/pds-tokens.css">
+<link rel="stylesheet" href="../pds/pds-components.css">
+<link rel="stylesheet" href="../shared/tutorial.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body class="pds-page tut" data-subject="character-study" data-tut="character-study" data-tut-v="2">
+<a class="tut-skip" href="#main">Skip to the tutorial</a>
+<header class="tut-head"><div class="tut-head__in">
+  <a class="tut-head__name" href="#main"><span>Character Study</span></a>
+  <div class="tut-head__menu"></div>
+  <a class="tut-head__open" href="https://fonts.puddnsnacks.com" target="_blank" rel="noopener"><span class="tut-head__long">Open the app</span><span class="tut-head__short">Open</span><span class="pds-vh"> (opens in a new tab)</span></a>
+</div></header>
+<main id="main" class="pds-main" tabindex="-1">
+
+<section class="cs-open" aria-labelledby="open-h">
+  <div class="tut-wrap cs-open__in">
+    <div class="cs-open__text">
+      <h1 id="open-h"><span>Three fonts in,</span> <span>one whole page out.</span></h1>
+      <p>Make the font set for a small recipe site, from a blank set to CSS you can download.</p>
+      <a class="pds-cta" href="#name">Start with a blank set</a>
+    </div>
+    <div class="cs-split" id="split">
+      <div class="cs-split__tags" aria-hidden="true"><span>Inter for everything</span><span>Three chosen fonts</span></div>
+      <div class="cs-split__stage" id="split-stage">
+        <div class="cs-split__a s-blank" data-page="hero"></div>
+        <div class="cs-split__b s-demo" data-page="hero" aria-hidden="true"></div>
+        <span class="cs-split__line" aria-hidden="true"><i></i></span>
+      </div>
+      <label class="cs-split__range"><span>Drag the line across the page</span><input id="split-range" type="range" min="0" max="100" value="46" aria-valuetext="Half plain, half set in three fonts"></label>
+      <noscript><p>Turn on JavaScript to work through the practice.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<div class="cs-desk"><p class="tut-wrap">Practice all seven steps here. In the app, the letter grid, the outline and the locks need a desktop.</p></div>
+
+<section class="tut-step cs-a" id="name" aria-labelledby="name-h"><div class="tut-wrap tut-step__in">
+  <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">1</span><h2 id="name-h">Name the set</h2></div>
+  <div class="tut-step__text"><p>Press <b>New set</b>, press <b>Blank set</b>, then type a name over “Untitled set”. A blank set covers the 17 kinds of text a site needs, called roles, in Inter and JetBrains&nbsp;Mono.</p></div>
+  <div class="tut-practice cs-app">
+    <div class="cs-bar">
+      <label class="cs-name"><span class="pds-vh">Set name</span><input id="set-title" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="" placeholder="No set yet" disabled></label>
+      <div class="cs-new"><button type="button" class="cs-btn" id="new-set" aria-expanded="false" aria-controls="new-menu">New set</button>
+        <div class="cs-menu" id="new-menu" hidden><button type="button" class="cs-btn cs-btn--wide" id="blank-set">Blank set<small>Inter, Inter, JetBrains Mono</small></button></div></div>
+      <span class="cs-saved" id="saved"></span>
+    </div>
+    <ul class="cs-roles" id="roles-1" aria-label="The roles in this set"></ul>
+    <noscript><p>This practice needs JavaScript.</p></noscript>
+  </div>
+  <p class="tut-result" aria-live="polite"></p>
+  <div class="cs-peek" data-peek></div>
+  <div class="pds-tip tut-tip"><button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Looking for a Save button</span><span class="pds-tip__c" aria-hidden="true"></span></button><div class="pds-tip__p"><p>Character Study has no Save button. It saves as you type, and the word “Saved” in the top bar confirms it. The set lives in that one browser.</p></div></div>
+</div></section>
+
+<section class="tut-step cs-b" id="narrow" aria-labelledby="narrow-h"><div class="tut-wrap tut-step__in">
+  <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">2</span><h2 id="narrow-h">Narrow the list</h2></div>
+  <div class="tut-step__text"><p>The headline should be a serif that adjusts itself for large sizes and carries a few spare letter shapes. Tick <b>Serif</b>, then <b>Optical size axis</b>, then <b>Stylistic sets</b>. You are filtering the app’s real list.</p></div>
+  <div class="tut-practice cs-app cs-filter">
+    <p class="cs-count"><strong id="count">2,003</strong> <span id="count-of">families</span></p>
+    <div class="cs-filter__lists" id="filters"></div>
+    <div class="cs-filter__out">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <ul class="cs-names" id="names" aria-label="Fonts left"></ul>
+      <button type="button" class="cs-btn" id="clear-filters" disabled>Clear filters</button>
+    </div>
+    <noscript><p>This practice needs JavaScript.</p></noscript>
+  </div>
+  <p class="tut-result" aria-live="polite"></p>
+  <div class="cs-peek" data-peek></div>
+  <div class="pds-tip tut-tip"><button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Leaving the filters on</span><span class="pds-tip__c" aria-hidden="true"></span></button><div class="pds-tip__p"><p>The letter grid shows only the fonts your filters let through. When a font you know is missing, press <b>Clear filters</b> and look again.</p></div></div>
+</div></section>
+
+<section class="tut-step cs-c" id="compare" aria-labelledby="compare-h"><div class="tut-wrap tut-step__in">
+  <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">3</span><h2 id="compare-h">Compare the letters</h2><span class="cs-only">Desktop only in the app</span></div>
+  <div class="tut-step__text"><p>Type <b>Rg</b> in the letter grid and press <b>Fraunces</b> to give it to Display. Then tick <b>Compare with Display</b> to lay its outline over every other font. Last, use that outline on the three fonts under the grid and catch the one that sinks.</p><p>You have <span id="tray-n">37</span> fonts for practice here. The app has 2,003, behind the <b>Letter grid</b> button.</p></div>
+  <div class="tut-practice cs-app">
+    <div class="cs-gridbar">
+      <label class="cs-chars"><span>Letters</span><input id="chars" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" value="a"></label>
+      <div class="cs-quick" id="quick" role="group" aria-label="Quick letters"></div>
+      <label class="cs-sort"><span>Sort</span><select id="sort"><option value="name">Name</option><option value="date">Newest</option><option value="popularity">Most popular</option><option value="width">Width, narrow first</option><option value="xHeight">x-height, small first</option></select></label>
+      <label class="cs-check"><input id="over" type="checkbox"><span id="over-l">Compare with Display (Inter)</span></label>
+    </div>
+    <div class="cs-chips" id="grid-roles" role="group" aria-label="Role the next font goes to"></div>
+    <p class="cs-toast" id="toast"><span id="toast-t"></span><button type="button" class="cs-undo" id="undo" hidden>Undo</button></p>
+    <ul class="cs-grid" id="grid"></ul>
+    <button type="button" class="cs-btn cs-allfonts" id="all-fonts" aria-expanded="false" aria-controls="grid">Show all 37 fonts</button>
+    <p class="pds-vh" id="undo-said" role="status"></p>
+    <noscript><p>This practice needs JavaScript.</p></noscript>
+  </div>
+  <div class="cs-app cs-catch">
+    <div><h3 id="catch-h">Catch the one that sinks</h3><p>350 is an oven temperature. In one of these fonts the 3 and the 5 drop below the line. Press that font.</p></div>
+    <div class="cs-catch__three" id="catch" role="group" aria-labelledby="catch-h"></div>
+  </div>
+  <p class="tut-result" aria-live="polite"></p>
+  <div class="cs-peek" data-peek></div>
+  <div class="pds-tip tut-tip"><button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Giving the font to the wrong role</span><span class="pds-tip__c" aria-hidden="true"></span></button><div class="pds-tip__p"><p>A tile goes to whichever role is dark in the row of role buttons. Press <b>Undo</b>, press <b>Display</b>, then press the tile again.</p></div></div>
+</div></section>
+
+<section class="tut-step cs-d" id="choose" aria-labelledby="choose-h"><div class="tut-wrap tut-step__in">
+  <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">4</span><h2 id="choose-h">Choose three fonts</h2></div>
+  <div class="tut-step__text"><p>Give one font to <b>Display</b>, one to <b>Body</b> and one to <b>UI</b>, and the roles beneath them follow. In the app, find a font by name, press <b>Add to role</b> and pick the role.</p></div>
+  <div class="tut-practice cs-two">
+    <div class="cs-app cs-two__side">
+      <div class="cs-chips" id="pick-roles" role="group" aria-label="Role to set"></div>
+      <div class="cs-fonts" id="pick-fonts" role="group" aria-label="Fonts to add"></div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="cs-two__page"><div class="cs-crop" data-crop><div class="s-live" data-page="full"></div></div><p class="cs-note" data-note></p></div>
+    <div class="cs-app cs-two__more"><p class="cs-tree__h">Who follows whom</p><ul class="cs-tree" id="tree"></ul></div>
+  </div>
+  <div class="pds-tip tut-tip"><button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Setting all 17 roles by hand</span><span class="pds-tip__c" aria-hidden="true"></span></button><div class="pds-tip__p"><p>A role with its own font stops following its parent. Set Display, Body and UI first, then change a single role only when the page shows you a reason.</p></div></div>
+</div></section>
+
+<section class="tut-step cs-e" id="weigh" aria-labelledby="weigh-h"><div class="tut-wrap tut-step__in">
+  <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">5</span><h2 id="weigh-h">Weigh two rivals</h2></div>
+  <div class="tut-step__text"><p>Press the arrows to swap the fonts you gave to Display. <span class="cs-keys">On a keyboard, press the page and use the left and right arrow keys.</span> Choose a <b>Verdict</b> and write the <b>Reason</b>, so you still know it next month. In the app, both open from <b>ⓘ</b> in the <b>Family</b> list.</p></div>
+  <div class="tut-practice cs-two">
+    <div class="cs-app cs-two__side">
+      <div class="cs-swap"><button type="button" class="cs-btn cs-sq" id="prev" aria-label="Previous font">←</button><p id="swap-t"></p><button type="button" class="cs-btn cs-sq" id="next" aria-label="Next font">→</button></div>
+      <button type="button" class="cs-btn" id="add-rival" hidden>Add Lora to Display</button>
+      <p class="cs-lab" id="verdict-l">Verdict on <span id="verdict-f">Fraunces</span></p>
+      <div class="cs-seg" id="verdict" role="group" aria-labelledby="verdict-l"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="maybe" aria-pressed="false">Maybe</button><button type="button" data-v="no" aria-pressed="false">No</button></div>
+      <label class="cs-lab" for="reason">Reason</label>
+      <input id="reason" class="cs-input" type="text" maxlength="80" autocomplete="off" placeholder="Warm, and holds up large">
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="cs-two__page"><div class="cs-rivals cs-focus" id="arrows" tabindex="0" role="group" aria-label="Your rivals on the recipe page. Left and right arrow keys swap the Display font."></div><p class="cs-note" data-note></p></div>
+    <div class="cs-app cs-two__more"><p class="cs-tree__h">Your verdicts</p><ul class="cs-verdicts" id="verdicts" aria-label="Fonts on Display"></ul></div>
+  </div>
+  <div class="pds-tip tut-tip"><button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Thinking Keep chooses the font</span><span class="pds-tip__c" aria-hidden="true"></span></button><div class="pds-tip__p"><p>A verdict is a note to yourself. The page uses the font you swapped to last, so leave the winner showing.</p></div></div>
+</div></section>
+
+<section class="tut-step cs-f" id="lock" aria-labelledby="lock-h"><div class="tut-wrap tut-step__in">
+  <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">6</span><h2 id="lock-h">Lock a size</h2><span class="cs-only">Desktop only in the app</span></div>
+  <div class="tut-step__text"><p>Set the Display <b>Size</b> to 64 and choose <b>Locked</b>, which sits behind the padlock in the app, so it holds still while you work. Then switch the preview from <b>Landing page</b> to <b>Phone</b> to see the size step down.</p></div>
+  <div class="tut-practice cs-two">
+    <div class="cs-app cs-two__side">
+      <div class="cs-size"><label class="cs-lab" for="size">Size</label><output id="size-o" for="size">56 px</output><input id="size" type="range" min="40" max="96" step="1" value="56"><div class="cs-size__b"><button type="button" class="cs-btn cs-sq" id="less" aria-label="1 px smaller">−</button><button type="button" class="cs-btn cs-sq" id="plus" aria-label="1 px larger">+</button></div></div>
+      <div class="cs-seg" id="state" role="group" aria-label="Size can be"><button type="button" data-s="" aria-pressed="true">Editable</button><button type="button" data-s="locked" aria-pressed="false">Locked</button></div>
+      <p class="cs-lab" id="view-l">Preview</p>
+      <div class="cs-seg" id="view" role="group" aria-labelledby="view-l"><button type="button" data-w="desktop" aria-pressed="true">Landing page</button><button type="button" data-w="phone" aria-pressed="false">Phone</button></div>
+      <p class="cs-sizes" id="sizes"></p>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="cs-two__page" id="lock-frame"><div class="s-live is-desktop" id="lock-page" data-page="short"></div></div>
+  </div>
+  <p class="cs-note" data-note></p>
+  <div class="pds-tip tut-tip"><button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Asking for a weight the font does not have</span><span class="pds-tip__c" aria-hidden="true"></span></button><div class="pds-tip__p"><p>Display asks for weight 800 and Lora stops at 700, so the app says “renders at 700” beside the weight. Accept 700, or go back and choose a font that goes heavier.</p></div></div>
+</div></section>
+
+<section class="tut-step cs-g" id="export" aria-labelledby="export-h"><div class="tut-wrap tut-step__in">
+  <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">7</span><h2 id="export-h">Take the CSS</h2></div>
+  <div class="tut-step__text"><p>Choose <b>CSS</b>, then <b>Copy</b> or <b>Download</b>. In the app, both are under <b>Export</b>. This is the same file the app would write for your set, and its rules have been styling your recipe page.</p></div>
+  <div class="tut-practice cs-take">
+    <div class="cs-app cs-code">
+      <div class="cs-code__bar"><div class="cs-seg" id="fmt" role="group" aria-label="File"><button type="button" data-f="css" aria-pressed="true">CSS</button><button type="button" data-f="json" aria-pressed="false">JSON</button></div>
+      <button type="button" class="cs-btn cs-btn--k" id="copy">Copy</button><button type="button" class="cs-btn" id="download">Download</button></div>
+      <p class="cs-file" id="file"></p>
+      <p class="tut-result" aria-live="polite"></p>
+      <pre id="code" tabindex="0" role="region" aria-label="Every line of the file"><code></code></pre>
+      <p class="cs-use">Link the CSS file in your page and use a class such as <b>type-display</b>. It loads its fonts from Google Fonts, so the page needs a connection.</p>
+      <noscript><p>This practice needs JavaScript.</p></noscript>
+    </div>
+    <div class="cs-take__page"><div class="cs-crop" data-crop><div class="s-live" data-page="full"></div></div></div>
+  </div>
+  <div class="pds-tip tut-tip"><button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Clearing the browser without a backup</span><span class="pds-tip__c" aria-hidden="true"></span></button><div class="pds-tip__p"><p>Your sets live in one browser and go when its data goes. Choose <b>JSON</b>, press <b>Download</b> and keep the file. <b>Import</b> brings the whole set back, verdicts and locks included.</p></div></div>
+</div></section>
+
+<section class="cs-why" aria-labelledby="why-h"><div class="tut-wrap cs-why__in">
+  <figure class="cs-feet">
+    <div class="cs-feet__art"><img src="assets/fraunces-x.webp" width="811" height="992" alt="The x from Fraunces stands on the line."><img src="assets/gowun-x.webp" width="756" height="992" alt="The x from Gowun Batang floats above the same line."><i aria-hidden="true"></i></div>
+    <figcaption><span>Fraunces</span><span>Gowun Batang</span></figcaption>
+  </figure>
+  <div>
+    <h2 id="why-h">Why I made it</h2>
+    <p class="cs-quote">“Literally a tool to aid in designing design systems.”</p>
+    <p>Font files get their own numbers wrong. Some letters don’t even stand on their baseline. Character Study measures the x and the H from the letters themselves, and the outline shows you the rest.</p>
+  </div>
+</div></section>
+
+<section class="cs-ai" aria-labelledby="ai-h"><div class="tut-wrap cs-ai__in"><div>
+  <h2 id="ai-h">What I decided, and what AI built</h2>
+  <p>An AI agent built Character Study from a written brief. The brief named the things it could never do and the points where it had to stop and wait for my yes.</p>
+  <p>At the first stop I decided that the app should measure the letters and never take the font file’s word for them. Character Study never scores or suggests a pairing, so the choosing stays with you. The launch waited for my yes too.</p>
+  </div>
+  <img src="assets/waits-for-yes.webp" width="896" height="1120" loading="lazy" alt="A chrome robot holding a covered dish waits behind a lowered striped gate while a hand in a floral sleeve is about to stamp a card.">
+</div></section>
+
+<section class="cs-go" aria-labelledby="go-h"><div class="tut-wrap cs-go__in"><div class="cs-go__t">
+  <h2 id="go-h">Now set a page of your own</h2>
+  <p>Character Study is best on a desktop, where the letter grid, the outline and the locks have room. On a phone you can still filter fonts, add them to roles and copy the CSS.</p>
+  <p>To carry this set over, choose <b>JSON</b> in step 7 and press <b>Download</b>. In the app, open <b>Export</b>, choose <b>Import</b> and pick that file.</p>
+  <p class="cs-go__a"><a class="pds-cta" href="https://fonts.puddnsnacks.com" target="_blank" rel="noopener">Open Character Study<span class="pds-vh"> (opens in a new tab)</span></a><button type="button" class="cs-again" data-tut-reset>Start over</button><a class="cs-all" href="../">All tutorials</a></p>
+  </div>
+  <div class="cs-crop" data-crop><div class="s-live" data-page="full"></div></div>
+</div></section>
+
+</main>
+<footer class="tut-foot"><div class="tut-wrap">
+  <p>Made by Michael Lombardi</p>
+  <a href="assets/fonts/licenses/README.txt">Font licenses</a>
+  <a href="../">All tutorials</a>
+  <a href="https://puddnsnacks.com" target="_blank" rel="noopener">puddnsnacks.com<span class="pds-vh"> (opens in a new tab)</span></a>
+</div></footer>
+<script src="../pds/pds.js" defer></script>
+<script src="../shared/tutorial.js" defer></script>
+<script src="fonts-data.js" defer></script>
+<script src="engine.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

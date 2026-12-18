@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="snacks">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Manager tutorial: one flyer, one code, start to finish</title>
+<meta name="description" content="Make the QR code on one lost cat flyer, print it once, and change what it opens from the first scan to the last. A hands-on tutorial for QR Manager.">
+<meta property="og:title" content="QR Manager tutorial: one flyer, one code, start to finish">
+<meta property="og:description" content="Make the QR code on one lost cat flyer, print it once, and change what it opens from the first scan to the last. A hands-on tutorial for QR Manager.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://puddnsnacks-hub.github.io/tutorials-site/qr-manager/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../pds/pds-tokens.css">
+<link rel="stylesheet" href="../pds/pds-components.css">
+<link rel="stylesheet" href="../shared/tutorial.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body class="pds-page tut" data-subject="qr-manager" data-tut="qr-manager" data-tut-v="2">
+<a class="tut-skip" href="#main">Skip to the tutorial</a>
+<header class="tut-head"><div class="tut-head__in">
+  <a class="tut-head__name" href="#main"><span>QR Manager</span></a>
+  <div class="tut-head__menu"></div>
+  <a class="tut-head__open" href="https://qr.puddnsnacks.com/#sample" target="_blank" rel="noopener"><span class="tut-head__long">Try the sample</span><span class="tut-head__short">Sample</span><span class="pds-vh"> (opens in a new tab)</span></a>
+</div></header>
+<main id="main" class="pds-main" tabindex="-1">
+
+<section class="qr-hero" aria-labelledby="h1">
+  <div class="tut-wrap qr-hero__in">
+    <div class="qr-hero__top">
+      <h1 id="h1"><span>The ink fades.</span> <span>The address doesn’t.</span></h1>
+      <p class="qr-hero__lead">Make the code on one lost cat flyer, print it once, and change what it opens from the first scan to the last.</p>
+    </div>
+    <div class="qr-hero__stage" id="hero-stage">
+      <figure class="qr-fly qr-fly--hero" data-flyer>
+        <div class="qr-fly__paper"><div class="qr-fly__in"><img src="assets/flyer.webp" width="544" height="736" fetchpriority="high" alt="A lost cat flyer stapled to a wooden pole. It shows Biscuit, an orange tabby, and has a QR code in the lower corner."><span class="qr-fly__code" data-code aria-hidden="true"><img src="assets/code-000.svg" width="37" height="37" alt=""></span></div></div>
+        
+      </figure>
+      <figure class="qr-phone qr-phone--hero" data-phone>
+        <div class="qr-phone__screen" data-screen><p class="qr-page__bar">example.com/<wbr>biscuit/lost</p><div class="qr-page__body"><p class="qr-page__h">Have you seen Biscuit?</p><img src="assets/lost.webp" width="424" height="606" loading="lazy" alt="Biscuit, an orange tabby with a white chest."></div></div>
+        
+      </figure>
+    </div>
+    <div class="qr-hero__rest">
+      <p id="hero-k" class="qr-hero__k">Change what the flyer opens</p>
+      <div class="qr-hero__b" role="group" aria-labelledby="hero-k"><button type="button" data-hero="lost" aria-pressed="true">Lost</button><button type="button" data-hero="paused" aria-pressed="false">Paused</button><button type="button" data-hero="retired" aria-pressed="false">Retired</button></div>
+      <p class="qr-hero__fine">Biscuit is invented, and this is all practice. Nothing you do here reaches the real app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tut-step " id="name" aria-labelledby="name-h">
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">1</span><h2 id="name-h">Name the code</h2></div>
+    <div class="tut-step__text"><p>Give the code a name and a first link. Edit the end of the link as much as you like and watch the pattern. It holds a short address, and the app keeps the link.</p></div>
+    <div class="tut-practice">
+      <noscript><p>This practice needs scripts turned on.</p></noscript>
+      <div class="qr-two">
+      <form class="qr-app" id="f-create" novalidate>
+        <p class="qr-app__t" id="c-title" tabindex="-1">New code</p>
+        <p class="qr-app__m">Next address: qr.puddnsnacks.com/000</p>
+        <div class="qr-f"><label for="c-code">Name</label><input class="qr-in" id="c-code" type="text" maxlength="120" autocomplete="off" value="Lost cat flyer: Biscuit" aria-describedby="c-err"></div>
+        <div class="qr-f"><label for="c-dest">First destination</label><input class="qr-in" id="c-dest" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" value="https://example.com/biscuit/lost" aria-describedby="c-err"></div>
+        <p class="qr-err" id="c-err" hidden></p>
+        <div class="qr-row"><button class="qr-btn qr-btn--go" type="submit">Create code</button></div>
+      </form>
+      <div class="qr-holds">
+        <div class="qr-holds__code"><img src="assets/code-000.svg" width="37" height="37" alt="QR code for qr.puddnsnacks.com/000."></div>
+        <dl class="qr-holds__k">
+          <div><dt>In the pattern, for good</dt><dd>qr.puddnsnacks.com/000</dd></div>
+          <div><dt>In the app, yours to change</dt><dd data-dest>example.com/biscuit/lost</dd></div>
+          <div><dt>Squares moved by your edits</dt><dd data-moved>0</dd></div>
+        </dl>
+      </div>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Thinking the pattern holds your link</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>It holds only the address. That is why a new link never needs a new print, and why the address has to be right before you print.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tut-step " id="style" aria-labelledby="style-h">
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">2</span><h2 id="style-h">Style it until it scans</h2></div>
+    <div class="tut-step__text"><p>This yellow looks cheerful, and the test scan cannot read it. Try a practice style, or set your own colors, until the checker says <b>Scannable</b>. Then press <b>Save style</b>. It is the app’s own checker, and it reads your code for real on every change.</p></div>
+    <div class="tut-practice">
+      <noscript><p>This practice needs scripts turned on.</p></noscript>
+      <div class="qr-two qr-two--style">
+      <div class="qr-proof">
+        <div class="qr-proof__big" id="s-big"></div>
+        <div class="qr-proof__sizes" id="s-sizes" aria-hidden="true"></div>
+        <p class="qr-cap">The same code, down to 32 pixels</p>
+        <div class="qr-try"><p id="try-k">Practice styles</p><div class="qr-row" role="group" aria-labelledby="try-k"><button class="qr-btn" type="button" data-try="#005167,#fff8eb">Teal on cream</button><button class="qr-btn" type="button" data-try="#fff8eb,#005167">Cream on teal</button><button class="qr-btn" type="button" data-try="#e8b84a,#ffffff">Yellow on white</button></div></div>
+        <div class="qr-verdict" id="verdict"><b>Checking</b></div>
+      </div>
+      <div class="qr-app" id="studio">
+        <p class="qr-app__t">Style and export</p>
+        <div class="qr-pair"><div class="qr-f"><label for="ink-hex" id="ink-l">Ink</label><div class="qr-color"><input type="color" id="ink-pick" aria-labelledby="ink-l ink-pick" aria-label="color picker"><input class="qr-in" id="ink-hex" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-describedby="ink-err"></div></div><div class="qr-f"><label for="bg-hex" id="bg-l">Background</label><div class="qr-color"><input type="color" id="bg-pick" aria-labelledby="bg-l bg-pick" aria-label="color picker"><input class="qr-in" id="bg-hex" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-describedby="bg-err"></div></div></div>
+        <p class="qr-err" id="ink-err" role="alert" hidden></p><p class="qr-err" id="bg-err" role="alert" hidden></p>
+        <label class="qr-check"><input type="checkbox" id="s-clear"><span>Transparent background</span></label>
+        <label class="qr-check"><input type="checkbox" id="s-compact"><span>Compact encoding: uppercase address, a simpler pattern (<span data-small>25×25</span> instead of <span data-big>29×29</span>)</span></label>
+        <p class="qr-app__m" id="s-enc"></p>
+        <div class="qr-row"><button class="qr-btn qr-btn--go" type="button" id="s-save">Save style</button></div>
+      </div>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Pale ink, or light ink on dark</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>Cameras need contrast of about 3:1 or more, and 4.5:1 is safe. Light ink on a dark ground can pass that and still fail, because many scanners cannot read an inverted code. Put the darker color in <b>Ink</b>.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tut-step " id="print" aria-labelledby="print-h">
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">3</span><h2 id="print-h">Print it once</h2></div>
+    <div class="tut-step__text"><p>Press the button and the flyer gets your code. From here on the ink is dry. You can also download the same code as a real print file.</p></div>
+    <div class="tut-practice">
+      <noscript><p>This practice needs scripts turned on.</p></noscript>
+      <div class="qr-stage qr-stage--fresh">
+      <figure class="qr-fly " data-flyer>
+        <div class="qr-fly__paper"><div class="qr-fly__in"><img src="assets/flyer.webp" width="544" height="736" loading="lazy" alt="A lost cat flyer stapled to a wooden pole. It shows Biscuit, an orange tabby, and has a QR code in the lower corner."><span class="qr-fly__code" data-code aria-hidden="true"><img src="assets/code-000.svg" width="37" height="37" alt=""></span></div></div>
+        <figcaption data-flycap>The flyer on the pole</figcaption>
+      </figure>
+      <div class="qr-mid"><div class="qr-row"><button class="qr-btn qr-btn--go" type="button" id="p-print">Print the practice flyer</button></div>
+      <div class="qr-app" id="export">
+        <p class="qr-app__t">Export</p>
+        <div class="qr-row"><label class="pds-vh" for="x-pdf">PDF size</label><select class="qr-in" id="x-pdf"><option value="25">PDF 25 mm square</option><option value="50" selected>PDF 50 mm square</option><option value="100">PDF 100 mm square</option><option value="150">PDF 150 mm square</option></select><button class="qr-btn" type="button" data-x="pdf">Download PDF</button></div>
+        <div class="qr-row"><button class="qr-btn" type="button" data-x="svg">Download SVG</button></div>
+        <div class="qr-row"><label class="pds-vh" for="x-png">PNG size</label><select class="qr-in" id="x-png"><option value="512">PNG 512 px</option><option value="1024" selected>PNG 1024 px</option><option value="2048">PNG 2048 px</option><option value="4096">PNG 4096 px</option></select><button class="qr-btn" type="button" data-x="png">Download PNG</button></div>
+        <p class="qr-app__m">SVG and PDF are vector: use them for print at any size. PNG is for screens and posts.</p>
+        <p class="qr-note"><b>This is a practice code.</b> It holds the public sample address, qr.puddnsnacks.com/000. Scan your download and it opens whatever 000 points to at that moment.</p>
+      </div></div>
+      <figure class="qr-phone " data-phone>
+        <div class="qr-phone__screen" data-screen><p class="qr-page__bar">example.com/<wbr>biscuit/lost</p><div class="qr-page__body"><p class="qr-page__h">Have you seen Biscuit?</p><img src="assets/lost.webp" width="424" height="606" loading="lazy" alt="Biscuit, an orange tabby with a white chest."></div></div>
+        <figcaption data-phonecap>A scanner’s phone</figcaption>
+      </figure>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Sending a PNG to the printer</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>A PNG goes soft when it is enlarged. Send the PDF or the SVG, print one proof, and scan the paper with your own phone before you order the rest. <b>Scannable</b> is advice from a screen, and paper has the last word.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tut-step qr-go" id="repoint" aria-labelledby="repoint-h">
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">4</span><h2 id="repoint-h">Repoint the flyer</h2></div>
+    <div class="tut-step__text"><p>A neighbor calls: there is a cat on the porch. Point the code at the happy page and watch the phone. Then the neighbor calls back, because it was the wrong cat. Find the old link in the history and press <b>Restore</b>.</p></div>
+    <div class="tut-practice">
+      <noscript><p>This practice needs scripts turned on.</p></noscript>
+      <div class="qr-stage qr-stage--near">
+      <figure class="qr-fly " data-flyer>
+        <div class="qr-fly__paper"><div class="qr-fly__in"><img src="assets/flyer.webp" width="544" height="736" loading="lazy" alt="A lost cat flyer stapled to a wooden pole. It shows Biscuit, an orange tabby, and has a QR code in the lower corner."><span class="qr-fly__code" data-code aria-hidden="true"><img src="assets/code-000.svg" width="37" height="37" alt=""></span></div></div>
+        <figcaption data-flycap>The flyer on the pole</figcaption>
+      </figure>
+      <div class="qr-app">
+        <p class="qr-app__t" data-name>Lost cat flyer: Biscuit</p>
+        <div class="qr-off" data-off hidden><p></p><button class="qr-btn" type="button">Set it to Active</button></div>
+        <form id="f-repoint" novalidate>
+          <div class="qr-f"><label for="r-dest">New destination for /000</label><input class="qr-in" id="r-dest" aria-describedby="r-err" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" value="https://example.com/biscuit/home"></div>
+          <p class="qr-err" id="r-err" hidden></p>
+          <div class="qr-row"><button class="qr-btn qr-btn--go" type="submit">Save destination</button></div>
+        </form>
+        <p class="qr-strip" data-strip aria-hidden="true"><span></span><b></b></p>
+        <p class="qr-app__s">Destination history</p>
+        <ol class="qr-hist" id="history"></ol>
+      </div>
+      <figure class="qr-phone " data-phone>
+        <div class="qr-phone__screen" data-screen><p class="qr-page__bar">example.com/<wbr>biscuit/lost</p><div class="qr-page__body"><p class="qr-page__h">Have you seen Biscuit?</p><img src="assets/lost.webp" width="424" height="606" loading="lazy" alt="Biscuit, an orange tabby with a white chest."></div></div>
+        <figcaption data-phonecap>A scanner’s phone</figcaption>
+      </figure>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Making a new code for a new link</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>A new code has a new address, so every flyer would need a reprint. Press <b>Repoint</b> on the code you already printed.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tut-step " id="schedule" aria-labelledby="schedule-h">
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">5</span><h2 id="schedule-h">Schedule the switch</h2></div>
+    <div class="tut-step__text"><p>At eight that evening Biscuit turns up, for real this time, and the family wants one quiet night first. Set the happy page to go live at 9:00 tomorrow, then drag the practice clock past 9:00.</p></div>
+    <div class="tut-practice">
+      <noscript><p>This practice needs scripts turned on.</p></noscript>
+      <div class="qr-stage qr-stage--night">
+      <figure class="qr-fly " data-flyer>
+        <div class="qr-fly__paper"><div class="qr-fly__in"><img src="assets/flyer.webp" width="544" height="736" loading="lazy" alt="A lost cat flyer stapled to a wooden pole. It shows Biscuit, an orange tabby, and has a QR code in the lower corner."><span class="qr-fly__code" data-code aria-hidden="true"><img src="assets/code-000.svg" width="37" height="37" alt=""></span></div></div>
+        <figcaption data-flycap>The flyer on the pole</figcaption>
+      </figure>
+      <div class="qr-app">
+        <p class="qr-app__t">Schedule a change</p>
+        <div class="qr-off" data-off hidden><p></p><button class="qr-btn" type="button">Set it to Active</button></div>
+        <form id="f-sched" novalidate>
+          <div class="qr-f"><label for="d-at">Switch at</label><input class="qr-in" id="d-at" aria-describedby="d-err" type="datetime-local"><p class="qr-app__m" id="d-zone"></p></div>
+          <div class="qr-f"><label for="d-dest">New destination</label><input class="qr-in" id="d-dest" aria-describedby="d-err" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" value="https://example.com/biscuit/home"></div>
+          <p class="qr-err" id="d-err" hidden></p>
+          <div class="qr-row"><button class="qr-btn qr-btn--go" type="submit">Schedule change</button></div>
+        </form>
+        <div id="d-list" hidden><p class="qr-app__s">Scheduled</p><ul class="qr-hist" id="scheduled"></ul></div>
+        <div class="qr-clock" id="d-clock" hidden><label for="d-range">Practice clock</label><output id="d-now" for="d-range"></output><input type="range" id="d-range" min="0" max="100" step="1" value="0"></div>
+        <p class="qr-strip" data-strip aria-hidden="true"><span></span><b></b></p>
+      </div>
+      <figure class="qr-phone " data-phone>
+        <div class="qr-phone__screen" data-screen><p class="qr-page__bar">example.com/<wbr>biscuit/lost</p><div class="qr-page__body"><p class="qr-page__h">Have you seen Biscuit?</p><img src="assets/lost.webp" width="424" height="606" loading="lazy" alt="Biscuit, an orange tabby with a white chest."></div></div>
+        <figcaption data-phonecap>A scanner’s phone</figcaption>
+      </figure>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Setting a time that has already gone</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>The app refuses anything less than a minute away. The time is also your local time, so check it twice if the flyer hangs in another time zone.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tut-step " id="scans" aria-labelledby="scans-h">
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">6</span><h2 id="scans-h">Read the scans</h2></div>
+    <div class="tut-step__text"><p>Biscuit hangs on one pole, so the map would show one dot. Press <b>All codes</b>, then <b>Location</b>, to borrow the app’s sample library, where no real person made the scans. Over those 30 days, which city outside Texas scanned the most?</p></div>
+    <div class="tut-practice">
+      <noscript><p>This practice needs scripts turned on.</p></noscript>
+      <div class="qr-app qr-app--wide" id="explorer">
+        <div class="qr-bar"><p class="qr-app__t">Analytics</p><div class="qr-seg" role="group" aria-label="Codes"><button type="button" data-scope="one" aria-pressed="true">This flyer</button><button type="button" data-scope="all" aria-pressed="false">All codes</button></div></div>
+        <div class="qr-seg qr-seg--wrap" role="group" aria-label="Data points"><button type="button" data-field="scans" aria-pressed="true">Scans</button><button type="button" data-field="time" aria-pressed="false">Time</button><button type="button" data-field="location" aria-pressed="false">Location</button><button type="button" data-field="device" aria-pressed="false">Device</button><button type="button" data-field="os" aria-pressed="false">OS</button><button type="button" data-field="referrer" aria-pressed="false">Referrer</button></div>
+        <div class="qr-seg qr-seg--wrap" role="group" aria-label="Period"><button type="button" data-days="7" aria-pressed="false">7 days</button><button type="button" data-days="30" aria-pressed="true">30 days</button><button type="button" data-days="999" aria-pressed="false">All time</button></div>
+        <p class="qr-total" aria-live="polite"><b id="e-n"></b> <span id="e-l"></span></p>
+        <div id="chart"></div>
+      </div>
+      <div class="qr-ask"><p id="ask-q">Which city outside Texas scanned the most?</p><p class="qr-ask__k" id="ask-k">The answers open when the city list for all codes is showing.</p><div class="qr-row" role="group" aria-labelledby="ask-q"><button class="qr-btn" type="button" data-city="Chicago">Chicago</button><button class="qr-btn" type="button" data-city="Los Angeles">Los Angeles</button><button class="qr-btn" type="button" data-city="New Orleans">New Orleans</button></div></div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Reading a circle as a person</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>Each circle is a city, sized by its scans. The city comes from the scanner’s network, so it cannot show where anyone stood.</p></div>
+    </div>
+  </div>
+</section>
+<section class="tut-step " id="retire" aria-labelledby="retire-h">
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">7</span><h2 id="retire-h">Pause it, then retire it</h2></div>
+    <div class="tut-step__text"><p>Take the page down for a day. Choose <b>Paused</b>, save, and watch the phone. When the flyers have faded for good, choose <b>Retired</b> and save again. Either way, a scan gets a kind word and never a dead link.</p></div>
+    <div class="tut-practice">
+      <noscript><p>This practice needs scripts turned on.</p></noscript>
+      <div class="qr-stage qr-stage--worn">
+      <figure class="qr-fly " data-flyer>
+        <div class="qr-fly__paper"><div class="qr-fly__in"><img src="assets/flyer.webp" width="544" height="736" loading="lazy" alt="A lost cat flyer stapled to a wooden pole. It shows Biscuit, an orange tabby, and has a QR code in the lower corner."><span class="qr-fly__code" data-code aria-hidden="true"><img src="assets/code-000.svg" width="37" height="37" alt=""></span></div></div>
+        <figcaption data-flycap>The flyer on the pole</figcaption>
+      </figure>
+      <form class="qr-app" id="f-status">
+        <p class="qr-app__t">Edit</p>
+        <fieldset class="qr-status"><legend>Status</legend>
+          <label class="qr-check"><input type="radio" name="status" value="active" checked><span>Active</span></label>
+          <label class="qr-check"><input type="radio" name="status" value="paused"><span>Paused</span></label>
+          <label class="qr-check"><input type="radio" name="status" value="retired"><span>Retired</span></label>
+        </fieldset>
+        <p class="qr-app__m">Paused and retired codes show scanners the fallback page. Retired is for codes you will not reuse.</p>
+        <div class="qr-row"><button class="qr-btn qr-btn--go" type="submit">Save changes</button></div>
+        <p class="qr-strip" data-strip aria-hidden="true"><span></span><b></b></p>
+        <p class="qr-app__s">Archive</p>
+        <p class="qr-app__m">Archiving removes the code from the library. The address keeps working and the ID is never reused.</p>
+        <div class="qr-row"><button class="qr-btn" type="button" id="a-btn">Archive code</button></div>
+        <p class="qr-app__m" id="a-note" role="status"></p>
+      </form>
+      <figure class="qr-phone " data-phone>
+        <div class="qr-phone__screen" data-screen><p class="qr-page__bar">example.com/<wbr>biscuit/lost</p><div class="qr-page__body"><p class="qr-page__h">Have you seen Biscuit?</p><img src="assets/lost.webp" width="424" height="606" loading="lazy" alt="Biscuit, an orange tabby with a white chest."></div></div>
+        <figcaption data-phonecap>A scanner’s phone</figcaption>
+      </figure>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Archiving a code to stop it</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p><b>Archive code</b> only tidies your library, and scanners still get through. To stop a code, change its <b>Status</b>. Try both and watch the phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="qr-why" aria-label="Behind QR Manager">
+  <div class="tut-wrap qr-why__in">
+    <div class="qr-why__a"><h2>Why I made it</h2>
+      <p>I kept seeing QR codes on stickers, on ads and in restaurants that went 404 when I scanned them. I thought a simple system could solve that. I use it on my phone to repoint a code quickly, and on a desktop to style and export codes for print.</p></div>
+    <div class="qr-why__b"><h2>How I used AI</h2>
+      <p>I wrote three briefs, one for the features, one for the design and one for the build, and each stayed out of the others’ work. I left the architecture open on purpose, and I ruled out quiet workarounds. The agent had to propose a plan, flag every conflict with options, and wait for my approval before it built anything.</p>
+      <p>The redirect runs separately from the app, so a bug in the app can’t take a flyer offline. The tests scan the same image the app exports.</p></div>
+    <img class="qr-why__pic" src="assets/three-briefs.webp" width="896" height="1120" loading="lazy" alt="A smiling chrome robot fans out three tickets, marked with a star, a square and a wrench.">
+  </div>
+</section>
+
+<section class="qr-end" id="finish" aria-labelledby="end-h">
+  <div class="tut-wrap qr-end__in">
+    <figure class="qr-fly qr-fly--end" data-flyer>
+        <div class="qr-fly__paper"><div class="qr-fly__in"><img src="assets/flyer.webp" width="544" height="736" loading="lazy" alt="A lost cat flyer stapled to a wooden pole. It shows Biscuit, an orange tabby, and has a QR code in the lower corner."><span class="qr-fly__code" data-code aria-hidden="true"><img src="assets/code-000.svg" width="37" height="37" alt=""></span></div></div>
+        
+      </figure>
+    <div class="qr-end__txt">
+      <h2 id="end-h" data-endh>One flyer, one printing</h2>
+      <ol class="qr-life" id="life"></ol>
+      <p class="qr-life__none" id="life-none">Each thing you do to the code is listed here.</p>
+      <div class="qr-end__b"><button class="qr-end__file" type="button" data-x="pdf">Download your print file</button><p id="end-note" role="status">It holds the public sample address, so a scan opens whatever 000 points to at that moment.</p></div>
+      <p>The app is private for now, so you cannot sign up yet. Code 000 is open to everyone: point it at any public https link and it stays there for 15 minutes, or until somebody else points it.</p>
+      <p class="qr-end__go"><a class="pds-cta" href="https://qr.puddnsnacks.com/#sample" target="_blank" rel="noopener">Point the public sample<span class="pds-vh"> (opens in a new tab)</span></a></p>
+      <div class="qr-end__links"><a class="pds-textlink" href="https://qr.puddnsnacks.com/manual/" target="_blank" rel="noopener">Read the manual<span class="pds-vh"> (opens in a new tab)</span></a> <button class="pds-textlink" type="button" data-tut-reset>Start over</button> <a class="pds-textlink" href="../">All tutorials</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="tut-foot"><div class="tut-wrap">
+  <p>Made by Michael Lombardi</p>
+  <a href="../">All tutorials</a>
+  <a href="https://puddnsnacks.com" target="_blank" rel="noopener">puddnsnacks.com<span class="pds-vh"> (opens in a new tab)</span></a>
+</div></footer>
+<script src="../pds/pds.js" defer></script>
+<script src="../shared/tutorial.js" defer></script>
+<script src="assets/qr-engine.js" defer></script>
+<script src="assets/scans.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

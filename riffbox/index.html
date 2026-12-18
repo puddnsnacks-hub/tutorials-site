@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="snacks">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build the blues yourself: a RiffBox tutorial</title>
+  <meta name="description" content="Start with five notes on a guitar neck, add one, and finish with the E Blues scale. A hands-on RiffBox tutorial by Michael Lombardi.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build the blues yourself">
+  <meta property="og:description" content="Start with five notes on a guitar neck, add one, and finish with the E Blues scale.">
+  <meta property="og:image" content="https://puddnsnacks-hub.github.io/tutorials-site/riffbox/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The six markers of the E Blues scale on a guitar neck">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../pds/pds-tokens.css">
+  <link rel="stylesheet" href="../pds/pds-components.css">
+  <link rel="stylesheet" href="../shared/tutorial.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="pds-page tut" data-subject="riffbox" data-tut="riffbox" data-tut-v="2">
+  <a class="tut-skip" href="#main">Skip to the tutorial</a>
+  <header class="tut-head"><div class="tut-head__in">
+    <a class="tut-head__name" href="#main"><span>RiffBox</span></a>
+    <div class="tut-head__menu"></div>
+    <a class="tut-head__open" href="https://riffbox.puddnsnacks.com" target="_blank" rel="noopener"><span class="tut-head__long">Open the app</span><span class="tut-head__short">Open</span><span class="pds-vh"> (opens in a new tab)</span></a>
+  </div></header>
+  <main id="main" class="pds-main" tabindex="-1">
+    <section class="rb-open" aria-labelledby="open-h">
+      <div class="tut-wrap">
+        <h1 id="open-h">Build the blues yourself</h1>
+        <p class="rb-open__lead">Add one note to a five-note scale and finish with E Blues across the whole neck of a guitar.</p>
+        <div class="rb-line"><div id="open-line" role="group" aria-label="The notes of your scale"></div></div>
+        <div class="rb-open__foot"><p id="open-say" aria-live="polite">Press a marker to hear it. The empty space is for the note you will add.</p>
+          <p class="rb-acts"><button type="button" class="rb-btn rb-btn--bone" id="open-run">Play the five notes</button><button type="button" class="rb-btn rb-btn--wood" data-sound aria-pressed="true">Sound is on</button></p></div>
+      </div>
+    </section>
+    <div class="rb-band" data-fret="1"></div>
+    <section class="tut-step rb-step rb-step--play" id="play" aria-labelledby="play-h">
+      <div class="tut-wrap tut-step__in">
+        <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">1</span><h2 id="play-h">Play a note</h2></div>
+        <div class="tut-step__text"><p>RiffBox opens in A Major (Ionian). The neck stands upright, with the nut at the top and the low E string on the left.</p><p>Press any marker to hear that note.</p></div>
+        <div class="tut-practice"><noscript><p>This practice needs JavaScript. You can do the same step in RiffBox.</p></noscript><div class="rb-host" id="neck-play"></div></div>
+        <p class="tut-result" aria-live="polite"></p>
+        <div class="pds-tip tut-tip">
+          <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Reading the neck sideways</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+          <div class="pds-tip__p"><p>Moving down the screen moves up the neck, toward the higher frets. Find the nut first, then count down from it. If you hear nothing, check the Sound button at the top and the volume on your device.</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="rb-band" data-fret="2"></div>
+    <section class="tut-step rb-step rb-step--read" id="read" aria-labelledby="read-h">
+      <div class="tut-wrap tut-step__in">
+        <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">2</span><h2 id="read-h">Read a marker</h2></div>
+        <div class="tut-step__text"><p>The letter names the note. The shape and the color both name its interval, which is how far the note sits from the root. A dot above the letter means sharp, and a dot below means flat.</p><p>Here are all twelve notes, counted from E. Press one of each shape.</p></div>
+        <div class="tut-practice"><noscript><p>This practice needs JavaScript. You can do the same step in RiffBox.</p></noscript><div class="rb-read"><div id="read-big" class="rb-big"></div><dl id="read-words" class="rb-words"></dl></div><div id="read-set" class="rb-set" role="group" aria-label="Twelve notes, counted from E"></div></div>
+        <p class="tut-result" aria-live="polite"></p>
+        <div class="pds-tip tut-tip">
+          <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Tying a color to a letter</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+          <div class="pds-tip__p"><p>Colors belong to intervals. E is black here because it is the root. Choose another key and the same E gets the shape and the color of its new interval.</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="rb-band" data-fret="3"></div>
+    <section class="tut-step rb-step rb-step--set" id="set" aria-labelledby="set-h">
+      <div class="tut-wrap tut-step__in">
+        <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">3</span><h2 id="set-h">Set the scale and key</h2></div>
+        <div class="tut-step__text"><p>Press the bar that says <b id="set-name">A Major Ionian</b>. In <b>SCALE</b>, choose <b>Minor Pentatonic</b>, from the Minor scales group. Then press <b>E</b> under <b>KEY</b>.</p><p>Watch the markers thin out, then move to their new places.</p></div>
+        <div class="tut-practice"><noscript><p>This practice needs JavaScript. You can do the same step in RiffBox.</p></noscript><div class="rb-menu"><button type="button" class="rb-bar" id="set-bar" data-bar aria-expanded="true" aria-controls="set-panel"></button><div class="rb-panel" id="set-panel"><div class="rb-field"><label for="scale-set">SCALE</label><select id="scale-set" data-scale></select></div><div class="rb-field"><p class="rb-lab" id="keys-l">KEY</p><div class="rb-keys" data-keys role="group" aria-labelledby="keys-l"></div></div><p class="rb-status"><span data-status></span></p></div></div><div class="rb-host" id="neck-set"></div><button type="button" class="rb-btn rb-more" data-more="neck-set" aria-expanded="false">Show the whole neck</button></div>
+        <p class="tut-result" aria-live="polite"></p>
+        <div class="pds-tip tut-tip">
+          <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Choosing Natural Minor</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+          <div class="pds-tip__p"><p>Natural Minor (Aeolian) has seven notes, and Minor Pentatonic keeps five of them. The status line should read “All 5 notes of the scale”. If it says 7, open SCALE again.</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="rb-band" data-fret="4"></div>
+    <section class="tut-step rb-step rb-step--roots" id="roots" aria-labelledby="roots-h">
+      <div class="tut-wrap tut-step__in">
+        <div class="rb-side">
+        <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">4</span><h2 id="roots-h">Find every E</h2></div>
+        <div class="tut-step__text"><p>Black circles with a copper ring are the root, and your root is E. There are eight of them from the open strings to fret 12.</p><p>Press all eight.</p></div>
+        <div class="tut-practice"><noscript><p>This practice needs JavaScript. You can do the same step in RiffBox.</p></noscript><p class="rb-need" data-need="roots" hidden>This step needs a neck in the key of E. <button type="button" class="rb-btn">Set it up for me</button></p><div class="rb-tally" id="roots-tally" role="img" aria-label="0 of 8 found"></div></div>
+        <p class="tut-result" aria-live="polite"></p>
+        <div class="pds-tip tut-tip">
+          <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Stopping too soon on the E strings</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+          <div class="pds-tip__p"><p>The two E strings play an E when they are open and again at fret 12. Check both ends of both strings.</p></div>
+        </div>
+        </div>
+        <div class="rb-host" id="neck-roots"></div>
+      </div>
+    </section>
+    <div class="rb-band" data-fret="5"></div>
+    <section class="tut-step rb-step rb-step--add" id="add" aria-labelledby="add-h">
+      <div class="tut-wrap tut-step__in">
+        <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">5</span><h2 id="add-h">Add one note</h2></div>
+        <div class="tut-step__text"><p>The dashed circles in <b>NOTES</b> are outside your scale. Play the scale once. Then press <b>dim 5</b>, the note one fret below the 5th, and play it again.</p></div>
+        <div class="tut-practice"><noscript><p>This practice needs JavaScript. You can do the same step in RiffBox.</p></noscript><p class="rb-need" data-need="add" hidden>This step starts from E Minor Pentatonic. <button type="button" class="rb-btn">Set it up for me</button></p><div class="rb-menu"><p class="rb-bar" data-bar></p><div class="rb-field"><p class="rb-lab" id="notes-l">NOTES <small>press a note to show or hide it</small></p><div class="rb-notes" data-notes role="group" aria-labelledby="notes-l"></div></div><p class="rb-status"><span data-status></span><button type="button" data-reset-notes>Reset notes</button></p></div><p class="rb-acts"><button type="button" class="rb-btn" data-run="neck-add">Play the scale</button><small>Practice only</small></p><div class="rb-host" id="neck-add"></div><button type="button" class="rb-btn rb-more" data-more="neck-add" aria-expanded="false">Show the whole neck</button></div>
+        <p class="tut-result" aria-live="polite"></p>
+        <div class="pds-tip tut-tip">
+          <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Taking gray for broken</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+          <div class="pds-tip__p"><p>Gray means the note is outside the scale you chose. It still plays. If you pressed a different note, press it again to hide it, or press Reset notes.</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="rb-band" data-fret="6"></div>
+    <section class="tut-step rb-step rb-step--blues" id="blues" aria-labelledby="blues-h">
+      <div class="tut-wrap tut-step__in">
+        <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">6</span><h2 id="blues-h">Choose Blues</h2></div>
+        <div class="tut-step__text"><p>Your five notes plus the dim 5 already have a name. Open <b>SCALE</b>, choose <b>Blues</b>, and watch the gray circles.</p></div>
+        <div class="tut-practice"><noscript><p>This practice needs JavaScript. You can do the same step in RiffBox.</p></noscript><p class="rb-need" data-need="blues" hidden>This step starts from E Minor Pentatonic with the dim 5 added. <button type="button" class="rb-btn">Set it up for me</button></p><div class="rb-menu"><p class="rb-bar" data-bar></p><div class="rb-field"><label for="scale-blues">SCALE</label><select id="scale-blues" data-scale></select></div><p class="rb-status"><span data-status></span></p></div><figure class="rb-pair" id="pair" hidden><div><button type="button" id="pair-a" aria-label="Play A sharp, as Minor Pentatonic shows it"></button><button type="button" id="pair-b"></button></div><figcaption>It is the same fret and the same sound. Outside the scale, the key of E writes it as A♯. In Blues it is the 5th, B, lowered by one fret, so it is written B♭.</figcaption></figure><p class="rb-acts"><button type="button" class="rb-btn" data-run="neck-blues">Play the scale</button><small>Practice only</small></p><div class="rb-host" id="neck-blues"></div><button type="button" class="rb-btn rb-more" data-more="neck-blues" aria-expanded="false">Show the whole neck</button></div>
+        <p class="tut-result" aria-live="polite"></p>
+        <div class="pds-tip tut-tip">
+          <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Choosing Major Blues</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+          <div class="pds-tip__p"><p>Major Blues is in the Major scales group and has different notes. Choose Blues, right below Minor Pentatonic.</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="rb-band" data-fret="7"></div>
+    <section class="tut-step rb-step rb-step--go" id="go" aria-labelledby="go-h">
+      <div class="tut-wrap tut-step__in">
+        <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">7</span><h2 id="go-h">Play your scale</h2></div>
+        <div class="tut-step__text"><p>Play the seven ringed notes in order, starting with the open low E string. That is one octave of E Blues.</p><p class="rb-flat">The neck lies on its side here, with the low E string at the bottom.</p></div>
+        <div class="tut-practice"><noscript><p>This practice needs JavaScript. You can do the same step in RiffBox.</p></noscript><p class="rb-need" data-need="go" hidden>This step needs E Blues on the neck. <button type="button" class="rb-btn">Set it up for me</button></p><div class="rb-take"><div class="rb-field rb-field--paper"><p class="rb-lab" id="frets-l">FRETS</p><div class="rb-two" role="group" aria-labelledby="frets-l"><button type="button" data-frets="15">15</button><button type="button" data-frets="22">22</button></div></div>
+            <p class="rb-acts"><button type="button" class="rb-btn" id="go-save">Save this neck as a picture</button><button type="button" class="rb-btn" id="go-again" hidden>Play the line again</button></p><p id="go-saved" class="rb-saved" aria-live="polite"></p></div><div class="rb-host" id="neck-go"></div></div>
+        <p class="tut-result" aria-live="polite"></p>
+        <div class="pds-tip tut-tip">
+          <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Expecting edits to be saved</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+          <div class="pds-tip__p"><p>RiffBox keeps the scale and the key, and it clears any notes you added or hid when the page reloads. Choose Blues by name and your dim 5 will be there every time.</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="rb-band" data-fret="8"></div>
+    <section class="rb-story" aria-labelledby="why-h"><div class="tut-wrap">
+      <h2 id="why-h">Why I made it</h2>
+      <div><blockquote><p>“This tool will really help folks learn their way around the neck and even pick up a little music theory on the side.”</p></blockquote>
+      <p>That was my aim for RiffBox. Each marker shows where a note is and what it does in the scale.</p></div>
+    </div></section>
+    <div class="rb-band" data-fret="9"></div>
+    <section class="rb-story rb-story--ai" aria-labelledby="ai-h"><div class="tut-wrap">
+      <div><h2 id="ai-h">Who did the music theory</h2>
+      <blockquote><p>“The agents are a lot better at music theory than I am.”</p></blockquote>
+      <p>I had an agent compile the chords and scales because it was more efficient. I designed the experience and the system of markers, which decides what each note tells you and how.</p></div>
+      <img src="assets/riffbox-type-bench-4x3.webp" width="1100" height="825" loading="lazy" alt="A hand holds a tray of metal type while a robot hand sets the next letter in it.">
+    </div></section>
+    <section class="rb-open rb-close" aria-labelledby="close-h"><div class="tut-wrap">
+      <h2 id="close-h">Play the blues yourself</h2>
+      <div class="rb-end">
+        <div><h3>Set it up in RiffBox</h3>
+          <ol><li>Press the bar that says <b>A Major Ionian</b>.</li><li>Set <b>SCALE</b> to <b>Blues</b> and <b>KEY</b> to <b>E</b>.</li><li>Set <b>FRETS</b> to match your guitar, then press <b>CLOSE</b>.</li></ol>
+          <p>RiffBox remembers the scale and the key for your next visit.</p>
+          <p class="rb-acts"><a class="pds-cta" href="https://riffbox.puddnsnacks.com" target="_blank" rel="noopener">Open RiffBox<span class="pds-vh"> (opens in a new tab)</span></a></p>
+          <p class="rb-acts"><button type="button" class="rb-btn rb-btn--wood" data-tut-reset>Start over</button><a class="rb-btn rb-btn--wood" href="../">All tutorials</a></p></div>
+        <div class="rb-mine-line"><h3>Your line</h3><div class="rb-line"><div id="close-line" role="group" aria-label="The notes of your scale"></div></div>
+          <p id="close-say"></p><p class="rb-acts"><button type="button" class="rb-btn rb-btn--wood" id="close-run">Play the five notes</button></p></div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="tut-foot"><div class="tut-wrap">
+    <p>Made by Michael Lombardi</p>
+    <a href="../">All tutorials</a>
+    <a href="https://puddnsnacks.com" target="_blank" rel="noopener">puddnsnacks.com<span class="pds-vh"> (opens in a new tab)</span></a>
+  </div></footer>
+  <script src="../pds/pds.js" defer></script>
+  <script src="../shared/tutorial.js" defer></script>
+  <script src="page.js" defer></script>
+</body>
+</html>

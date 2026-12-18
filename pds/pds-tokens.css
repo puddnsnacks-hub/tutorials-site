@@ -1,0 +1,827 @@
+/* Puddnsnacks Design System 1.8.2 */
+@font-face{font-family:"Afacad Flux";src:url("fonts/afacad-flux-variable.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Sarabun";src:url("fonts/sarabun-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sarabun";src:url("fonts/sarabun-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Sarabun";src:url("fonts/sarabun-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Sarabun";src:url("fonts/sarabun-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces-variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces-italic-variable.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Boldonse";src:url("fonts/boldonse-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libertinus Serif";src:url("fonts/libertinus-serif-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libertinus Serif";src:url("fonts/libertinus-serif-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Libertinus Serif";src:url("fonts/libertinus-serif-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+:root{
+  --pds-version:"1.8";
+
+  --pds-g-color-white:#ffffff;
+  --pds-g-color-cream-5:#fff8eb;
+  --pds-g-color-cream-10:#ffebc7;
+  --pds-g-color-cream-20:#f5dbaa;
+  --pds-g-color-cream-30:#eacd98;
+  --pds-g-color-cream-40:#d9c7b0;
+  --pds-g-color-linen-5:#f3efe8;
+  --pds-g-color-linen-10:#eae3db;
+  --pds-g-color-linen-15:#efe7d6;
+  --pds-g-color-linen-20:#e2dbd2;
+  --pds-g-color-linen-30:#d9cfc2;
+  --pds-g-color-linen-40:#d6d0c8;
+  --pds-g-color-linen-50:#cfc6ba;
+
+  --pds-g-color-brown-50:#8a5941;
+  --pds-g-color-brown-55:#6f6259;
+  --pds-g-color-brown-60:#4c3d33;
+  --pds-g-color-brown-70:#452f23;
+  --pds-g-color-brown-75:#35231a;
+  --pds-g-color-brown-80:#2f1f16;
+  --pds-g-color-brown-90:#22140d;
+
+  --pds-g-color-lemon-10:#fffaba;
+  --pds-g-color-lemon-20:#fef96c;
+  --pds-g-color-lemon-edge:#e6d98a;
+  --pds-g-color-gold-50:#ffd051;
+  --pds-g-color-orange-50:#f57c33;
+  --pds-g-color-burnt-60:#b04c00;
+  --pds-g-color-coral-40:#ff8170;
+  --pds-g-color-coral-edge:#f0b9a5;
+  --pds-g-color-teal-10:#cfe5e1;
+  --pds-g-color-teal-50:#005167;
+  --pds-g-color-teal-60:#00566b;
+  --pds-g-color-teal-70:#0e514c;
+  --pds-g-color-teal-90:#122728;
+  --pds-g-color-cream-on-dark-alpha:rgba(255,248,235,.2);
+  --pds-g-color-cream-on-dark-alpha-2:rgba(255,248,235,.25);
+  --pds-g-color-clear:rgba(0,0,0,0);
+
+  --pds-g-color-ue-blue-10:#dcebff;
+  --pds-g-color-ue-blue-30:#8ec5ff;
+  --pds-g-color-ue-blue-50:#1d63c9;
+  --pds-g-color-ue-blue-60:#1a54a8;
+  --pds-g-color-ue-blue-80:#12306b;
+  --pds-g-color-ue-blue-90:#003242;
+  --pds-g-color-ue-hero:#00566b;
+  --pds-g-color-ue-pink:#ff43b3;
+
+  --pds-g-color-demo-plum-10:#efe1f4;
+  --pds-g-color-demo-plum-30:#d6a8e6;
+  --pds-g-color-demo-plum-50:#7a3fa3;
+  --pds-g-color-demo-plum-60:#6a3590;
+  --pds-g-color-demo-plum-80:#3e1d57;
+  --pds-g-color-demo-plum-90:#24102f;
+  --pds-g-color-demo-plum-hero:#3e1d57;
+  --pds-g-color-demo-plum-shadow:#ffd051;
+
+  --pds-g-font-afacad:"Afacad Flux",system-ui,sans-serif;
+  --pds-g-font-sarabun:"Sarabun",system-ui,sans-serif;
+  --pds-g-font-fraunces:"Fraunces",Georgia,serif;
+  --pds-g-font-bricolage:"Bricolage Grotesque",system-ui,sans-serif;
+  --pds-g-font-boldonse:"Boldonse","Hanken Grotesk",system-ui,sans-serif;
+  --pds-g-font-libertinus:"Libertinus Serif",Georgia,serif;
+  --pds-g-font-system:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --pds-g-font-features-afacad:"ss02" 1,"ss03" 1,"ss04" 1;
+  --pds-g-font-variation-quote:"opsz" 36, "WONK" 0;
+  --pds-g-font-features-none:normal;
+
+  --pds-g-weight-400:400;--pds-g-weight-500:500;--pds-g-weight-600:600;--pds-g-weight-700:700;--pds-g-weight-800:800;--pds-g-weight-900:900;
+
+  --pds-g-size-12:12px;--pds-g-size-13:13px;--pds-g-size-14:14px;--pds-g-size-15:15px;--pds-g-size-16:16px;--pds-g-size-17:17px;
+  --pds-g-size-18:18px;--pds-g-size-19:19px;--pds-g-size-20:20px;--pds-g-size-21:21px;--pds-g-size-22:22px;--pds-g-size-24:24px;
+  --pds-g-size-26:26px;--pds-g-size-32:32px;--pds-g-size-40:40px;--pds-g-size-44:44px;--pds-g-size-48:48px;--pds-g-size-56:56px;
+  --pds-g-size-72:72px;--pds-g-size-88:88px;
+  --pds-g-line-14:14px;--pds-g-line-16:16px;--pds-g-line-20:20px;--pds-g-line-22:22px;--pds-g-line-24:24px;--pds-g-line-26:26px;
+  --pds-g-line-28:28px;--pds-g-line-30:30px;--pds-g-line-32:32px;--pds-g-line-36:36px;--pds-g-line-40:40px;--pds-g-line-44:44px;
+  --pds-g-line-48:48px;--pds-g-line-56:56px;--pds-g-line-72:72px;--pds-g-line-88:88px;
+  --pds-g-tracking-0:0;--pds-g-tracking-1:.01em;--pds-g-tracking-6:.06em;--pds-g-tracking-14:.14em;
+
+  --pds-g-space-0:0;--pds-g-space-2:2px;--pds-g-space-4:4px;--pds-g-space-6:6px;--pds-g-space-8:8px;--pds-g-space-10:10px;--pds-g-space-12:12px;
+  --pds-g-space-14:14px;--pds-g-space-16:16px;--pds-g-space-20:20px;--pds-g-space-24:24px;--pds-g-space-28:28px;--pds-g-space-32:32px;
+  --pds-g-space-40:40px;--pds-g-space-46:46px;--pds-g-space-48:48px;--pds-g-space-56:56px;--pds-g-space-64:64px;--pds-g-space-72:72px;
+  --pds-g-space-80:80px;--pds-g-space-96:96px;--pds-g-space-128:128px;
+  --pds-g-gutter:clamp(16px,5.5vw,80px);
+  --pds-g-measure-760:760px;--pds-g-measure-960:960px;--pds-g-measure-1040:1040px;--pds-g-measure-1200:1200px;--pds-g-measure-1440:1440px;--pds-g-measure-520:520px;--pds-g-measure-460:460px;
+
+  --pds-g-radius-0:0;--pds-g-radius-6:6px;--pds-g-radius-round:50%;
+  --pds-g-width-1:1px;--pds-g-width-2:2px;--pds-g-width-3:3px;--pds-g-width-4:4px;--pds-g-width-6:6px;--pds-g-width-8:8px;--pds-g-width-10:10px;
+  --pds-g-offset-4:4px;--pds-g-offset-5:5px;--pds-g-offset-6:6px;--pds-g-offset-7:7px;--pds-g-offset-8:8px;--pds-g-offset-12:12px;--pds-g-offset-16:16px;
+  --pds-g-angle-0:0deg;--pds-g-angle-1-5:1.5deg;--pds-g-angle-2:2deg;--pds-g-angle-neg-2:-2deg;--pds-g-angle-neg-2-5:-2.5deg;
+  --pds-g-slant-48:48px;--pds-g-slant-24:24px;
+  --pds-g-touch-44:44px;--pds-g-icon-32:32px;--pds-g-icon-24:24px;--pds-g-icon-18:18px;--pds-g-icon-52:52px;--pds-g-icon-30:30px;
+  --pds-g-duration-fast:.15s;--pds-g-duration-mid:.2s;
+
+  --pds-g-chrome-totop-inset:944px;--pds-g-chrome-offscreen:100px;--pds-g-chrome-nav-gap:clamp(4px,calc((100vw - 1024px) * .08 + 4px),40px);
+  --pds-g-chrome-name-min:min(352px,60vw);--pds-g-chrome-home-x:31px;--pds-g-chrome-home-y:26px;--pds-g-chrome-home-w:79px;
+  --pds-g-chrome-home-x-sm:13px;--pds-g-chrome-home-y-sm:18px;--pds-g-chrome-home-w-sm:50px;--pds-g-chrome-name-pad-sm:36px;
+  --pds-g-chrome-panel-min:300px;--pds-g-chrome-panel-who:320px;--pds-g-chrome-toggle-min:96px;--pds-g-chrome-bar-h:60px;
+  --pds-g-chrome-footer-h:clamp(20px,1rem + .6vw,26px);--pds-g-chrome-scroll-pad:84px;--pds-g-chrome-star-w:27px;--pds-g-chrome-star-h:45px;--pds-g-chrome-star-sh:.5px;
+  --pds-g-measure-860:860px;--pds-g-totop-reserve:72px;--pds-g-totop-inset-sm:12px;--pds-g-measure-402:402px;
+}
+
+:root{
+
+  --pds-g-color-agid-blue-10:#dfe6f4;
+  --pds-g-color-agid-blue-30:#9db3dc;
+  --pds-g-color-agid-blue-50:#3d60a6;
+  --pds-g-color-agid-blue-60:#2e4d8c;
+  --pds-g-color-agid-blue-80:#1a2f59;
+  --pds-g-color-agid-blue-90:#111f3d;
+  --pds-g-color-agid-hero:#1a2f59;
+
+  --pds-g-color-dn-blue-5:#e5fdfe;
+  --pds-g-color-dn-blue-10:#b8f7fa;
+  --pds-g-color-dn-blue-20:#6cf3f9;
+  --pds-g-color-dn-blue-30:#01effa;
+  --pds-g-color-dn-blue-40:#08b8c0;
+  --pds-g-color-dn-blue-50:#0b8389;
+  --pds-g-color-dn-blue-60:#09686d;
+  --pds-g-color-dn-blue-70:#075156;
+  --pds-g-color-dn-blue-80:#063a3e;
+  --pds-g-color-dn-blue-90:#04262a;
+  --pds-g-color-dn-hero:#0a1519;
+  --pds-g-color-dn-orange:#d4850b;
+
+  --pds-g-color-fwf-pink-10:#fde8ef;--pds-g-color-fwf-pink-30:#f49ab8;--pds-g-color-fwf-pink-50:#c12f5f;
+  --pds-g-color-fwf-pink-60:#a3264f;--pds-g-color-fwf-pink-80:#5e1530;--pds-g-color-fwf-pink-90:#2e0a17;--pds-g-color-fwf-ink-dark:#12120c;
+  --pds-g-color-fwf-orange-10:#fff1de;
+  --pds-g-color-fwf-orange-30:#ffb35c;
+  --pds-g-color-fwf-orange-50:#b84d00;
+  --pds-g-color-fwf-orange-60:#9a3f00;
+  --pds-g-color-fwf-orange-80:#5c2700;
+  --pds-g-color-fwf-orange-90:#2a1400;
+  --pds-g-color-fwf-orange-bright:#ff8a00;
+  --pds-g-color-fwf-hero:#12120c;
+  --pds-g-color-fwf-pink:#e34b7c;
+  --pds-g-color-fwf-correct:#00f894;
+  --pds-g-color-fwf-present:#edb100;
+  --pds-g-color-fwf-absent:#6c6d62;
+  --pds-g-color-fwf-empty:#3a3b34;
+  --pds-g-color-fwf-window:#191a14;
+
+  --pds-g-color-rb-copper-10:#faf1e9;
+  --pds-g-color-rb-copper-20:#f3dccb;
+  --pds-g-color-rb-copper-30:#dc9a6d;
+  --pds-g-color-rb-copper-40:#c2703c;
+  --pds-g-color-rb-copper-50:#a95d2e;
+  --pds-g-color-rb-copper-60:#8a4a22;
+  --pds-g-color-rb-copper-80:#6a3819;
+  --pds-g-color-rb-copper-90:#47250f;
+  --pds-g-color-rb-wood:#2a231d;
+  --pds-g-color-rb-bone:#f4eee1;
+
+  --pds-g-color-uds-gold-10:#fff3cf;
+  --pds-g-color-uds-gold-20:#ffeab0;
+  --pds-g-color-uds-gold-30:#f9c94a;
+  --pds-g-color-uds-gold-50:#8a5a00;
+  --pds-g-color-uds-gold-60:#6b4600;
+  --pds-g-color-uds-gold-80:#4a3000;
+  --pds-g-color-uds-gold-90:#2a1f0c;
+  --pds-g-color-uds-hero:#2a1f0c;
+  --pds-g-color-uds-shadow:#1d63c9;
+
+  --pds-g-color-ntv-route-10:#fdecea;
+  --pds-g-color-ntv-route-30:#ff9b8a;
+  --pds-g-color-ntv-route-50:#c42b1c;
+  --pds-g-color-ntv-route-60:#a8231b;
+  --pds-g-color-ntv-route-80:#8f1e13;
+  --pds-g-color-ntv-route-90:#4a0f09;
+  --pds-g-color-ntv-hero:#022d33;
+}
+
+:root{
+
+  --pds-g-color-cs-orange-10:#fff0e6;
+  --pds-g-color-cs-orange-30:#ffb88f;
+  --pds-g-color-cs-orange-50:#b84a0c;
+  --pds-g-color-cs-orange-60:#9c3d08;
+  --pds-g-color-cs-orange-80:#5a2405;
+  --pds-g-color-cs-orange-90:#2b1204;
+  --pds-g-color-cs-orange-bright:#f57c33;
+  --pds-g-color-cs-study:#1d1d1b;
+  --pds-g-color-cs-ink:#161616;
+
+  --pds-g-color-lvs-green-10:#f5f8d4;
+  --pds-g-color-lvs-green-30:#d6e25c;
+  --pds-g-color-lvs-green-50:#4b6a00;
+  --pds-g-color-lvs-green-60:#3d5a00;
+  --pds-g-color-lvs-green-80:#25370a;
+  --pds-g-color-lvs-green-90:#122006;
+  --pds-g-color-lvs-hero:#051502;
+  --pds-g-color-lvs-yellow:#fef700;
+
+  --pds-g-color-qr-green-10:#daffe0;--pds-g-color-qr-green-30:#1ef083;--pds-g-color-qr-green-50:#237c40;
+  --pds-g-color-qr-green-60:#0e5929;--pds-g-color-qr-green-80:#0b3f1d;--pds-g-color-qr-green-90:#041709;
+
+  --pds-g-color-pw-orange-10:#fff1e3;--pds-g-color-pw-orange-20:#ffd9b5;--pds-g-color-pw-orange-30:#fbb163;--pds-g-color-pw-orange-40:#f07524;
+  --pds-g-color-pw-orange-50:#b84e0c;--pds-g-color-pw-orange-60:#9a420b;--pds-g-color-pw-orange-80:#6c2e07;--pds-g-color-pw-orange-90:#3b1904;
+  --pds-g-color-pw-teal-hero:#1b4a43;
+  --pds-g-color-pw-banana:#fcc24f;
+}
+
+:root,[data-theme="puddn"]{
+
+  --pds-s-color-ground:var(--pds-g-color-cream-5);
+  --pds-s-color-ground-warm:var(--pds-g-color-cream-10);
+  --pds-s-color-ground-alt:var(--pds-g-color-linen-10);
+  --pds-s-color-ground-group:var(--pds-g-color-linen-5);
+  --pds-s-color-surface:var(--pds-g-color-white);
+  --pds-s-color-surface-idle:var(--pds-g-color-linen-40);
+  --pds-s-color-surface-thumb:var(--pds-g-color-linen-15);
+  --pds-s-color-tag:var(--pds-g-color-linen-5);
+
+  --pds-s-color-ink:var(--pds-g-color-brown-80);
+  --pds-s-color-ink-body:var(--pds-g-color-brown-70);
+  --pds-s-color-ink-muted:var(--pds-g-color-brown-60);
+  --pds-s-color-ink-label:var(--pds-g-color-brown-50);
+  --pds-s-color-ink-on-dark:var(--pds-g-color-cream-5);
+  --pds-s-color-ink-on-dark-dim:var(--pds-g-color-cream-40);
+  --pds-s-color-ink-on-accent:var(--pds-g-color-white);
+
+  --pds-s-color-edge-quiet:var(--pds-g-color-linen-30);
+  --pds-s-color-edge-control:var(--pds-g-color-brown-55);
+  --pds-s-color-edge-table:var(--pds-g-color-linen-50);
+  --pds-s-color-callout-ring:var(--pds-g-color-white);
+
+  --pds-s-color-tip-ground:var(--pds-g-color-lemon-10);
+  --pds-s-color-tip-edge:var(--pds-g-color-lemon-edge);
+  --pds-s-color-warn-edge:var(--pds-g-color-coral-edge);
+
+  --pds-s-color-error-edge:var(--pds-g-color-ntv-route-50);
+  --pds-s-color-error-ink:var(--pds-g-color-ntv-route-60);
+
+  --pds-s-color-highlight:var(--pds-g-color-gold-50);
+  --pds-s-color-highlight-soft:var(--pds-g-color-lemon-20);
+  --pds-s-color-hot:var(--pds-g-color-orange-50);
+
+  --pds-s-color-focus:var(--pds-g-color-brown-80);
+  --pds-s-color-focus-halo:var(--pds-g-color-gold-50);
+
+  --pds-s-color-chrome-ground:var(--pds-g-color-brown-70);
+  --pds-s-color-chrome-deep:var(--pds-g-color-brown-90);
+  --pds-s-color-chrome-ink:var(--pds-g-color-cream-5);
+  --pds-s-color-chrome-link:var(--pds-g-color-cream-20);
+  --pds-s-color-chrome-strip:var(--pds-g-color-cream-30);
+  --pds-s-color-chrome-rule:var(--pds-g-color-cream-on-dark-alpha);
+  --pds-s-color-chrome-rule-2:var(--pds-g-color-cream-on-dark-alpha-2);
+  --pds-s-color-totop-ground:var(--pds-g-color-brown-75);
+  --pds-s-color-totop-ink:var(--pds-g-color-cream-10);
+  --pds-s-color-totop-shadow:var(--pds-g-color-teal-90);
+  --pds-s-color-totop-ring:var(--pds-g-color-lemon-10);
+
+  --pds-s-color-accent-pale:var(--pds-g-color-teal-10);
+  --pds-s-color-accent-light:var(--pds-g-color-gold-50);
+  --pds-s-color-accent-base:var(--pds-g-color-teal-50);
+  --pds-s-color-accent-text:var(--pds-g-color-teal-70);
+  --pds-s-color-accent-deep:var(--pds-g-color-teal-70);
+  --pds-s-color-accent-shadow:var(--pds-g-color-brown-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-gold-50);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+
+  --pds-s-color-accent-chrome:var(--pds-g-color-teal-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-white);
+
+  --pds-s-color-hero-ground:var(--pds-g-color-teal-60);
+  --pds-s-color-hero-ink:var(--pds-g-color-cream-5);
+  --pds-s-color-hero-eyebrow:var(--pds-g-color-gold-50);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-coral-40);
+
+  --pds-s-font-display:var(--pds-g-font-afacad);
+  --pds-s-font-display-features:var(--pds-g-font-features-afacad);
+  --pds-s-font-body:var(--pds-g-font-sarabun);
+  --pds-s-font-label:var(--pds-g-font-sarabun);
+  --pds-s-font-ui:var(--pds-g-font-afacad);
+  --pds-s-font-quote:var(--pds-g-font-fraunces);
+  --pds-s-font-chrome:var(--pds-g-font-afacad);
+  --pds-s-font-chrome-body:var(--pds-g-font-sarabun);
+  --pds-s-weight-chrome-body:var(--pds-g-weight-400);
+
+  --pds-s-font-specimen-fraunces:var(--pds-g-font-fraunces);
+  --pds-s-font-specimen-bricolage:var(--pds-g-font-bricolage);
+  --pds-s-font-specimen-afacad:var(--pds-g-font-afacad);
+  --pds-s-font-specimen-sarabun:var(--pds-g-font-sarabun);
+  --pds-s-font-specimen-libertinus:var(--pds-g-font-libertinus);
+  --pds-s-font-specimen-boldonse:var(--pds-g-font-boldonse);
+  --pds-s-weight-specimen-800:var(--pds-g-weight-800);
+  --pds-s-weight-specimen-900:var(--pds-g-weight-900);
+
+  --pds-s-font-code:var(--pds-g-font-sarabun);
+  --pds-s-font-quote-variation:var(--pds-g-font-variation-quote);
+  --pds-s-weight-body:var(--pds-g-weight-500);
+  --pds-s-weight-strong:var(--pds-g-weight-600);
+  --pds-s-weight-label:var(--pds-g-weight-700);
+  --pds-s-weight-heading:var(--pds-g-weight-900);
+  --pds-s-weight-subhead:var(--pds-g-weight-800);
+  --pds-s-weight-quote:var(--pds-g-weight-600);
+  --pds-s-weight-ui:var(--pds-g-weight-600);
+
+  --pds-s-type-body-size:var(--pds-g-size-19);--pds-s-type-body-line:var(--pds-g-line-30);
+  --pds-s-type-body-sm-size:var(--pds-g-size-17);--pds-s-type-body-sm-line:var(--pds-g-line-26);
+  --pds-s-type-small-size:var(--pds-g-size-14);--pds-s-type-small-line:var(--pds-g-line-20);
+  --pds-s-type-lead-size:var(--pds-g-size-21);--pds-s-type-lead-line:var(--pds-g-line-32);
+  --pds-s-type-label-size:var(--pds-g-size-13);--pds-s-type-label-line:var(--pds-g-line-16);
+  --pds-s-type-eyebrow-size:var(--pds-g-size-14);--pds-s-type-eyebrow-line:var(--pds-g-line-20);
+  --pds-s-type-quote-size:var(--pds-g-size-26);--pds-s-type-quote-line:var(--pds-g-line-36);
+  --pds-s-type-h1-size:var(--pds-g-size-88);--pds-s-type-h1-line:var(--pds-g-line-88);
+  --pds-s-type-h2-size:var(--pds-g-size-56);--pds-s-type-h2-line:var(--pds-g-line-56);
+  --pds-s-type-h3-size:var(--pds-g-size-32);--pds-s-type-h3-line:var(--pds-g-line-40);
+  --pds-s-type-h4-size:var(--pds-g-size-26);--pds-s-type-h4-line:var(--pds-g-line-32);
+  --pds-s-type-ui-size:var(--pds-g-size-19);--pds-s-type-ui-line:var(--pds-g-line-24);
+  --pds-s-tracking-body:var(--pds-g-tracking-1);
+  --pds-s-tracking-label:var(--pds-g-tracking-14);
+
+  --pds-s-radius:var(--pds-g-radius-0);
+  --pds-s-radius-round:var(--pds-g-radius-round);
+  --pds-s-tilt-heading:var(--pds-g-angle-neg-2);
+  --pds-s-tilt-title:var(--pds-g-angle-neg-2-5);
+  --pds-s-tilt-callout:var(--pds-g-angle-neg-2);
+  --pds-s-tilt-callout-alt:var(--pds-g-angle-2);
+  --pds-s-callout-ring:var(--pds-g-width-8);
+  --pds-s-callout-near:var(--pds-g-offset-12);
+  --pds-s-callout-far:var(--pds-g-offset-16);
+  --pds-s-card-shadow:var(--pds-g-offset-8);
+
+  --pds-s-gutter:var(--pds-g-gutter);
+  --pds-s-measure-page:var(--pds-g-measure-1200);
+  --pds-s-measure-chrome:var(--pds-g-measure-1440);
+  --pds-s-measure-lead:var(--pds-g-measure-760);
+  --pds-s-slant:var(--pds-g-slant-48);
+  --pds-s-band-pad-top:var(--pds-g-space-96);
+  --pds-s-band-pad-bottom:var(--pds-g-space-128);
+
+  --pds-s-space-0:var(--pds-g-space-0);--pds-s-space-2:var(--pds-g-space-2);--pds-s-space-4:var(--pds-g-space-4);--pds-s-space-6:var(--pds-g-space-6);
+  --pds-s-space-8:var(--pds-g-space-8);--pds-s-space-10:var(--pds-g-space-10);--pds-s-space-12:var(--pds-g-space-12);--pds-s-space-14:var(--pds-g-space-14);
+  --pds-s-space-16:var(--pds-g-space-16);--pds-s-space-20:var(--pds-g-space-20);--pds-s-space-24:var(--pds-g-space-24);--pds-s-space-28:var(--pds-g-space-28);
+  --pds-s-space-32:var(--pds-g-space-32);--pds-s-space-40:var(--pds-g-space-40);--pds-s-space-46:var(--pds-g-space-46);--pds-s-space-48:var(--pds-g-space-48);
+  --pds-s-space-56:var(--pds-g-space-56);--pds-s-space-64:var(--pds-g-space-64);--pds-s-space-72:var(--pds-g-space-72);--pds-s-space-80:var(--pds-g-space-80);
+  --pds-s-space-96:var(--pds-g-space-96);
+  --pds-s-width-1:var(--pds-g-width-1);--pds-s-width-2:var(--pds-g-width-2);--pds-s-width-3:var(--pds-g-width-3);--pds-s-width-4:var(--pds-g-width-4);
+  --pds-s-width-6:var(--pds-g-width-6);--pds-s-width-8:var(--pds-g-width-8);--pds-s-width-10:var(--pds-g-width-10);
+  --pds-s-offset-5:var(--pds-g-offset-5);--pds-s-offset-6:var(--pds-g-offset-6);--pds-s-offset-7:var(--pds-g-offset-7);--pds-s-offset-8:var(--pds-g-offset-8);
+  --pds-s-touch:var(--pds-g-touch-44);--pds-s-icon-sm:var(--pds-g-icon-18);--pds-s-icon-md:var(--pds-g-icon-24);--pds-s-icon-lg:var(--pds-g-icon-32);
+  --pds-s-icon-totop:var(--pds-g-icon-52);--pds-s-icon-totop-glyph:var(--pds-g-icon-30);
+  --pds-s-duration-fast:var(--pds-g-duration-fast);--pds-s-duration-mid:var(--pds-g-duration-mid);
+
+  --pds-s-type-12-size:var(--pds-g-size-12);--pds-s-type-15-size:var(--pds-g-size-15);--pds-s-type-16-size:var(--pds-g-size-16);
+  --pds-s-type-18-size:var(--pds-g-size-18);--pds-s-type-20-size:var(--pds-g-size-20);--pds-s-type-22-size:var(--pds-g-size-22);
+  --pds-s-type-ui-sm-size:var(--pds-g-size-18);--pds-s-type-ui-sm-line:var(--pds-g-line-24);
+  --pds-s-line-16:var(--pds-g-line-16);--pds-s-line-20:var(--pds-g-line-20);--pds-s-line-22:var(--pds-g-line-22);--pds-s-line-24:var(--pds-g-line-24);
+  --pds-s-line-26:var(--pds-g-line-26);--pds-s-line-28:var(--pds-g-line-28);--pds-s-line-30:var(--pds-g-line-30);--pds-s-line-32:var(--pds-g-line-32);
+  --pds-s-weight-regular:var(--pds-g-weight-400);--pds-s-weight-medium:var(--pds-g-weight-500);
+  --pds-s-measure-outcome:var(--pds-g-measure-860);
+  --pds-s-measure-title:var(--pds-g-measure-1040);--pds-s-measure-heading:var(--pds-g-measure-960);--pds-s-measure-card:var(--pds-g-measure-460);--pds-s-measure-frame:var(--pds-g-measure-402);
+  --pds-s-totop-reserve:var(--pds-g-totop-reserve);--pds-s-totop-inset-sm:var(--pds-g-totop-inset-sm);--pds-s-icon-totop-sm:var(--pds-g-touch-44);--pds-s-icon-totop-glyph-sm:var(--pds-g-icon-24);
+  --pds-s-chrome-totop-inset:var(--pds-g-chrome-totop-inset);--pds-s-chrome-offscreen:var(--pds-g-chrome-offscreen);--pds-s-chrome-nav-gap:var(--pds-g-chrome-nav-gap);
+  --pds-s-chrome-name-min:var(--pds-g-chrome-name-min);--pds-s-chrome-home-x:var(--pds-g-chrome-home-x);--pds-s-chrome-home-y:var(--pds-g-chrome-home-y);--pds-s-chrome-home-w:var(--pds-g-chrome-home-w);
+  --pds-s-chrome-home-x-sm:var(--pds-g-chrome-home-x-sm);--pds-s-chrome-home-y-sm:var(--pds-g-chrome-home-y-sm);--pds-s-chrome-home-w-sm:var(--pds-g-chrome-home-w-sm);--pds-s-chrome-name-pad-sm:var(--pds-g-chrome-name-pad-sm);
+  --pds-s-chrome-panel-min:var(--pds-g-chrome-panel-min);--pds-s-chrome-panel-who:var(--pds-g-chrome-panel-who);--pds-s-chrome-toggle-min:var(--pds-g-chrome-toggle-min);--pds-s-chrome-bar-h:var(--pds-g-chrome-bar-h);
+  --pds-s-chrome-footer-h:var(--pds-g-chrome-footer-h);--pds-s-chrome-scroll-pad:var(--pds-g-chrome-scroll-pad);--pds-s-chrome-star-w:var(--pds-g-chrome-star-w);--pds-s-chrome-star-h:var(--pds-g-chrome-star-h);--pds-s-chrome-star-sh:var(--pds-g-chrome-star-sh);
+  --pds-s-tracking-ui:var(--pds-g-tracking-6);
+}
+
+[data-theme="snacks"]{
+  --pds-s-font-display:var(--pds-g-font-bricolage);
+  --pds-s-font-display-features:var(--pds-g-font-features-none);
+  --pds-s-font-label:var(--pds-g-font-afacad);
+  --pds-s-radius:var(--pds-g-radius-6);
+  --pds-s-font-ui:var(--pds-g-font-afacad);
+  --pds-s-font-body:var(--pds-g-font-sarabun);
+  --pds-s-weight-heading:var(--pds-g-weight-800);
+  --pds-s-weight-subhead:var(--pds-g-weight-700);
+  --pds-s-type-h1-size:var(--pds-g-size-72);--pds-s-type-h1-line:var(--pds-g-line-72);
+  --pds-s-type-h2-size:var(--pds-g-size-44);--pds-s-type-h2-line:var(--pds-g-line-48);
+  --pds-s-tilt-heading:var(--pds-g-angle-0);
+  --pds-s-tilt-title:var(--pds-g-angle-0);
+  --pds-s-tilt-callout:var(--pds-g-angle-neg-2);
+  --pds-s-tilt-callout-alt:var(--pds-g-angle-1-5);
+  --pds-s-slant:var(--pds-g-slant-24);
+  --pds-s-band-pad-top:var(--pds-g-space-72);
+  --pds-s-band-pad-bottom:var(--pds-g-space-96);
+  --pds-s-color-hero-ground:var(--pds-g-color-brown-70);
+
+  --pds-s-callout-ring:var(--pds-g-width-4);
+  --pds-s-callout-near:var(--pds-g-offset-6);
+  --pds-s-callout-far:var(--pds-g-offset-8);
+  --pds-s-card-shadow:var(--pds-g-offset-4);
+}
+
+[data-subject="universal-email"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-ue-blue-10);
+  --pds-s-color-accent-light:var(--pds-g-color-ue-blue-30);
+  --pds-s-color-accent-base:var(--pds-g-color-ue-blue-50);
+  --pds-s-color-accent-text:var(--pds-g-color-ue-blue-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-ue-blue-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-ue-blue-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-ue-blue-30);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-accent-chrome:var(--pds-g-color-ue-blue-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-white);
+  --pds-s-color-hero-ground:var(--pds-g-color-ue-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-ue-pink);
+}
+[data-subject="demo-plum"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-demo-plum-10);
+  --pds-s-color-accent-light:var(--pds-g-color-demo-plum-30);
+  --pds-s-color-accent-base:var(--pds-g-color-demo-plum-50);
+  --pds-s-color-accent-text:var(--pds-g-color-demo-plum-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-demo-plum-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-demo-plum-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-demo-plum-30);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-accent-chrome:var(--pds-g-color-demo-plum-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-white);
+  --pds-s-color-hero-ground:var(--pds-g-color-demo-plum-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-demo-plum-shadow);
+}
+
+[data-subject="personal-websites"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-pw-orange-10);
+  --pds-s-color-accent-light:var(--pds-g-color-pw-orange-30);
+  --pds-s-color-accent-base:var(--pds-g-color-pw-orange-50);
+  --pds-s-color-accent-text:var(--pds-g-color-pw-orange-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-pw-orange-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-pw-orange-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-pw-banana);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-accent-chrome:var(--pds-g-color-pw-orange-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-white);
+  --pds-s-color-hero-ground:var(--pds-g-color-pw-teal-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-pw-orange-40);
+}
+
+[data-subject="qr-manager"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-qr-green-10);
+  --pds-s-color-accent-light:var(--pds-g-color-qr-green-30);
+  --pds-s-color-accent-base:var(--pds-g-color-qr-green-50);
+  --pds-s-color-accent-text:var(--pds-g-color-qr-green-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-qr-green-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-qr-green-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-qr-green-30);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-accent-chrome:var(--pds-g-color-qr-green-30);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-qr-green-90);
+  --pds-s-color-hero-ground:var(--pds-g-color-brown-90);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-qr-green-30);
+}
+
+[data-theme="snacks"] [data-subject="qr-manager"],[data-theme="snacks"][data-subject="qr-manager"]{
+  --pds-s-font-display:var(--pds-g-font-boldonse);
+  --pds-s-font-display-features:var(--pds-g-font-features-none);
+  --pds-s-weight-heading:var(--pds-g-weight-400);
+  --pds-s-weight-subhead:var(--pds-g-weight-400);
+  --pds-s-font-body:var(--pds-g-font-libertinus);
+  --pds-s-weight-body:var(--pds-g-weight-400);
+}
+
+[data-subject="character-study"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-cs-orange-10);
+  --pds-s-color-accent-light:var(--pds-g-color-cs-orange-30);
+  --pds-s-color-accent-base:var(--pds-g-color-cs-orange-50);
+  --pds-s-color-accent-text:var(--pds-g-color-cs-orange-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-cs-orange-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-cs-orange-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-cs-orange-bright);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-hero-ground:var(--pds-g-color-cs-study);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-cs-orange-bright);
+  --pds-s-color-accent-chrome:var(--pds-g-color-cs-orange-bright);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-cs-ink);
+}
+
+[data-subject="lyric-video-studio"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-lvs-green-10);
+  --pds-s-color-accent-light:var(--pds-g-color-lvs-green-30);
+  --pds-s-color-accent-base:var(--pds-g-color-lvs-green-50);
+  --pds-s-color-accent-text:var(--pds-g-color-lvs-green-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-lvs-green-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-lvs-green-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-lvs-yellow);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-accent-chrome:var(--pds-g-color-lvs-yellow);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-lvs-hero);
+  --pds-s-color-hero-ground:var(--pds-g-color-lvs-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-lvs-green-50);
+}
+
+[data-subject="agid"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-agid-blue-10);
+  --pds-s-color-accent-light:var(--pds-g-color-agid-blue-30);
+  --pds-s-color-accent-base:var(--pds-g-color-agid-blue-50);
+  --pds-s-color-accent-text:var(--pds-g-color-agid-blue-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-agid-blue-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-agid-blue-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-agid-blue-30);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-hero-ground:var(--pds-g-color-agid-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-gold-50);
+  --pds-s-color-accent-chrome:var(--pds-g-color-agid-blue-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-white);
+}
+
+[data-subject="dreadnought"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-dn-blue-5);
+  --pds-s-color-accent-light:var(--pds-g-color-dn-blue-20);
+  --pds-s-color-accent-base:var(--pds-g-color-dn-blue-50);
+  --pds-s-color-accent-text:var(--pds-g-color-dn-blue-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-dn-blue-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-dn-blue-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-dn-blue-30);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-hero-ground:var(--pds-g-color-dn-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-dn-orange);
+  --pds-s-color-accent-chrome:var(--pds-g-color-dn-blue-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-white);
+}
+
+[data-subject="five-word-fortune"]{
+
+  --pds-s-color-accent-pale:var(--pds-g-color-fwf-pink-10);
+  --pds-s-color-accent-light:var(--pds-g-color-fwf-pink-30);
+  --pds-s-color-accent-base:var(--pds-g-color-fwf-pink-50);
+  --pds-s-color-accent-text:var(--pds-g-color-fwf-pink-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-fwf-pink-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-fwf-pink-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-fwf-pink-30);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-accent-chrome:var(--pds-g-color-fwf-pink);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-fwf-ink-dark);
+  --pds-s-color-hero-ground:var(--pds-g-color-fwf-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-fwf-pink);
+}
+[data-subject="five-word-fortune-orange"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-fwf-orange-10);
+  --pds-s-color-accent-light:var(--pds-g-color-fwf-orange-30);
+  --pds-s-color-accent-base:var(--pds-g-color-fwf-orange-50);
+  --pds-s-color-accent-text:var(--pds-g-color-fwf-orange-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-fwf-orange-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-fwf-orange-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-fwf-orange-bright);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-hero-ground:var(--pds-g-color-fwf-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-fwf-pink);
+  --pds-s-color-accent-chrome:var(--pds-g-color-fwf-orange-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-white);
+}
+
+[data-subject="riffbox"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-rb-copper-10);
+  --pds-s-color-accent-light:var(--pds-g-color-rb-copper-30);
+  --pds-s-color-accent-base:var(--pds-g-color-rb-copper-50);
+  --pds-s-color-accent-text:var(--pds-g-color-rb-copper-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-rb-copper-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-rb-copper-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-rb-copper-30);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-hero-ground:var(--pds-g-color-rb-wood);
+  --pds-s-color-hero-ink:var(--pds-g-color-rb-bone);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-rb-copper-40);
+  --pds-s-color-accent-chrome:var(--pds-g-color-rb-copper-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-white);
+}
+
+[data-subject="universal-ds"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-uds-gold-10);
+  --pds-s-color-accent-light:var(--pds-g-color-uds-gold-20);
+  --pds-s-color-accent-base:var(--pds-g-color-uds-gold-50);
+  --pds-s-color-accent-text:var(--pds-g-color-uds-gold-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-uds-gold-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-uds-gold-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-uds-gold-30);
+  --pds-s-color-accent-ink:var(--pds-g-color-white);
+  --pds-s-color-hero-ground:var(--pds-g-color-uds-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-uds-shadow);
+  --pds-s-color-accent-chrome:var(--pds-g-color-uds-gold-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-white);
+}
+
+[data-subject="verizon-ntv"]{
+  --pds-s-color-accent-pale:var(--pds-g-color-ntv-route-10);
+  --pds-s-color-accent-light:var(--pds-g-color-ntv-route-30);
+  --pds-s-color-accent-base:var(--pds-g-color-ntv-route-50);
+  --pds-s-color-accent-text:var(--pds-g-color-ntv-route-60);
+  --pds-s-color-accent-deep:var(--pds-g-color-ntv-route-80);
+  --pds-s-color-accent-shadow:var(--pds-g-color-ntv-route-90);
+  --pds-s-color-accent-on-dark:var(--pds-g-color-ntv-route-30);
+  --pds-s-color-accent-ink:var(--pds-g-color-cream-5);
+  --pds-s-color-hero-ground:var(--pds-g-color-ntv-hero);
+  --pds-s-color-hero-title-shadow:var(--pds-g-color-ntv-route-50);
+  --pds-s-color-accent-chrome:var(--pds-g-color-ntv-route-50);
+  --pds-s-color-accent-chrome-ink:var(--pds-g-color-cream-5);
+}
+
+@media (max-width:767px){
+  :root,[data-theme]{
+    --pds-s-type-body-size:var(--pds-g-size-18);--pds-s-type-body-line:var(--pds-g-line-28);
+    --pds-s-type-h1-size:var(--pds-g-size-44);--pds-s-type-h1-line:var(--pds-g-line-48);
+    --pds-s-type-h2-size:var(--pds-g-size-40);--pds-s-type-h2-line:var(--pds-g-line-44);
+    --pds-s-type-h3-size:var(--pds-g-size-26);--pds-s-type-h3-line:var(--pds-g-line-32);
+    --pds-s-type-quote-size:var(--pds-g-size-24);--pds-s-type-quote-line:var(--pds-g-line-32);
+    --pds-s-callout-near:var(--pds-g-offset-8);
+    --pds-s-callout-far:var(--pds-g-offset-12);
+    --pds-s-slant:var(--pds-g-slant-24);
+    --pds-s-band-pad-top:var(--pds-g-space-64);
+    --pds-s-band-pad-bottom:var(--pds-g-space-80);
+  }
+}
+
+@media (max-width:767px){
+  [data-theme="snacks"]{--pds-s-callout-near:var(--pds-g-offset-4);--pds-s-callout-far:var(--pds-g-offset-6);}
+}
+
+:root,[data-theme],[data-subject]{
+
+  --pds-c-page-ground:var(--pds-s-color-ground);
+  --pds-c-page-ink:var(--pds-s-color-ink-body);
+  --pds-c-page-font:var(--pds-s-font-body);
+  --pds-c-page-weight:var(--pds-s-weight-body);
+  --pds-c-page-size:var(--pds-s-type-body-size);
+  --pds-c-page-line:var(--pds-s-type-body-line);
+  --pds-c-page-tracking:var(--pds-s-tracking-body);
+  --pds-c-page-measure:var(--pds-s-measure-page);
+  --pds-c-page-gutter:var(--pds-s-gutter);
+  --pds-c-focus-ring:var(--pds-s-color-focus);
+  --pds-c-focus-halo:var(--pds-s-color-focus-halo);
+
+  --pds-c-band-pad-top:var(--pds-s-band-pad-top);
+  --pds-c-band-pad-bottom:var(--pds-s-band-pad-bottom);
+  --pds-c-band-slant:var(--pds-s-slant);
+  --pds-c-band-ground-paper:var(--pds-s-color-ground);
+  --pds-c-band-ground-warm:var(--pds-s-color-ground-warm);
+  --pds-c-band-ground-alt:var(--pds-s-color-ground-alt);
+  --pds-c-band-ground-dark:var(--pds-s-color-hero-ground);
+  --pds-c-band-ink-dark:var(--pds-s-color-ink-on-dark);
+
+  --pds-c-band-ground-loud:var(--pds-s-color-accent-base);
+  --pds-c-band-ink-loud:var(--pds-s-color-accent-ink);
+  --pds-c-band-ground-bright:var(--pds-s-color-accent-on-dark);
+  --pds-c-band-ink-bright:var(--pds-s-color-hero-ground);
+  --pds-c-divider-accent:var(--pds-s-color-accent-base);
+  --pds-c-divider-light:var(--pds-s-color-accent-light);
+  --pds-c-divider-deep:var(--pds-s-color-accent-deep);
+  --pds-c-divider-highlight:var(--pds-s-color-highlight);
+
+  --pds-c-hero-ground:var(--pds-s-color-hero-ground);
+  --pds-c-hero-ink:var(--pds-s-color-hero-ink);
+  --pds-c-hero-eyebrow:var(--pds-s-color-hero-eyebrow);
+  --pds-c-hero-title-font:var(--pds-s-font-display);
+  --pds-c-hero-title-features:var(--pds-s-font-display-features);
+  --pds-c-hero-title-weight:var(--pds-s-weight-heading);
+  --pds-c-hero-title-size:var(--pds-s-type-h1-size);
+  --pds-c-hero-title-line:var(--pds-s-type-h1-line);
+  --pds-c-hero-title-shadow:var(--pds-s-color-hero-title-shadow);
+  --pds-c-hero-title-tilt:var(--pds-s-tilt-title);
+  --pds-c-hero-title-measure:var(--pds-s-measure-title);
+
+  --pds-c-hcard-ground:var(--pds-s-color-ground);
+  --pds-c-hcard-ground-alt:var(--pds-s-color-tip-ground);
+  --pds-c-hcard-ink:var(--pds-s-color-ink);
+  --pds-c-hcard-shadow:var(--pds-s-color-accent-shadow);
+  --pds-c-hcard-shadow-offset:var(--pds-s-card-shadow);
+  --pds-c-hcard-key:var(--pds-s-color-accent-text);
+  --pds-c-hcard-key-bar:var(--pds-s-color-accent-base);
+
+  --pds-c-eyebrow-font:var(--pds-s-font-label);
+  --pds-c-eyebrow-weight:var(--pds-s-weight-label);
+  --pds-c-eyebrow-size:var(--pds-s-type-eyebrow-size);
+  --pds-c-eyebrow-line:var(--pds-s-type-eyebrow-line);
+  --pds-c-eyebrow-tracking:var(--pds-s-tracking-label);
+  --pds-c-eyebrow-ink:var(--pds-s-color-accent-text);
+  --pds-c-eyebrow-ink-dark:var(--pds-s-color-highlight);
+  --pds-c-label-size:var(--pds-s-type-label-size);
+
+  --pds-c-small-size:var(--pds-s-type-small-size);
+  --pds-c-small-line:var(--pds-s-type-small-line);
+  --pds-c-table-size:var(--pds-s-type-small-size);
+  --pds-c-table-line:var(--pds-s-type-small-line);
+  --pds-c-code-font:var(--pds-s-font-code);
+  --pds-c-code-weight:var(--pds-s-weight-strong);
+
+  --pds-c-error-edge:var(--pds-s-color-error-edge);
+  --pds-c-error-ink:var(--pds-s-color-error-ink);
+  --pds-c-label-line:var(--pds-s-type-label-line);
+  --pds-c-label-ink:var(--pds-s-color-accent-text);
+
+  --pds-c-tilt-font:var(--pds-s-font-display);
+  --pds-c-tilt-features:var(--pds-s-font-display-features);
+  --pds-c-tilt-weight:var(--pds-s-weight-heading);
+  --pds-c-tilt-size:var(--pds-s-type-h2-size);
+  --pds-c-tilt-line:var(--pds-s-type-h2-line);
+  --pds-c-tilt-angle:var(--pds-s-tilt-heading);
+  --pds-c-tilt-ink:var(--pds-s-color-ink-body);
+  --pds-c-tilt-ink-dark:var(--pds-s-color-ink-on-dark);
+  --pds-c-tilt-measure:var(--pds-s-measure-heading);
+
+  --pds-c-lead-size:var(--pds-s-type-lead-size);
+  --pds-c-lead-line:var(--pds-s-type-lead-line);
+  --pds-c-lead-ink:var(--pds-s-color-ink);
+  --pds-c-lead-measure:var(--pds-s-measure-lead);
+
+  --pds-c-callout-ring:var(--pds-s-color-callout-ring);
+  --pds-c-callout-ring-width:var(--pds-s-callout-ring);
+  --pds-c-callout-near:var(--pds-s-callout-near);
+  --pds-c-callout-far:var(--pds-s-callout-far);
+  --pds-c-callout-tilt:var(--pds-s-tilt-callout);
+  --pds-c-callout-tilt-alt:var(--pds-s-tilt-callout-alt);
+  --pds-c-callout-radius:var(--pds-s-radius);
+  --pds-c-card-radius:var(--pds-s-radius);
+  --pds-c-button-radius:var(--pds-s-radius);
+  --pds-c-callout-quote-ground:var(--pds-s-color-hero-ground);
+  --pds-c-callout-quote-ink:var(--pds-s-color-ink-on-dark);
+  --pds-c-callout-quote-cite:var(--pds-s-color-highlight);
+  --pds-c-callout-quote-sh1:var(--pds-s-color-highlight);
+  --pds-c-callout-quote-sh2:var(--pds-s-color-accent-light);
+  --pds-c-callout-decide-ground:var(--pds-s-color-highlight);
+  --pds-c-callout-decide-ink:var(--pds-s-color-ink);
+  --pds-c-callout-decide-sh1:var(--pds-s-color-accent-light);
+  --pds-c-callout-decide-sh2:var(--pds-s-color-accent-shadow);
+  --pds-c-callout-accent-ground:var(--pds-s-color-accent-base);
+  --pds-c-callout-accent-ink:var(--pds-s-color-accent-ink);
+  --pds-c-callout-accent-sh1:var(--pds-s-color-highlight);
+  --pds-c-callout-accent-sh2:var(--pds-s-color-accent-shadow);
+
+  --pds-c-quote-font:var(--pds-s-font-quote);
+  --pds-c-quote-weight:var(--pds-s-weight-quote);
+  --pds-c-quote-size:var(--pds-s-type-quote-size);
+  --pds-c-quote-line:var(--pds-s-type-quote-line);
+  --pds-c-quote-variation:var(--pds-s-font-quote-variation);
+
+  --pds-c-learn-ground:var(--pds-s-color-ground-warm);
+  --pds-c-learn-ink:var(--pds-s-color-ink);
+  --pds-c-learn-sh1:var(--pds-s-color-accent-light);
+  --pds-c-learn-sh2:var(--pds-s-color-accent-base);
+  --pds-c-learn-icon-ground:var(--pds-s-color-accent-base);
+  --pds-c-learn-icon-ink:var(--pds-s-color-accent-ink);
+  --pds-c-learn-measure:var(--pds-s-measure-card);
+
+  --pds-c-decision-rule:var(--pds-s-color-accent-base);
+  --pds-c-decision-ink:var(--pds-s-color-ink);
+  --pds-c-decision-line-ink:var(--pds-s-color-ink-body);
+  --pds-c-outcome-title-size:var(--pds-s-type-h3-size);
+  --pds-c-outcome-title-line:var(--pds-s-type-h3-line);
+  --pds-c-outcome-marker:var(--pds-s-color-accent-base);
+
+  --pds-c-tab-font:var(--pds-s-font-ui);
+  --pds-c-tab-weight:var(--pds-s-weight-ui);
+  --pds-c-tab-size:var(--pds-s-type-ui-size);
+  --pds-c-tab-line:var(--pds-s-type-ui-line);
+  --pds-c-tab-idle:var(--pds-s-color-surface-idle);
+  --pds-c-tab-idle-hover:var(--pds-s-color-ground-alt);
+  --pds-c-tab-selected:var(--pds-s-color-surface);
+  --pds-c-tab-ink:var(--pds-s-color-ink);
+  --pds-c-tab-edge:var(--pds-s-color-edge-quiet);
+  --pds-c-tab-panel:var(--pds-s-color-surface);
+
+  --pds-c-choice-ground:var(--pds-s-color-surface);
+  --pds-c-choice-edge:var(--pds-s-color-edge-control);
+  --pds-c-choice-on:var(--pds-s-color-accent-base);
+  --pds-c-choice-on-ink:var(--pds-s-color-accent-ink);
+  --pds-c-choice-on-shadow:var(--pds-s-color-accent-light);
+
+  --pds-c-tip-ground:var(--pds-s-color-tip-ground);
+  --pds-c-tip-edge:var(--pds-s-color-tip-edge);
+  --pds-c-tip-ink:var(--pds-s-color-ink);
+  --pds-c-tip-icon-ground:var(--pds-s-color-ink);
+  --pds-c-tip-icon-ink:var(--pds-s-color-highlight);
+
+  --pds-c-key-rule:var(--pds-s-color-accent-base);
+  --pds-c-key-label:var(--pds-s-color-accent-text);
+  --pds-c-key-ink:var(--pds-s-color-ink);
+  --pds-c-group-ground:var(--pds-s-color-ground-group);
+  --pds-c-group-item:var(--pds-s-color-surface);
+
+  --pds-c-shelf-ground:var(--pds-s-color-accent-pale);
+  --pds-c-shelf-floor:var(--pds-s-color-accent-base);
+  --pds-c-shelf-title-ink:var(--pds-s-color-ink-body);
+  --pds-c-shelf-note-ink:var(--pds-s-color-ink-muted);
+  --pds-c-book-ground:var(--pds-s-color-surface);
+  --pds-c-book-edge:var(--pds-s-color-edge-quiet);
+  --pds-c-book-edge-hover:var(--pds-s-color-accent-light);
+  --pds-c-book-thumb:var(--pds-s-color-surface-thumb);
+  --pds-c-book-tag:var(--pds-s-color-tag);
+  --pds-c-book-tag-ink:var(--pds-s-color-ink-muted);
+
+  --pds-c-totop-ground:var(--pds-s-color-totop-ground);
+  --pds-c-totop-ink:var(--pds-s-color-totop-ink);
+  --pds-c-totop-shadow:var(--pds-s-color-totop-shadow);
+  --pds-c-totop-hover:var(--pds-s-color-hot);
+  --pds-c-totop-hover-ink:var(--pds-s-color-chrome-deep);
+  --pds-c-totop-focus:var(--pds-s-color-totop-ring);
+
+  --pds-c-header-ground:var(--pds-s-color-chrome-ground);
+  --pds-c-header-ink:var(--pds-s-color-chrome-ink);
+  --pds-c-header-link:var(--pds-s-color-chrome-link);
+  --pds-c-header-strip:var(--pds-s-color-chrome-strip);
+  --pds-c-header-rule:var(--pds-s-color-chrome-rule);
+  --pds-c-header-name-ground:var(--pds-s-color-accent-chrome);
+  --pds-c-header-name-ink:var(--pds-s-color-accent-chrome-ink);
+  --pds-c-header-accent:var(--pds-s-color-accent-on-dark);
+  --pds-c-header-skip:var(--pds-s-color-highlight);
+  --pds-c-header-skip-ink:var(--pds-s-color-chrome-deep);
+  --pds-c-header-font:var(--pds-s-font-chrome);
+  --pds-c-chrome-body-font:var(--pds-s-font-chrome-body);
+  --pds-c-chrome-body-weight:var(--pds-s-weight-chrome-body);
+  --pds-c-header-star-shadow:var(--pds-s-color-accent-base);
+  --pds-c-footer-ground:var(--pds-s-color-chrome-deep);
+  --pds-c-footer-ink:var(--pds-s-color-chrome-ink);
+  --pds-c-footer-dim:var(--pds-s-color-ink-on-dark-dim);
+  --pds-c-footer-frame:var(--pds-s-color-accent-on-dark);
+  --pds-c-footer-rule:var(--pds-s-color-chrome-rule-2);
+}

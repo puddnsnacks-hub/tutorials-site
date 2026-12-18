@@ -1,0 +1,85 @@
+/* Tutorial shell. Load after the two pds files and before page.css.
+   Every value an app may change is a --tut-* property, set with zero specificity here: set them on .tut in page.css. */
+:root{--tut-scroll-pad:var(--pds-s-space-80)}
+html{scroll-padding-top:var(--tut-scroll-pad)}
+:where(.tut){
+  --tut-font-display:var(--pds-s-font-display);--tut-weight-display:var(--pds-s-weight-heading);--tut-font-ui:var(--pds-s-font-ui);
+  --tut-accent:var(--pds-s-color-accent-text);
+  --tut-header-ground:var(--pds-s-color-hero-ground);--tut-header-ink:var(--pds-s-color-hero-ink);
+  --tut-open-ground:var(--pds-s-color-hero-ink);--tut-open-ink:var(--pds-s-color-hero-ground);
+  --tut-menu-ground:var(--pds-s-color-ground);--tut-menu-ink:var(--pds-s-color-ink);--tut-menu-current:var(--pds-s-color-ground-alt);
+  --tut-step-ground:transparent;--tut-step-ink:var(--pds-s-color-ink-body);
+  --tut-step-pad:var(--pds-s-space-72);--tut-step-gap:var(--pds-s-space-24);
+  --tut-measure:var(--pds-s-measure-page);--tut-text-measure:var(--pds-s-measure-lead);--tut-gutter:var(--pds-s-space-24);
+  --tut-heading-size:var(--pds-s-type-h2-size);--tut-heading-line:var(--pds-s-type-h2-line);
+  --tut-done-ground:var(--pds-s-color-ink);--tut-done-ink:var(--pds-s-color-ground);
+  --tut-result-ink:var(--tut-step-ink);--tut-radius:var(--pds-s-radius);
+  --tut-focus:var(--pds-s-color-focus);--tut-focus-halo:var(--pds-s-color-focus-halo);
+}
+.tut :where(.tut-head,.tut-foot,.tut-skip) :focus-visible,.tut-skip:focus-visible{outline:var(--pds-s-width-3) solid var(--tut-focus);outline-offset:0;box-shadow:0 0 0 var(--pds-s-space-6) var(--tut-focus-halo)}
+.tut-skip{position:absolute;left:var(--pds-s-space-16);top:0;z-index:30;padding:var(--pds-s-space-12);background:var(--tut-menu-ground);color:var(--tut-menu-ink);transform:translateY(-120%)}
+.tut-skip:focus{transform:none}
+.tut-wrap{max-width:var(--tut-measure);margin:0 auto;padding:0 var(--tut-gutter);box-sizing:content-box}
+
+/* header: one line at every width */
+.tut-head{position:sticky;top:0;z-index:20;background:var(--tut-header-ground);color:var(--tut-header-ink);font-family:var(--tut-font-ui);font-size:var(--pds-s-type-18-size);line-height:var(--pds-s-line-24)}
+.tut-head__in{display:flex;align-items:center;gap:var(--pds-s-space-12);min-height:var(--pds-s-touch);max-width:var(--tut-measure);margin:0 auto;padding:var(--pds-s-space-6) var(--tut-gutter);box-sizing:content-box}
+.tut-head__name{flex:1 1 0;min-width:0;display:flex;align-items:center;min-height:var(--pds-s-touch);color:inherit;font-weight:var(--pds-s-weight-label);text-decoration:none}
+.tut-head__short{display:none}
+.tut-head__name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tut-head__name:hover,.tut-head__open:hover{text-decoration:underline;text-underline-offset:var(--pds-s-width-4)}
+.tut-head__menu{position:relative;flex:none}
+.tut-head__b{display:flex;align-items:center;gap:var(--pds-s-space-10);min-height:var(--pds-s-touch);margin:0;padding:0 var(--pds-s-space-12);background:transparent;border:var(--pds-s-width-1) solid currentColor;border-radius:var(--tut-radius);color:inherit;font:inherit;font-weight:var(--pds-s-weight-strong);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
+.tut-head__b i{width:var(--pds-s-space-8);height:var(--pds-s-space-8);border:solid currentColor;border-width:0 var(--pds-s-width-2) var(--pds-s-width-2) 0;transform:translateY(-25%) rotate(45deg)}
+.tut-head__b[aria-expanded="true"] i{transform:translateY(25%) rotate(-135deg)}
+.tut-head__open{flex:none;display:flex;align-items:center;min-height:var(--pds-s-touch);padding:0 var(--pds-s-space-14);background:var(--tut-open-ground);color:var(--tut-open-ink);border-radius:var(--tut-radius);font-weight:var(--pds-s-weight-strong);text-decoration:none;white-space:nowrap}
+.tut-menu{position:absolute;right:0;top:calc(100% + var(--pds-s-space-8));width:min(360px,calc(100vw - 2 * var(--pds-s-space-16)));padding:var(--pds-s-space-8);background:var(--tut-menu-ground);color:var(--tut-menu-ink);border:var(--pds-s-width-2) solid var(--tut-menu-ink);border-radius:var(--tut-radius)}
+/* only a very short screen, such as a phone on its side, ever scrolls this */
+.tut-menu{max-height:calc(100vh - var(--pds-s-space-72));overflow-y:auto}
+.tut-menu[hidden]{display:none}
+.tut-menu ol{list-style:none;margin:0;padding:0}
+.tut-menu a,.tut-menu button{display:grid;grid-template-columns:var(--pds-s-space-24) minmax(0,1fr) auto;gap:var(--pds-s-space-8);align-items:center;width:100%;min-height:var(--pds-s-touch);padding:var(--pds-s-space-4) var(--pds-s-space-10);background:transparent;border:0;border-radius:var(--tut-radius);color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.tut-menu a:hover,.tut-menu button:hover{text-decoration:underline;text-underline-offset:var(--pds-s-width-4)}
+.tut-menu a[aria-current]{background:var(--tut-menu-current);font-weight:var(--pds-s-weight-label)}
+.tut-menu button{display:block;margin-top:var(--pds-s-space-8);font-weight:var(--pds-s-weight-strong)}
+
+/* step: spacing and type only, so page.css may lay it out any way it likes */
+.tut-step{padding:var(--tut-step-pad) 0;background:var(--tut-step-ground);color:var(--tut-step-ink)}
+.tut-step__in{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tut-step-gap)}
+.tut-step__h{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pds-s-space-8) var(--pds-s-space-16);font-family:var(--tut-font-display);font-weight:var(--tut-weight-display);font-size:var(--tut-heading-size);line-height:var(--tut-heading-line)}
+.tut-step__h h2{font:inherit;text-wrap:balance}
+.tut-step__h h2:focus{outline:none}
+.tut-step__n{color:var(--tut-accent);font-variant-numeric:tabular-nums}
+.tut-step__done{padding:var(--pds-s-space-4) var(--pds-s-space-12);background:var(--tut-done-ground);color:var(--tut-done-ink);border-radius:var(--tut-radius);font-family:var(--tut-font-ui);font-weight:var(--pds-s-weight-label);font-size:var(--pds-s-type-16-size);line-height:var(--pds-s-line-20)}
+.tut-step__done[hidden]{display:none}
+.tut-step__text{max-width:var(--tut-text-measure)}
+.tut-step__text>*+*{margin-top:var(--pds-s-space-12)}
+.tut-practice{min-width:0}
+.tut-result{min-height:var(--pds-s-line-30);max-width:var(--tut-text-measure);color:var(--tut-result-ink);font-weight:var(--pds-s-weight-strong)}
+.tut-result:empty{position:absolute;min-height:0;margin:0} /* no hole before there is anything to say; still a live region */
+.tut-echo{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;padding:var(--pds-s-space-12) var(--tut-gutter) calc(var(--pds-s-space-12) + env(safe-area-inset-bottom));background:var(--tut-done-ground);color:var(--tut-done-ink);font-family:var(--tut-font-ui);font-weight:var(--pds-s-weight-strong);font-size:var(--pds-s-type-18-size);line-height:var(--pds-s-line-24);text-wrap:pretty;pointer-events:none}
+.tut-echo[hidden]{display:none}
+.tut-echo.is-top{bottom:auto;top:var(--tut-echo-top);padding-bottom:var(--pds-s-space-12)}
+.tut-tip{max-width:var(--tut-text-measure);width:100%}
+.tut-tip .pds-tip__h,.tut-tip .pds-tip__p{font-size:var(--pds-s-type-16-size);line-height:var(--pds-s-line-24)}
+.tut-tip .pds-tip__i{font-family:var(--tut-font-ui);font-weight:var(--pds-s-weight-label);font-size:var(--pds-s-type-16-size);line-height:1}
+
+.tut-foot{padding:var(--pds-s-space-24) 0;background:var(--tut-header-ground);color:var(--tut-header-ink);font-family:var(--tut-font-ui);font-size:var(--pds-s-type-18-size);line-height:var(--pds-s-line-24)}
+.tut-foot .tut-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--pds-s-space-24)}
+.tut-foot p{margin:0 auto 0 0}
+.tut-foot a{display:inline-flex;align-items:center;min-height:var(--pds-s-touch);color:inherit;text-underline-offset:var(--pds-s-width-4)}
+
+@media (max-width:767px){
+  :where(.tut){--tut-step-pad:var(--pds-s-space-48);--tut-gutter:var(--pds-s-space-16)}
+  .tut-head{font-size:var(--pds-s-type-16-size)}
+  .tut-head__in{gap:var(--pds-s-space-8)}
+  .tut-head__b,.tut-head__open{padding:0 var(--pds-s-space-10)}
+  .tut-menu{position:fixed;left:var(--pds-s-space-16);right:var(--pds-s-space-16);top:var(--pds-s-space-64);width:auto}
+  .tut-foot p{flex-basis:100%}
+  /* Done sits in the space above the heading, so nothing moves when it appears */
+  .tut-step__h{position:relative}
+  .tut-step__done{position:absolute;left:0;bottom:calc(100% + var(--pds-s-space-6))}
+}
+@media (max-width:419px){.tut-head__long{display:none}.tut-head__short{display:inline}}
+@media (prefers-reduced-motion:no-preference){html:has(.tut){scroll-behavior:smooth}}
+@media print{.tut-head,.tut-foot,.tut-echo{display:none}.tut-tip .pds-tip__p[hidden]{display:block}}

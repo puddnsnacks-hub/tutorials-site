@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" data-theme="snacks">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five Word Fortune: paint a grid, read your own fortune</title>
+  <meta name="description" content="A hands-on tutorial. Paint a practice grid, copy it, paste it, watch it being read, and open the five words it leads to.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Paint a grid, read your own fortune">
+  <meta property="og:description" content="Turn one finished word game into five words of advice, one square at a time.">
+  <meta property="og:image" content="https://puddnsnacks-hub.github.io/tutorials-site/five-word-fortune/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A grid of green, yellow and gray squares beside the words moon, stops, neighbor, letter and errand.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../pds/pds-tokens.css">
+  <link rel="stylesheet" href="../pds/pds-components.css">
+  <link rel="stylesheet" href="../shared/tutorial.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="pds-page tut" data-subject="five-word-fortune" data-tut="five-word-fortune" data-tut-v="2">
+  <a class="tut-skip" href="#main">Skip to the tutorial</a>
+  <header class="tut-head"><div class="tut-head__in">
+    <a class="tut-head__name" href="#main"><span>Five Word Fortune</span></a>
+    <div class="tut-head__menu"></div>
+    <a class="tut-head__open" href="https://fivewordfortune.com" target="_blank" rel="noopener"><span class="tut-head__long">Open the app</span><span class="tut-head__short">Open</span><span class="pds-vh"> (opens in a new tab)</span></a>
+  </div></header>
+  <main id="main" class="pds-main" tabindex="-1">
+
+<section class="fwf-hero" aria-labelledby="hero-h">
+  <div class="tut-wrap fwf-hero__in">
+    <div class="fwf-hero__text">
+      <h1 id="hero-h">Paint a grid, read your own fortune.</h1>
+      <p class="fwf-hero__lede">Turn one finished word game into five words of advice, and drop them into a group chat.</p>
+      <p class="fwf-label" id="pick-l">Pick a practice game</p>
+      <div class="fwf-chips" role="group" aria-labelledby="pick-l">
+        <button type="button" class="fwf-chip" data-game="YXYYY,XXYXY,GGGGG">Solved in 3</button>
+        <button type="button" class="fwf-chip" data-game="XYXYX,GXYGX,GYYGG,GGGGG">Solved in 4</button>
+        <button type="button" class="fwf-chip" data-game="GGGXX,GGGYX,GGGXY,GGGYX,GGGGG">Solved in 5</button>
+        <button type="button" class="fwf-chip" data-game="XYXYY,XXGYY,GGGXY,GGXGG,GGXGG,GGGGG">Solved in 6</button>
+      </div>
+    </div>
+    <div class="fwf-hero__play">
+      <div class="fwf-pair">
+        <div id="hero-grid" class="fwf-grid"></div>
+        <p id="hero-words" class="fwf-words fwf-words--stack"></p>
+      </div>
+      <noscript><p>The practice pieces need JavaScript. The steps below still explain the app.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="tut-step" id="paint" aria-labelledby="paint-h">
+  <div class="fwf-band" data-row="0" aria-hidden="true"></div>
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">1</span><h2 id="paint-h">Paint a grid</h2></div>
+    <div class="tut-step__text">
+      <p>Press any square to turn it gray, yellow or green. The last row stays green, because that guess solved the game.</p>
+      <p>In the real app you bring today's finished Wordle. This grid stands in for it, and it stays with you through every step.</p>
+    </div>
+    <div class="tut-practice">
+      <div class="fwf-panel fwf-paint">
+        <div id="paint-grid" class="fwf-grid fwf-grid--paint" role="group" aria-label="Your practice grid"></div>
+        <div class="fwf-paint__side">
+          <dl class="fwf-counts">
+            <div><dt><span class="sq" data-k="G" aria-hidden="true"></span>Green</dt><dd id="n-g">0</dd></div>
+            <div><dt><span class="sq" data-k="Y" aria-hidden="true"></span>Yellow</dt><dd id="n-y">0</dd></div>
+            <div><dt><span class="sq" data-k="X" aria-hidden="true"></span>Gray</dt><dd id="n-x">0</dd></div>
+          </dl>
+          <p class="fwf-small">Counted before the row that solved it.</p>
+          <div class="fwf-btns">
+            <button type="button" class="fwf-btn fwf-btn--quiet" id="row-add">Add a guess</button>
+            <button type="button" class="fwf-btn fwf-btn--quiet" id="row-cut">Remove a guess</button>
+            <button type="button" class="fwf-btn fwf-btn--quiet" id="row-blank">Clear the colors</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Coming with a half-played game</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>The app reads a finished grid, so play today's game to the end first. A grid that stops early is sent back with “That grid doesn't add up.”</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tut-step" id="copy" aria-labelledby="copy-h">
+  <div class="fwf-band" data-row="1" aria-hidden="true"></div>
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">2</span><h2 id="copy-h">Copy your result</h2></div>
+    <div class="tut-step__text">
+      <p>In Wordle, press Share, then Copy. What you get is plain text: the puzzle number, your score, and one small square for every letter you tried.</p>
+    </div>
+    <div class="tut-practice">
+      <div class="fwf-panel fwf-copy">
+        <div class="fwf-copy__from">
+          <p class="fwf-label">Your finished game</p>
+          <div id="copy-grid" class="fwf-grid"></div>
+          <button type="button" class="fwf-btn" id="share-open" aria-expanded="false" aria-controls="share-sheet">Share</button>
+        </div>
+        <div class="fwf-copy__to">
+          <p class="fwf-label">The same game as text</p>
+          <p id="share-wait" class="fwf-hole">Press Share to see it.</p>
+          <div id="share-sheet" class="fwf-sheet" hidden>
+            <pre id="share-text" class="fwf-text"></pre>
+            <button type="button" class="fwf-btn" id="share-copy">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Taking a screenshot</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>A picture of the grid has no text in it, so there is nothing to paste. Go back to Wordle and use Share, then Copy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tut-step" id="paste" aria-labelledby="paste-h">
+  <div class="fwf-band" data-row="2" aria-hidden="true"></div>
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">3</span><h2 id="paste-h">Paste it in</h2></div>
+    <div class="tut-step__text">
+      <p>Press “Paste your grid.” If your browser blocks pasting, put the text in the box and press “Read my grid.” Both ways lead to the same reading.</p>
+      <p>Then try a wrong one and see what the app says.</p>
+    </div>
+    <div class="tut-practice">
+      <div class="fwf-app">
+        <div class="fwf-app__in">
+          <p class="fwf-label">Practice copy of the app · puzzle 2,007</p>
+          <button type="button" class="fwf-big" id="paste-go"><span>Paste your grid</span></button>
+          <div id="paste-msg" class="fwf-msg" role="status"></div>
+          <label class="fwf-label" for="paste-box">Your Wordle result</label>
+          <textarea id="paste-box" class="fwf-text" rows="2" spellcheck="false" autocomplete="off"></textarea>
+          <div class="fwf-btns"><button type="button" class="fwf-btn fwf-btn--quiet" id="paste-read">Read my grid</button></div>
+        </div>
+      </div>
+      <div class="fwf-wrong">
+        <p class="fwf-label" id="wrong-l">Put something wrong in the box</p>
+        <div class="fwf-chips" role="group" aria-labelledby="wrong-l">
+          <button type="button" class="fwf-chip" data-wrong="old">Yesterday's grid</button>
+          <button type="button" class="fwf-chip" data-wrong="text">A chat message</button>
+          <button type="button" class="fwf-chip" data-wrong="cut">A grid missing a row</button>
+        </div>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="off"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Pasting an old grid</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>A fortune is for today's puzzle only. Solve today's Wordle, copy that result, and paste again.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tut-step" id="read" aria-labelledby="read-h">
+  <div class="fwf-band" data-row="3" aria-hidden="true"></div>
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">4</span><h2 id="read-h">Watch it being read</h2></div>
+    <div class="tut-step__text">
+      <p>The app reads your grid in beats, and each beat lights the squares it just counted. In the app the beats play by themselves in about ten seconds. Here, press “Next beat” to go at your own pace.</p>
+    </div>
+    <div class="tut-practice">
+      <div class="fwf-panel fwf-read">
+        <div id="read-grid" class="fwf-grid"></div>
+        <div class="fwf-read__side">
+          <div class="fwf-beat" aria-live="polite">
+            <p id="beat-k" class="fwf-beat__k"></p>
+            <p id="beat-n" class="fwf-beat__n"></p>
+            <p id="beat-c" class="fwf-beat__c"></p>
+            <p id="beat-at" class="fwf-small"></p>
+          </div>
+          <div class="fwf-btns">
+            <button type="button" class="fwf-btn" id="beat-next">Next beat</button>
+            <button type="button" class="fwf-btn fwf-btn--quiet" id="beat-back">Back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="off"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Pressing “skip” the first time</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>Skip the beats and you miss how your own game was counted. Let them run once.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tut-step" id="words" aria-labelledby="words-h">
+  <div class="fwf-band" data-row="4" aria-hidden="true"></div>
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">5</span><h2 id="words-h">Open your five words</h2></div>
+    <div class="tut-step__text">
+      <p>Each word is a door to one piece of advice. Press all five to open them.</p>
+      <p>The whole grid steers the choice, along with the day and the time you paste it. No single square picks a word.</p>
+    </div>
+    <div class="tut-practice">
+      <div class="fwf-app">
+        <div class="fwf-app__in">
+          <p id="words-eye" class="fwf-label"></p>
+          <div id="words-list" class="fwf-five"></div>
+          <div id="words-wait" class="fwf-wait" hidden>
+            <p id="words-wait-t" role="status"></p>
+            <div class="fwf-btns">
+              <a class="fwf-btn" id="words-to" href="#paste">Go to step 3</a>
+              <button type="button" class="fwf-btn fwf-btn--quiet" data-sample="words">Use the sample grid</button>
+              <button type="button" class="fwf-btn" id="words-go">Try again</button>
+            </div>
+          </div>
+          <div id="words-more">
+            <p id="words-para" class="fwf-para"></p>
+            <p class="fwf-lucky"><span>Lucky numbers</span> <span id="words-lucky"></span></p>
+          </div>
+          <div class="fwf-btns" id="words-mine" hidden><button type="button" class="fwf-btn fwf-btn--quiet" id="mine-go">Go back to my own grid</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Reading the words as a sentence</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>The five words are not meant to join up. Open each one and read the advice under it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tut-step" id="share" aria-labelledby="share-h">
+  <div class="fwf-band" data-row="5" aria-hidden="true"></div>
+  <div class="tut-wrap tut-step__in">
+    <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">6</span><h2 id="share-h">Drop them in the chat</h2></div>
+    <div class="tut-step__text">
+      <p>Your plain grid is already in this pretend chat. Press “Share my five words,” then send them, and see which one you would ask about.</p>
+    </div>
+    <div class="tut-practice">
+      <div class="fwf-chat">
+        <p class="fwf-chat__t">Pretend group chat</p>
+        <ul id="chat-list" class="fwf-chat__l"></ul>
+        <div class="fwf-btns" id="chat-go">
+          <button type="button" class="fwf-btn" id="five-share">Share my five words</button>
+          <button type="button" class="fwf-btn fwf-btn--quiet" id="five-send">Send to the pretend chat</button>
+        </div>
+        <div id="chat-wait" class="fwf-wait" hidden>
+          <p>Your words go here once your grid is read.</p>
+          <div class="fwf-btns">
+            <a class="fwf-btn" href="#paste">Go to step 3</a>
+            <button type="button" class="fwf-btn fwf-btn--quiet" data-sample="share">Use the sample grid</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tut-result" aria-live="polite"></p>
+    <div class="pds-tip tut-tip">
+      <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Expecting a picture</span><span class="pds-tip__c" aria-hidden="true"></span></button>
+      <div class="pds-tip__p"><p>The app shares text: your five words and the site address. Paste it under your grid if you want both in the chat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="fwf-why" aria-label="About the app">
+  <div class="tut-wrap fwf-why__in">
+    <div class="fwf-why__why">
+      <h2>Why I made it</h2>
+      <p>I wanted to make sharing a Wordle result more fun and more useful. A horoscope is read from the outside in, and nothing you do changes it. This one starts with the choices you made in the game, so the advice is something you can act on.</p>
+      <p>Your grid is read in your own browser by fixed rules and phrases written ahead of time, and it never leaves there. The first time the app reads a grid it logs a few details, such as the puzzle number, the date and time, and the lucky numbers.</p>
+    </div>
+    <div class="fwf-why__ai">
+      <h2>How I worked with AI</h2>
+      <p>I am the owner and designer. AI agents wrote the code and the phrases, and I made the decisions about the product, the design and the hosting. No AI runs when a fortune is read.</p>
+      <dl class="fwf-ai">
+        <div><dt>Decided</dt><dd>The squares that light up are yours, never a stock example.</dd></div>
+        <div><dt>Ruled out</dt><dd>Lottery names on the lucky numbers, and fortunes for old grids.</dd></div>
+        <div><dt>Checked</dt><dd>The agents had to log every choice they made without me. I overturned one: a saved reading opened only from a special link, and now a plain visit shows it.</dd></div>
+      </dl>
+    </div>
+    <img class="fwf-why__pic" src="assets/five-word-fortune-ledger-4x5.webp" width="896" height="1120" loading="lazy" alt="A chrome robot sits cross-legged under a lamp at night, writing check marks in a large ledger.">
+  </div>
+</section>
+
+<section class="fwf-end" id="keep" aria-labelledby="cl-h">
+  <div class="tut-wrap fwf-end__in">
+    <div class="fwf-end__mine">
+      <p class="fwf-label" id="keep-l"></p>
+      <div class="fwf-pair">
+        <div id="keep-grid" class="fwf-grid"></div>
+        <p id="keep-words" class="fwf-words fwf-words--stack"></p>
+      </div>
+      <button type="button" class="fwf-btn fwf-btn--quiet" id="keep-copy">Copy the grid and the words</button>
+      <p id="keep-said" class="fwf-small" role="status"></p>
+    </div>
+    <div class="fwf-end__go">
+      <h2 id="cl-h">Now bring a real one.</h2>
+      <p>Finish today's Wordle, press Share, then Copy, and paste it in.</p>
+      <a class="pds-cta fwf-cta" href="https://fivewordfortune.com" target="_blank" rel="noopener">Open Five Word Fortune<span class="pds-vh"> (opens in a new tab)</span></a>
+      <div class="fwf-btns">
+        <button type="button" class="fwf-btn fwf-btn--quiet" data-tut-reset>Start over</button>
+        <a class="fwf-btn fwf-btn--quiet" href="../">All tutorials</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="tut-foot"><div class="tut-wrap">
+    <p>Made by Michael Lombardi</p>
+    <a href="../">All tutorials</a>
+    <a href="https://puddnsnacks.com" target="_blank" rel="noopener">puddnsnacks.com<span class="pds-vh"> (opens in a new tab)</span></a>
+  </div></footer>
+  <script src="../pds/pds.js" defer></script>
+  <script src="../shared/tutorial.js" defer></script>
+  <script src="assets/readings.js" defer></script>
+  <script src="page.js" defer></script>
+</body></html>

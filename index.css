@@ -1,0 +1,32 @@
+/* Index of tutorials. Each card wears its own app's colors through data-subject. */
+.ix-top{padding-top:var(--pds-s-space-56);padding-bottom:var(--pds-s-space-40)}
+.ix-top h1{font-family:var(--pds-s-font-display);font-weight:var(--pds-s-weight-heading);font-size:clamp(3.5rem,11vw,9rem);line-height:.95;letter-spacing:-.03em;color:var(--pds-c-tab-ink)}
+.ix-top p{margin-top:var(--pds-s-space-20);max-width:var(--pds-s-measure-lead);font-size:var(--pds-s-type-lead-size);line-height:var(--pds-s-type-lead-line)}
+.ix-list{list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pds-s-space-24);padding-bottom:var(--pds-s-space-96)}
+.pds-main .ix-list{padding:0 var(--tut-gutter) var(--pds-s-space-96)}
+.ix-card{grid-column:span 12;background:var(--pds-c-hero-ground);color:var(--pds-c-hero-ink);border-radius:var(--pds-s-radius)}
+.ix-card a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;border-radius:inherit}
+.ix-card img{display:block;width:100%;flex:1 1 auto;min-height:0;object-fit:cover;border-radius:var(--pds-s-radius) var(--pds-s-radius) 0 0}
+.ix-say{padding:var(--pds-s-space-24) var(--pds-s-space-28) var(--pds-s-space-28)}
+.ix-say h2{font-family:var(--pds-s-font-display);font-weight:var(--pds-s-weight-heading);font-size:var(--pds-s-type-h3-size);line-height:var(--pds-s-type-h3-line)}
+.ix-say p{margin-top:var(--pds-s-space-6);max-width:34em}
+.ix-say .ix-state{margin-top:var(--pds-s-space-12);font-family:var(--pds-s-font-ui);font-weight:var(--pds-s-weight-label);color:var(--pds-c-header-accent)}
+.ix-card--qr h2{font-size:var(--pds-s-type-h4-size);line-height:var(--pds-s-type-h4-line);margin-bottom:var(--pds-s-space-12)} /* a much wider face: sized down to sit level with the others */
+.ix-card--lvs .ix-say{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--pds-s-space-6) var(--pds-s-space-24)}
+.ix-card--lvs .ix-say p{margin-top:0}
+.ix-card a:hover h2{text-decoration:underline;text-decoration-thickness:var(--pds-s-width-3);text-underline-offset:var(--pds-s-width-6)}
+.ix-card a:hover{box-shadow:var(--pds-s-offset-8) var(--pds-s-offset-8) 0 var(--pds-c-header-accent)}
+@media (prefers-reduced-motion:no-preference){.ix-card a{transition:box-shadow var(--pds-s-duration-fast)}}
+.ix-card--fwf img{width:auto;max-width:100%;height:auto;flex:none;margin:auto;padding-top:var(--pds-s-space-40);border-radius:0}
+@media (min-width:900px){
+  .ix-card--qr{grid-column:span 5}.ix-card--fwf{grid-column:span 7}
+  .ix-card--cs{grid-column:span 7}.ix-card--pw{grid-column:span 5}
+  .ix-card--qr img{height:560px}.ix-card--fwf img{height:480px}
+  .ix-card--cs img{height:362px}.ix-card--pw img{height:340px}
+}
+@media (max-width:899px){
+  .ix-card--riffbox img{height:auto;object-fit:contain} /* whole neck, no sliced frets */
+  .ix-card--qr img{aspect-ratio:1;object-position:50% 30%}
+  .ix-card--fwf img{height:340px}
+  .ix-card--pw img{aspect-ratio:16/10}
+}

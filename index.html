@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="snacks">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take a bite: tutorials by Michael Lombardi</title>
+<meta name="description" content="Learn the small apps Michael Lombardi built by making something with each one.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Take a bite: tutorials by Michael Lombardi">
+<meta property="og:description" content="Learn the small apps Michael Lombardi built by making something with each one.">
+<meta property="og:image" content="https://puddnsnacks-hub.github.io/tutorials-site/index-assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="pds/pds-tokens.css">
+<link rel="stylesheet" href="pds/pds-components.css">
+<link rel="stylesheet" href="shared/tutorial.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="pds-page tut ix">
+<a class="tut-skip" href="#main">Skip to the tutorials</a>
+<main id="main" class="pds-main" tabindex="-1">
+  <header class="tut-wrap ix-top">
+    <h1>Take a bite.</h1>
+    <p>I make small apps and call them snacks. Pick one and make something with it.</p>
+  </header>
+  <ul class="tut-wrap ix-list">
+    <li class="ix-card ix-card--riffbox" data-subject="riffbox" data-slug="riffbox"><a href="riffbox/">
+      <img src="index-assets/riffbox.webp" width="2000" height="528" alt="A guitar neck with every note of the E Blues scale marked by shape and color.">
+      <div class="ix-say"><h2>RiffBox</h2><p>Build the E Blues scale and see it across the whole neck of a guitar.</p></div></a></li>
+    <li class="ix-card ix-card--qr" data-subject="qr-manager" data-slug="qr-manager"><a href="qr-manager/">
+      <img src="index-assets/qr-manager-flyer.webp" width="898" height="1214" alt="A lost cat flyer for Biscuit, an orange tabby, stapled to a wooden pole, with a QR code in the corner.">
+      <div class="ix-say"><h2>QR Manager</h2><p>Make a QR code for print, then change where it goes without printing it again.</p></div></a></li>
+    <li class="ix-card ix-card--fwf" data-subject="five-word-fortune" data-slug="five-word-fortune"><a href="five-word-fortune/">
+      <img src="index-assets/five-word-fortune.webp" width="600" height="721" alt="A finished Wordle grid, gray at the top and all green on the last row.">
+      <div class="ix-say"><h2>Five Word Fortune</h2><p>Turn a finished Wordle grid into five words you can share.</p></div></a></li>
+    <li class="ix-card ix-card--cs" data-subject="character-study" data-slug="character-study"><a href="character-study/">
+      <img src="index-assets/character-study.webp" width="1200" height="630" loading="lazy" alt="Eighteen ampersands, each from a different font.">
+      <div class="ix-say"><h2>Character Study</h2><p>Choose a set of fonts that work together and leave with the CSS.</p></div></a></li>
+    <li class="ix-card ix-card--pw" data-subject="personal-websites" data-slug="personal-websites"><a href="personal-websites/">
+      <img src="index-assets/personal-websites.webp" width="1400" height="600" loading="lazy" alt="A robot travel agent with several arms, holding a phone, a pencil and a globe at once.">
+      <div class="ix-say"><h2>Personal Websites</h2><p>Make a small website for one person and one situation.</p></div></a></li>
+    <li class="ix-card ix-card--lvs" data-subject="lyric-video-studio">
+      <div class="ix-say"><h2>Lyric Video Studio</h2><p>Turn a song, its words and a cover into a vertical video.</p><p class="ix-state">Coming soon</p></div></li>
+  </ul>
+</main>
+<footer class="tut-foot"><div class="tut-wrap">
+  <p>Made by Michael Lombardi</p>
+  <a href="https://puddnsnacks.com" target="_blank" rel="noopener">puddnsnacks.com<span class="pds-vh"> (opens in a new tab)</span></a>
+</div></footer>
+<script>
+/* Shows how far a returning visitor got in each tutorial. */
+document.querySelectorAll('[data-slug]').forEach(function (card) {
+  try {
+    var s = JSON.parse(localStorage.getItem('tut:' + card.dataset.slug)), n = s ? Object.keys(s.done).length : 0;
+    if (!n || !s.total) return;
+    var p = document.createElement('p'); p.className = 'ix-state';
+    p.textContent = n >= s.total ? 'Finished' : n + ' of ' + s.total + ' steps done';
+    card.querySelector('.ix-say').appendChild(p);
+  } catch (e) { /* storage blocked: no progress to show */ }
+});
+</script>
+</body>
+</html>
