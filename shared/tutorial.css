@@ -25,7 +25,10 @@ html{scroll-padding-top:var(--tut-scroll-pad)}
 .tut-head{position:sticky;top:0;z-index:20;background:var(--tut-header-ground);color:var(--tut-header-ink);font-family:var(--tut-font-ui);font-size:var(--pds-s-type-18-size);line-height:var(--pds-s-line-24)}
 .tut-head__in{display:flex;align-items:center;gap:var(--pds-s-space-12);min-height:var(--pds-s-touch);max-width:var(--tut-measure);margin:0 auto;padding:var(--pds-s-space-6) var(--tut-gutter);box-sizing:content-box}
 .tut-head__name{flex:1 1 0;min-width:0;display:flex;align-items:center;min-height:var(--pds-s-touch);color:inherit;font-weight:var(--pds-s-weight-label);text-decoration:none}
+.tut-head__back{flex:none;display:flex;align-items:center;gap:var(--pds-s-space-6);min-height:var(--pds-s-touch);color:inherit;font-weight:var(--pds-s-weight-strong);text-decoration:underline;text-decoration-thickness:var(--pds-s-width-1);text-underline-offset:var(--pds-s-width-4);white-space:nowrap}
+.tut-head__back:hover{text-decoration-thickness:var(--pds-s-width-2)}
 .tut-head__short{display:none}
+.tut .tut-tag{margin:var(--pds-s-space-16) 0 0;font-size:var(--pds-s-type-22-size);line-height:var(--pds-s-line-28);font-weight:var(--pds-s-weight-strong);text-wrap:balance}
 .tut-head__name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tut-head__name:hover,.tut-head__open:hover{text-decoration:underline;text-underline-offset:var(--pds-s-width-4)}
 .tut-head__menu{position:relative;flex:none}
@@ -72,6 +75,7 @@ html{scroll-padding-top:var(--tut-scroll-pad)}
 @media (max-width:767px){
   :where(.tut){--tut-step-pad:var(--pds-s-space-48);--tut-gutter:var(--pds-s-space-16)}
   .tut-head{font-size:var(--pds-s-type-16-size)}
+  .tut-head__name{visibility:hidden} /* the page's own heading says it: the way out takes the room */
   .tut-head__in{gap:var(--pds-s-space-8)}
   .tut-head__b,.tut-head__open{padding:0 var(--pds-s-space-10)}
   .tut-menu{position:fixed;left:var(--pds-s-space-16);right:var(--pds-s-space-16);top:var(--pds-s-space-64);width:auto}

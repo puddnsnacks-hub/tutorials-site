@@ -18,6 +18,7 @@
 <body class="pds-page tut" data-subject="five-word-fortune" data-tut="five-word-fortune" data-tut-v="2">
   <a class="tut-skip" href="#main">Skip to the tutorial</a>
   <header class="tut-head"><div class="tut-head__in">
+    <a class="tut-head__back" href="https://puddnsnacks.com/five-word-fortune.html"><span aria-hidden="true">←</span> Portfolio</a>
     <a class="tut-head__name" href="#main"><span>Five Word Fortune</span></a>
     <div class="tut-head__menu"></div>
     <a class="tut-head__open" href="https://fivewordfortune.com" target="_blank" rel="noopener"><span class="tut-head__long">Open the app</span><span class="tut-head__short">Open</span><span class="pds-vh"> (opens in a new tab)</span></a>
@@ -28,8 +29,9 @@
   <div class="tut-wrap fwf-hero__in">
     <div class="fwf-hero__text">
       <h1 id="hero-h">Five Word Fortune</h1>
-      <p class="fwf-hero__lede">An app that turns the Wordle you just finished into five words of advice you can share.</p>
-      <p class="fwf-hero__why">I made it so sharing a Wordle result would be more fun and more useful.</p>
+      <p class="tut-tag">Your fortune is written in the squares.</p>
+      <p class="fwf-hero__lede">Five Word Fortune is an app that reads the Wordle you just finished and gives you five words of advice to share.</p>
+      <p class="fwf-hero__why">I made it so sharing a Wordle result would be more fun and more useful. The advice comes from the decisions you made in the game, so it is something you can act on.</p>
       <a class="pds-cta fwf-cta" href="#paint">Show me how to use it</a>
     </div>
     <div class="fwf-hero__play">
@@ -47,7 +49,7 @@
   <div class="tut-wrap tut-step__in">
     <div class="tut-step__h"><span class="tut-step__n" aria-hidden="true">1</span><h2 id="paint-h">Make a practice grid</h2></div>
     <div class="tut-step__text">
-      <p>Press any square to turn it gray, yellow or green. The last row stays green, because that guess solved the game.</p>
+      <p>Press any square to turn it gray, yellow or green. The last row stays green, because that guess solved the game.</p><p>Green is a decision that held. Yellow is the right idea in the wrong place. Gray is a door you closed, and a closed door is progress too.</p>
       <p>In the real app you bring today's finished Wordle. This grid stands in for it, and it stays with you through every step.</p>
     </div>
     <div class="tut-practice">
@@ -146,7 +148,7 @@
     <p class="tut-result" aria-live="off"></p>
     <div class="pds-tip tut-tip">
       <button class="pds-tip__b" type="button"><span class="pds-tip__i" aria-hidden="true">!</span><span class="pds-tip__h">Common mistake · Pasting an old grid</span><span class="pds-tip__c" aria-hidden="true"></span></button>
-      <div class="pds-tip__p"><p>A fortune is for today's puzzle only. Solve today's Wordle, copy that result, and paste again.</p></div>
+      <div class="pds-tip__p"><p>Fortunes are for today's puzzle. Solve today's Wordle, copy that result, and paste again.</p></div>
     </div>
   </div>
 </section>
@@ -255,8 +257,8 @@
 <section class="fwf-why" aria-label="About the app">
   <div class="tut-wrap fwf-why__in">
     <div class="fwf-why__why">
-      <h2>Where the words come from</h2>
-      <p>A horoscope is read from the outside in, and nothing you do changes it. This one starts with the choices you made in the game, so the advice is something you can act on.</p>
+      <h2>Read from the inside out</h2>
+      <p>A horoscope reads from the outside in, and nothing the reader does changes a word of it. Five Word Fortune reads the other way, from the decisions you made solving the puzzle.</p>
       <p>Your grid is read in your own browser by fixed rules and phrases written ahead of time, and it never leaves there. The first time the app reads a grid it logs a few details, such as the puzzle number, the date and time, and the lucky numbers.</p>
     </div>
     <div class="fwf-why__ai">
@@ -284,12 +286,12 @@
       <p id="keep-said" class="fwf-small" role="status"></p>
     </div>
     <div class="fwf-end__go">
-      <h2 id="cl-h">Now bring a real one.</h2>
-      <p>Finish today's Wordle, press Share, then Copy, and paste it in.</p>
+      <h2 id="cl-h">Tomorrow’s fortune is written in the squares.</h2>
+      <p>Solve the day's Wordle, press Share, then Copy, and paste it in.</p>
       <a class="pds-cta fwf-cta" href="https://fivewordfortune.com" target="_blank" rel="noopener">Open Five Word Fortune<span class="pds-vh"> (opens in a new tab)</span></a>
       <div class="fwf-btns">
         <button type="button" class="fwf-btn fwf-btn--quiet" data-tut-reset>Start over</button>
-        <a class="fwf-btn fwf-btn--quiet" href="../">All tutorials</a>
+        <a class="fwf-btn fwf-btn--quiet" href="../">All tutorials</a> <a class="fwf-btn fwf-btn--quiet" href="https://puddnsnacks.com/five-word-fortune.html">Back to the portfolio</a>
       </div>
     </div>
   </div>
@@ -299,7 +301,7 @@
   <footer class="tut-foot"><div class="tut-wrap">
     <p>Made by Michael Lombardi</p>
     <a href="../">All tutorials</a>
-    <a href="https://puddnsnacks.com" target="_blank" rel="noopener">puddnsnacks.com<span class="pds-vh"> (opens in a new tab)</span></a>
+    <a href="https://puddnsnacks.com/five-word-fortune.html">Back to the portfolio</a>
   </div></footer>
   <script src="../pds/pds.js" defer></script>
   <script src="../shared/tutorial.js" defer></script>

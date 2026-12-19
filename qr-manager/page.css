@@ -251,3 +251,5 @@
 .qr-hero h1{font-size:min(76px,5.3vw);line-height:1.3;white-space:nowrap}
 .qr-hero__why{margin:var(--pds-s-space-16) 0 var(--pds-s-space-32);max-width:44ch}
 @media (max-width:767px){.qr-hero{padding-top:var(--pds-s-space-24)}.qr-hero h1{font-size:min(84px,12.2vw)}.qr-hero__why{margin:var(--pds-s-space-12) 0 var(--pds-s-space-24)}.qr-hero__stage{max-width:300px}}
+
+.tut .qr-hero__top .tut-tag{margin-top:var(--pds-s-space-24)}

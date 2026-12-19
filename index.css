@@ -30,3 +30,4 @@
   .ix-card--fwf img{height:340px}
   .ix-card--pw img{aspect-ratio:16/10}
 }
+.ix-back{display:inline-flex;align-items:center;gap:var(--pds-s-space-8);min-height:var(--pds-s-touch);margin-bottom:var(--pds-s-space-16);color:inherit;font-family:var(--pds-s-font-ui);font-weight:var(--pds-s-weight-strong);text-underline-offset:var(--pds-s-width-4)}

@@ -309,3 +309,6 @@ noscript{grid-column:1/-1}
 
 .pw-hero__say p+p{margin-top:-14px;font-size:var(--pds-s-type-20-size)}
 @media (max-width:767px){.pw-hero__say p+p{margin-top:-4px;font-size:var(--pds-s-type-18-size)}.pw-hero h1{font-size:54px}}
+
+.pw-hero__say .tut-tag+p{margin:var(--pds-s-space-12) 0 32px}
+@media (max-width:767px){.pw-hero__say .tut-tag+p{margin-bottom:18px}}

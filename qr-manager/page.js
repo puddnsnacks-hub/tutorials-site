@@ -347,7 +347,7 @@
     life = life.concat(S.log).sort(function (a, b) { return a.t - b.t; }); list.replaceChildren();
     life.forEach(function (x) { var li = el('li'); li.appendChild(el('span', '', when(x.t))); li.appendChild(el('b', '', x.text)); list.appendChild(li); });
     $('#life-none').hidden = life.length > 0; list.hidden = !life.length;
-    $('[data-endh]').textContent = S.reprints ? 'One flyer, printed ' + (S.reprints + 1) + ' times' : 'One flyer, one printing';
+    $('[data-endh]').textContent = S.reprints ? 'One flyer, printed ' + (S.reprints + 1) + ' times' : 'Print once. Point anywhere. Forever.';
   }
 
   fields(); studio(true); explore(); draw();
