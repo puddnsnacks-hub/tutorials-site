@@ -238,3 +238,7 @@ textarea.fwf-text{display:block;max-width:none;resize:none;overflow:hidden}
   .fwf-why__in{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 320px;grid-template-rows:none;grid-template-areas:"why ai pic";gap:var(--pds-s-space-56);align-items:start}
   .fwf-why__pic{max-width:none}
 }
+
+.fwf-hero__why{margin:var(--pds-s-space-16) 0 var(--pds-s-space-32);max-width:32em;font-size:var(--pds-s-type-20-size);line-height:var(--pds-s-line-32)}
+.tut-practice>.fwf-chips{margin-bottom:var(--pds-s-space-24)}
+@media (max-width:767px){.fwf-hero__why{margin:var(--pds-s-space-12) 0 var(--pds-s-space-24);font-size:var(--pds-s-type-18-size);line-height:var(--pds-s-line-28)}.tut-practice>.fwf-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -246,30 +246,29 @@
     keepFocus(el, function () { el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Fret ' + f + ' of your neck, ' + spoken(v.title) + '">' + s + '</svg>'; });
   }
 
-  /* ---------- the app's menu. data-menu lists the parts a step shows; data-map adds a link to each part's step ---------- */
-  var PARTS = { bar: ['', 'menu', 3], scale: ['SCALE', 'scale', 4], key: ['KEY', 'key', 5], notes: ['NOTES', 'notes', 6], hw: ['', 'setup', 7] };
+  /* ---------- the app's menu. data-menu lists the parts a step shows ---------- */
   var KEYCAP = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], menus = Array.prototype.slice.call(document.querySelectorAll('[data-menu]'));
-  function part(p, id, map) {
-    var go = map && PARTS[p] ? '<a class="rb-go" href="#' + PARTS[p][1] + '">Step ' + PARTS[p][2] + '</a>' : '', L = id + p;
+  function part(p, id) {
+    var L = id + p;
     if (p === 'bar') return '<div class="rb-bar" data-bar></div>';
-    if (p === 'scale') return '<div class="rb-field"><div class="rb-lab"><span id="' + L + '">SCALE</span>' + go + '</div><button type="button" class="rb-trig" data-trig aria-haspopup="listbox" aria-expanded="false"></button><div class="rb-list" role="listbox" aria-labelledby="' + L + '" hidden>' +
+    if (p === 'scale') return '<div class="rb-field"><div class="rb-lab"><span id="' + L + '">SCALE</span></div><button type="button" class="rb-trig" data-trig aria-haspopup="listbox" aria-expanded="false"></button><div class="rb-list" role="listbox" aria-labelledby="' + L + '" hidden>' +
       SCALES.map(function (g, i) { return '<div role="group" aria-labelledby="' + L + i + '"><p id="' + L + i + '">' + g[0] + '</p>' + g[2].map(function (s, r) { return '<button type="button" role="option" tabindex="-1" data-n="' + s[0] + '" data-col="' + i + '" data-row="' + r + '">' + s[0].replace(/\((.*)\)/, '<small>$1</small>') + '</button>'; }).join('') + '</div>'; }).join('') + '</div></div>';
-    if (p === 'key') return '<div class="rb-field"><div class="rb-lab"><span id="' + L + '">KEY</span><button type="button" class="rb-spell" data-spell hidden></button>' + go + '</div><div class="rb-keys" role="group" aria-labelledby="' + L + '">' +
+    if (p === 'key') return '<div class="rb-field"><div class="rb-lab"><span id="' + L + '">KEY</span><button type="button" class="rb-spell" data-spell hidden></button></div><div class="rb-keys" role="group" aria-labelledby="' + L + '">' +
       KEYCAP.map(function (pc) { var two = SHARPS[pc].length > 1; return '<button type="button" data-pc="' + pc + '" aria-label="' + spoken(SHARPS[pc]) + (two ? ' or ' + spoken(FLATS[pc]) : '') + '"' + (two ? ' class="rb-two-names"' : '') + '><span>' + SHARPS[pc] + '</span>' + (two ? '<span>' + flat(FLATS[pc]) + '</span>' : '') + '</button>'; }).join('') + '</div></div>';
-    if (p === 'notes') return '<div class="rb-field"><div class="rb-lab"><span id="' + L + '">NOTES</span><small>tap a note to show or hide it</small>' + go + '</div><div class="rb-notes" role="group" aria-labelledby="' + L + '">' +
+    if (p === 'notes') return '<div class="rb-field"><div class="rb-lab"><span id="' + L + '">NOTES</span><small>tap a note to show or hide it</small></div><div class="rb-notes" role="group" aria-labelledby="' + L + '">' +
       KEYCAP.map(function (iv) { return '<button type="button" data-iv="' + iv + '"></button>'; }).join('') + '</div></div>';
     if (p === 'status') return '<p class="rb-status"><span data-status></span><button type="button" data-reset-notes>Reset notes</button></p>';
     if (p === 'count') return '<p class="rb-status"><span data-status></span></p>';
-    return '<div class="rb-hw"><button type="button" class="rb-sound" data-sound></button><div class="rb-two" role="group" aria-labelledby="' + L + '"><span class="rb-lab" id="' + L + '">FRETS</span><button type="button" data-frets="15" aria-label="Show 15 frets">15</button><button type="button" data-frets="22" aria-label="Show 22 frets">22</button></div>' + go + '</div>';
+    return '<div class="rb-hw"><button type="button" class="rb-sound" data-sound></button><div class="rb-two" role="group" aria-labelledby="' + L + '"><span class="rb-lab" id="' + L + '">FRETS</span><button type="button" data-frets="15" aria-label="Show 15 frets">15</button><button type="button" data-frets="22" aria-label="Show 22 frets">22</button></div></div>';
   }
-  menus.forEach(function (m, i) { m.innerHTML = m.dataset.menu.split(' ').map(function (p) { return part(p, 'm' + i, m.hasAttribute('data-map')); }).join(''); });
+  menus.forEach(function (m, i) { m.innerHTML = m.dataset.menu.split(' ').map(function (p) { return part(p, 'm' + i); }).join(''); });
 
   /* the fallback flat is wide, so it is pulled in */
   function flat(t) { return t.replace('♭', '<span class="rb-flat">♭</span>'); }
   function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
   function drawMenus() {
     var v = view(), bar = '<b>' + flat(v.title).replace(/\((.*)\)/, '<small>$1</small>') + '</b>' + (v.edited ? '<span class="rb-edited">EDITED</span>' : '');
-    each('[data-bar]', function (b) { b.innerHTML = bar + (b.id ? '<i aria-hidden="true"></i>' : b.closest('[data-map]') ? '<a class="rb-go" href="#menu">Step 3</a>' : ''); });
+    each('[data-bar]', function (b) { b.innerHTML = bar + (b.id ? '<i aria-hidden="true"></i>' : ''); });
     each('[data-trig]', function (b) { b.innerHTML = '<b>' + me.scale.replace(/\((.*)\)/, '<small>$1</small>') + '</b><i aria-hidden="true"></i>'; b.setAttribute('aria-label', 'Scale: ' + me.scale); });
     each('.rb-list [role="option"]', function (o) { o.setAttribute('aria-selected', String(o.dataset.n === me.scale)); });
     each('[data-status]', function (s) {

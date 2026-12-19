@@ -93,9 +93,8 @@
   function attempt(form, fn) { try { fail(form); fn(); save(); draw(); return true; } catch (e) { fail(form, e); return false; } }
 
   /* ---- opening: four states of one flyer ---- */
-  var hero = $('#hero-stage'), HERO = { lost: { url: 'https://example.com/biscuit/lost' }, paused: { reason: 'paused' }, retired: { reason: 'retired' } };
-  show($('[data-phone]', hero), HERO.lost);
-  $$('[data-hero]').forEach(function (b) { b.addEventListener('click', function () { press('[data-hero]', b); show($('[data-phone]', hero), HERO[b.dataset.hero]); }); });
+  var hero = $('#hero-stage');
+  show($('[data-phone]', hero), { url: 'https://example.com/biscuit/lost' });
   function press(group, b) { $$(group).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }
 
   /* ---- 1 name ---- */

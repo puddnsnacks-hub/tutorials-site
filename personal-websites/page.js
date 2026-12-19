@@ -224,13 +224,6 @@
       '<path d="M0 318C120 296 180 338 300 330S500 300 600 322V400H0Z" class="g-front"/><path d="M180 334q20-16 40 0 20-16 40 0 20-16 40 0 20-16 40 0 20-16 40 0 20-16 40 0" class="g-foam"/></svg>';
   }
   $('#flip-front').innerHTML = greeting() + '<span class="pw-flip__t"><small>Greetings from</small>Larkspur Falls</span>';
-  $('#flip-back').innerHTML = '<span class="pw-flip__msg"><b>June’s three days of pie</b><span>Friday, learn the crust.</span><span>Saturday, watch the ribbon.</span><span>Sunday, pie for breakfast.</span></span><span class="pw-flip__side"><span class="pw-stamp" aria-hidden="true">' + svg('<circle cx="12" cy="12" r="8"/><path d="M8 5v14M12 4v16M16 5v14M5 8h14M4 12h16M5 16h14"/>') + '</span><span class="pw-lines" aria-hidden="true"></span><span>A site for one</span></span>';
-  $('#flip-back').setAttribute('aria-hidden', 'true');
-  $('#flip').addEventListener('click', function () {
-    var on = this.getAttribute('aria-pressed') !== 'true';
-    this.setAttribute('aria-pressed', on);
-    $('#flip-front').setAttribute('aria-hidden', on); $('#flip-back').setAttribute('aria-hidden', !on);
-  });
 
   /* ---------- 1. chapters ---------- */
   function ch(c) { return '“' + CHAPTERS[c][0] + '”'; }

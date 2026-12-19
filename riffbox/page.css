@@ -157,15 +157,12 @@ a.rb-btn{display:inline-flex;align-items:center;text-decoration:none}
 /* ---- the app's menu, as the app draws it ---- */
 .rb-open__in{display:grid;gap:var(--pds-s-space-40)}
 .rb-open:not(.rb-close) h1{font-size:clamp(46px,5.8vw,84px)}
-.rb-open__foot{margin-top:var(--pds-s-space-20);max-width:32em;font-size:var(--pds-s-type-18-size);line-height:var(--pds-s-line-28)}
-.rb-map{max-width:none;padding:var(--pds-s-space-16) var(--pds-s-space-20) var(--pds-s-space-20);border:var(--pds-s-width-1) solid var(--page-screen-edge);outline:var(--pds-s-width-2) solid var(--page-screen-copper)}
 .rb-menu,.rb-panel [data-menu]{position:relative}
 .rb-bar{flex-wrap:nowrap}
 .rb-bar b{min-width:0}
 button.rb-bar{width:100%;padding:var(--pds-s-space-4) var(--pds-s-space-12);background:linear-gradient(var(--page-screen-stain),var(--page-screen-stain)),var(--page-screen-wood) url("assets/maple-grain.webp") center/cover;border:0;color:var(--page-screen-text);text-align:left;cursor:pointer}
 .rb-lab{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--pds-s-space-12);letter-spacing:.06em}
 .rb-lab small{font-family:var(--page-font-name);font-style:italic;font-size:var(--pds-s-type-16-size);letter-spacing:0}
-.rb-go{display:inline-flex;align-items:center;min-height:var(--pds-s-touch);margin:calc(-1*var(--pds-s-space-12)) 0 calc(-1*var(--pds-s-space-12)) auto;color:inherit;font-family:var(--pds-s-font-ui);font-weight:var(--pds-s-weight-strong);font-size:var(--pds-s-type-16-size);letter-spacing:0;text-underline-offset:var(--pds-s-width-4);white-space:nowrap}
 .rb-trig{display:flex;align-items:center;width:100%;min-height:var(--pds-s-space-56);padding:var(--pds-s-space-4) var(--pds-s-space-8) var(--pds-s-space-4) var(--pds-s-space-16);background:transparent;border:var(--pds-s-width-1) solid var(--page-screen-edge);border-radius:var(--pds-s-radius);color:inherit;font-size:var(--pds-s-type-20-size);line-height:var(--pds-s-line-28);text-align:left;cursor:pointer}
 .rb-trig b{font-family:var(--page-font-name);font-weight:var(--pds-s-weight-heading)}
 .rb-trig small,.rb-list small{font-family:var(--page-font-mono);font-weight:400;font-size:var(--pds-s-type-16-size)}
@@ -185,7 +182,6 @@ button.rb-bar{width:100%;padding:var(--pds-s-space-4) var(--pds-s-space-12);back
 .rb-spell{min-height:var(--pds-s-touch);margin:calc(-1*var(--pds-s-space-12)) 0;padding:0 var(--pds-s-space-12);background:transparent;border:var(--pds-s-width-1) solid var(--page-screen-edge);border-radius:var(--pds-s-radius);color:inherit;font-family:var(--pds-s-font-ui);font-weight:var(--pds-s-weight-strong);font-size:var(--pds-s-type-16-size);letter-spacing:0;cursor:pointer}
 .rb-spell[hidden]{display:none}
 .rb-hw{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pds-s-space-12) var(--pds-s-space-16)}
-.rb-hw .rb-go{margin-top:0;margin-bottom:0}
 .rb-two{display:flex;align-items:center;gap:var(--pds-s-space-6)}
 .rb-two .rb-lab{margin:0 var(--pds-s-space-4) 0 0}
 .rb-two button{width:var(--pds-s-space-56)}
@@ -212,11 +208,17 @@ button.rb-bar{width:100%;padding:var(--pds-s-space-4) var(--pds-s-space-12);back
 .rb-sheet dt a{display:inline-flex;align-items:center;min-height:var(--pds-s-touch);color:inherit;font-family:var(--page-font-mono);font-weight:600;text-underline-offset:var(--pds-s-width-4)}
 .rb-sheet dd{align-self:center}
 @media (max-width:899px){.rb-host,.rb-more{order:0}}
-@media (min-width:1000px){.rb-open__in{grid-template-columns:minmax(0,1fr) 460px;column-gap:var(--pds-s-space-64);align-items:center}}
-@media (max-width:767px){.rb-map{padding:var(--pds-s-space-12)}.rb-open__in{gap:var(--pds-s-space-24)}}
-.rb-go{justify-content:flex-end;min-width:var(--pds-s-touch)}
 .rb-sheet dt a{min-width:var(--pds-s-touch)}
 .rb-flat{margin:0 -.1em 0 -.1em}
 [data-menu~="key"] .rb-field:has([data-spell]) .rb-lab{min-height:var(--pds-s-touch);margin-bottom:var(--pds-s-space-4)}
 .rb-spell{margin:0}
-@media (max-width:767px){.rb-map .rb-hw{gap:var(--pds-s-space-8)}.rb-map .rb-sound{padding:0 var(--pds-s-space-10)}.rb-map .rb-two button{width:var(--pds-s-touch)}.rb-map .rb-two{gap:var(--pds-s-space-4)}}
+@media (max-width:767px){.rb-open{padding:var(--pds-s-space-24) 0}.rb-open:not(.rb-close) h1{font-size:40px}.rb-open__lead{font-size:var(--pds-s-type-20-size);line-height:var(--pds-s-line-28);margin-top:var(--pds-s-space-12)}}
+
+/* the hero: what it is, what it does, why, then step 1 */
+.rb-open:not(.rb-close){padding:var(--pds-s-space-56) 0 0}
+.rb-open:not(.rb-close) h1{font-size:clamp(72px,11vw,160px)}
+.rb-open__in{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--pds-s-space-64);align-items:center}
+.rb-open__why{margin:var(--pds-s-space-16) 0 var(--pds-s-space-32);max-width:34em;font-size:var(--pds-s-type-20-size);line-height:var(--pds-s-line-32)}
+.rb-open__in>div{padding-bottom:var(--pds-s-space-56)}
+.rb-open__pic{display:block;align-self:end;width:100%;height:auto;border:var(--pds-s-space-8) solid var(--page-screen-ink);border-bottom:0;border-radius:var(--pds-s-space-24) var(--pds-s-space-24) 0 0}
+@media (max-width:767px){.rb-open:not(.rb-close){padding-top:var(--pds-s-space-24)}.rb-open:not(.rb-close) h1{font-size:72px}.rb-open__in{grid-template-columns:minmax(0,1fr);gap:var(--pds-s-space-28)}.rb-open__in>div{padding:0}.rb-open__why{margin:var(--pds-s-space-12) 0 var(--pds-s-space-24);font-size:var(--pds-s-type-18-size);line-height:var(--pds-s-line-28)}.rb-open__pic{width:100%;height:190px;object-fit:cover;object-position:top}}

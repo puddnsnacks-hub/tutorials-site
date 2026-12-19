@@ -93,7 +93,6 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 /* ---------- the visitor's own font marks a finished step, and a mistake wears the page's own colors ---------- */
 .is-done .tut-step__n{font-family:var(--page-mine),var(--tut-font-display)}
 .tut .pds-tip{--pds-c-tip-ground:var(--page-pale);--pds-c-tip-edge:var(--page-base);--pds-c-tip-ink:var(--page-ink);--pds-c-tip-icon-ground:var(--page-deep);--pds-c-tip-icon-ink:var(--page-cream)}
-.cs-desk{display:none}
 .cs-only{display:none;padding:4px 10px;border:1px solid currentColor;border-radius:4px;font:500 var(--pds-s-type-small-size)/20px var(--page-screen-font)}
 .cs-app .tut-result{margin-bottom:12px;color:var(--page-ink)}
 .cs-use b{white-space:nowrap}
@@ -235,7 +234,6 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 .cs-why h2,.cs-ai h2,.cs-go h2{font-family:var(--tut-font-display);font-weight:800;font-size:var(--tut-heading-size);line-height:var(--tut-heading-line);text-wrap:balance}
 .cs-why p,.cs-ai p,.cs-go__t p{max-width:38em;margin-top:16px}
 .cs-why__in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
-.cs-why .cs-quote{font-family:var(--tut-font-display);font-weight:700;font-size:var(--pds-s-type-h3-size);line-height:38px;color:var(--page-base);text-wrap:balance}
 .cs-feet{margin:0;padding:28px;background:var(--page-white);border-radius:6px;color:var(--page-ink)}
 /* one em is 1600 px in both pictures, and the line sits .02 em above their bottom edge */
 .cs-feet__art{--em:min(34vw,440px);position:relative;display:flex;justify-content:space-around;align-items:end}
@@ -262,8 +260,6 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
   .cs-go__t{position:static}
   .cs-take,.cs-filter{display:block}
   .cs-take__page{margin-top:24px}
-  .cs-desk{display:block;padding:20px 0 0}
-  .cs-desk .tut-wrap{font-weight:600}
   .cs-only{display:inline-block}
   .cs-crop:not(.is-all) .rp-cols,.cs-crop:not(.is-all) .type-legal{display:none}
   .cs-crop__b{display:inline-block;justify-self:start;margin-top:10px}
@@ -296,5 +292,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
   .cs-font{display:block;padding:8px 10px}
   .cs-font span{display:block;font-size:var(--pds-s-type-18-size);line-height:24px}
   .cs-menu{right:auto;left:0}
-  .cs-why .cs-quote{font-size:var(--pds-s-type-quote-size);line-height:32px}
 }
+
+.cs-open__text .cs-open__why{margin-top:-12px;font-size:var(--pds-s-type-20-size)}
+@media (max-width:767px){.cs-open h1{font-size:44px}.cs-open__text .cs-open__why{margin-top:-6px;font-size:var(--pds-s-type-18-size)}.cs-split__stage{max-height:250px}}
