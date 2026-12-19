@@ -158,13 +158,22 @@
     cx.fillStyle = st.getPropertyValue('--off'); rows.forEach(function (r, i) { if (!r.on) cx.fillRect(i % cols * c + 1, Math.floor(i / cols) * c + 1, c - 3, c - 3); });
     cx.fillStyle = st.getPropertyValue('--on'); rows.forEach(function (r, i) { if (r.on) { var e = big ? 2 : 0; cx.fillRect(i % cols * c + 1 - e, Math.floor(i / cols) * c + 1 - e, c - 3 + 2 * e, c - 3 + 2 * e); } });
   }
+  /* Each name is set in its own font. The practice fonts are here already; the rest come from Google Fonts, cut down to the letters in the name. */
+  var asked = {}, BARS = { Linefont: 1, Wavefont: 1 };       /* these two draw bars, so their names would not be readable */
+  function nameFace(li, n) {
+    if (BARS[n]) return;
+    if (E.record(n)) { li.style.fontFamily = ff(n); return; }
+    li.style.fontFamily = '"' + n + '", Inter, sans-serif'; if (n === 'Molle') li.style.fontStyle = 'italic';
+    if (asked[n]) return; asked[n] = true;
+    var l = el('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + n.replace(/ /g, '+') + (n === 'Molle' ? ':ital@1' : '') + '&text=' + encodeURIComponent(n) + '&display=swap'; document.head.append(l);
+  }
   function filter(user) {
     on = rows.filter(function (r) { return (r.on = pass(r)); });
     boxes.forEach(function (b) { var n = b.cat ? rows.filter(function (r) { return r.c === b.v && pass(r, true); }).length : on.filter(function (r) { return r.b & (1 << b.v); }).length; b.n.textContent = fmt(n); });
     $('count').textContent = fmt(on.length); $('count-of').textContent = on.length === 1 ? 'family' : 'families';
     var any = boxes.some(function (b) { return b.i.checked; }); $('clear-filters').disabled = !any; field();
     var ul = $('names'); ul.textContent = '';
-    if (any && on.length && on.length <= 40) on.forEach(function (r) { var li = el('li', null, r.n); if (E.record(r.n)) li.style.fontFamily = ff(r.n); ul.append(li); });
+    if (any && on.length && on.length <= 40) on.forEach(function (r) { var li = el('li', null, r.n); nameFace(li, r.n); ul.append(li); });
     if (!user) return;
     if (cats[0] && bits[2] && bits[7]) T.done('narrow', 'From ' + fmt(rows.length) + ' families to ' + on.length + '. Fraunces is one of them, and it goes to the letter grid next.');
     else if (!any) T.say('narrow', 'All ' + fmt(rows.length) + ' families are back.');
